@@ -255,3 +255,5 @@ export function toggleId(ids,id,allowed){const clean=Array.isArray(ids)?ids.filt
 export function parseState(raw){try{const obj=JSON.parse(raw||"{}");return {saved: [...new Set((Array.isArray(obj?.saved)?obj.saved:[]).filter(id=>MISSIONS.some(m=>m.id===id)))],hangar:[...new Set((Array.isArray(obj?.hangar)?obj.hangar:[]).filter(id=>SHIPS.some(s=>s.id===id)))]};}catch{return {saved:[],hangar:[]};}}
 
 export function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+
+export function routeCategory(hash){if(route(hash)!=="carrieres")return "Tous";const query=String(hash||"").split("?")[1]||"";const match=query.match(/(?:^|&)secteur=(Civil|Militaire)(?:&|$)/);return match?match[1]:"Tous";}

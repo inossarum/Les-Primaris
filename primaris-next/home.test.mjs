@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {NAV} from "./public/model.mjs";
+import {NAV,route,routeCategory} from "./public/model.mjs";
 const html=readFileSync(new URL("./public/index.html",import.meta.url),"utf8");
 test("identité unique",()=>assert.ok((h=>! /Horizon Operations/i.test(h)&&h.includes("<title>Les Primaris</title>"))(html)));
 test("accueil lisible sans JS",()=>assert.ok((h=>/<div id="view"[^>]*>[\s\S]*?<h1[^>]*>/.test(h))(html)));
@@ -12,4 +12,10 @@ test("aucun chiffre de membre fictif",()=>assert.ok((h=>! /membres actifs|recrut
 test("contenu autonome",()=>assert.ok((h=>h.includes('class="public-hero"')&&h.includes('class="public-join"'))(html)));
 test("image locale préchargée",()=>assert.ok((h=>h.includes('rel="preload" as="image" href="./frontier.svg"'))(html)));
 test("preview non indexée",()=>assert.ok((h=>h.includes('name="robots" content="noindex,nofollow"'))(html)));
-test("routes publiques connues",()=>{for(const [,route] of html.matchAll(/href="#\/([^"]+)"/g))assert.ok(NAV.some(r=>r[0]===route));});
+const routePath=route;
+test("routes publiques connues",()=>{for(const [,route] of html.matchAll(/href="#\/([^"]+)"/g))assert.ok(NAV.some(r=>r[0]===routePath(route)));});
+test("carrières civiles préfiltrées",()=>assert.ok((()=>html.includes('href="#/carrieres?secteur=Civil"')&&routeCategory("#/carrieres?secteur=Civil")==="Civil")()));
+test("carrières militaires préfiltrées",()=>assert.ok((()=>html.includes('href="#/carrieres?secteur=Militaire"')&&routeCategory("#/carrieres?secteur=Militaire")==="Militaire")()));
+test("filtre invalide rejeté",()=>assert.ok((()=>routeCategory("#/carrieres?secteur=admin")==="Tous")()));
+test("filtre sans effet sur autre page",()=>assert.ok((()=>routeCategory("#/missions?secteur=Civil")==="Tous")()));
+test("filtre général conservé",()=>assert.ok((()=>routeCategory("#/carrieres")==="Tous")()));
