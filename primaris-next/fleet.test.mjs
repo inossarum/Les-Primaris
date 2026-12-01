@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {SHIP_CATALOG as catalog} from "./public/catalog.mjs";
+import {FLEETS as fleetList,assignFleet as planAssign,sanitizePlan as planClean} from "./public/fleet.mjs";
+test("catalogue complet et unique",()=>assert.ok((()=>catalog.length===251&&new Set(catalog.map(x=>x.id)).size===251)()));
+test("identifiants historiques préservés",()=>assert.ok((()=>["carrack","gladius","c2","cutlass","prospector","pisces"].every(id=>catalog.some(x=>x.id===id)))()));
+test("données Carrack issues du fournisseur",()=>assert.ok((()=>catalog.find(x=>x.id==="carrack")?.cargo===456&&catalog.find(x=>x.id==="carrack")?.maker==="Anvil Aerospace")()));
+test("fret C2 issu du fournisseur",()=>assert.ok((()=>catalog.find(x=>x.id==="c2")?.cargo===696)()));
+test("flottes historiques distinctes",()=>assert.ok((()=>fleetList.length===18&&new Set(fleetList.map(x=>x.id)).size===18)()));
+test("affectation valide",()=>assert.ok((()=>planAssign({},"carrack","EX1Rc.",["carrack"]).carrack==="EX1Rc.")()));
+test("refus vaisseau non possédé",()=>assert.ok((()=>Object.keys(planAssign({},"carrack","EX1Rc.",[])).length===0)()));
+test("refus flotte inconnue",()=>assert.ok((()=>Object.keys(planAssign({},"carrack","bad",["carrack"])).length===0)()));
+test("désaffectation",()=>assert.ok((()=>Object.keys(planAssign({carrack:"EX1Rc."},"carrack","",["carrack"])).length===0)()));
+test("nettoyage après sortie du hangar",()=>assert.ok((()=>Object.keys(planClean({carrack:"EX1Rc."},[])).length===0)()));
+test("état corrompu et prototype rejetés",()=>assert.ok((()=>Object.keys(planClean(JSON.parse('{"__proto__":"EX1Rc.","carrack":"bad"}'),["carrack"])).length===0)()));

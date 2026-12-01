@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "ff33df53b44324dcbf3d20453fda7078c00e0151",
+  "fleetSource": "src/components/UserHangar/ShipFleetChoice.js",
+  "fleetSourceBlob": "351b28cef4359c57588ae732ce3dc55391d1ab38",
+  "catalog": {
+    "source": "FleetYards",
+    "url": "https://api.fleetyards.net/v1/models/",
+    "observed": "2026-12-01T22:07:43.9523631Z",
+    "total": 251,
+    "pages": 3,
+    "wiki": {
+      "name": "Carrack",
+      "uuid": "1c5ffd9c-92d5-4922-a0dd-826a2bcebf02",
+      "version": "4.10.3-LIVE.13165946",
+      "cargo": 456,
+      "crew": {
+        "min": 6,
+        "max": 12,
+        "weapon": 4,
+        "operation": null
+      },
+      "dimension": {
+        "length": 126,
+        "width": 74,
+        "height": 30
+      },
+      "source": "https://api.star-citizen.wiki/api/vehicles/carrack"
+    }
+  },
+  "bridge": {
+    "pid": 4056,
+    "readRequest": "9f5df6ee-e341-4e7f-9689-1a5ed8149a50",
+    "exit": 0
+  },
+  "decision": "static fact snapshot; no remote runtime; no fleet membership or ownership assertion; local plans only; no new services",
+  "tests": {
+    "host": 58,
+    "failed": 0
+  }
+}

@@ -1,3 +1,4 @@
+import {SHIP_CATALOG} from "./catalog.mjs";
 export const NAV = [
   [
     "accueil",
@@ -94,56 +95,7 @@ export const MILITARY = [
   "Black Ops"
 ];
 
-export const SHIPS = [
-  {
-    "id": "carrack",
-    "name": "Carrack",
-    "category": "Exploration",
-    "maker": "Anvil Aerospace",
-    "role": "Expédition longue portée",
-    "art": "explorer"
-  },
-  {
-    "id": "gladius",
-    "name": "Gladius",
-    "category": "Combat",
-    "maker": "Aegis Dynamics",
-    "role": "Chasse légère",
-    "art": "fighter"
-  },
-  {
-    "id": "c2",
-    "name": "C2 Hercules",
-    "category": "Logistique",
-    "maker": "Crusader Industries",
-    "role": "Transport de fret",
-    "art": "cargo"
-  },
-  {
-    "id": "cutlass",
-    "name": "Cutlass Black",
-    "category": "Polyvalent",
-    "maker": "Drake Interplanetary",
-    "role": "Transport et soutien",
-    "art": "fighter"
-  },
-  {
-    "id": "prospector",
-    "name": "Prospector",
-    "category": "Industrie",
-    "maker": "MISC",
-    "role": "Extraction minière",
-    "art": "cargo"
-  },
-  {
-    "id": "pisces",
-    "name": "C8 Pisces",
-    "category": "Exploration",
-    "maker": "Anvil Aerospace",
-    "role": "Liaison et reconnaissance",
-    "art": "explorer"
-  }
-];
+export const SHIPS = SHIP_CATALOG;
 
 export const MISSIONS = [
   {

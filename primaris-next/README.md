@@ -38,3 +38,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## S7 — catalogue historique
 116 métiers civils, 10 catégories, huit divisions militaires et 23 grades repris. Les anciens placeholders de carrière militaire ne sont pas publiés. 48 icônes réutilisées par SHA. Source : CAREERS-PROVENANCE.json. Test : node --test model.test.mjs home.test.mjs careers.test.mjs. Contrôles dans hôte : 47, navigateur restant.
+
+## S7 — catalogue et flottes R6
+251 modèles FleetYards, fiche Carrack corroborée Wiki avec écarts indiqués. 18 flottes historiques, affectations locales validées, conservation des six identifiants de démo. Source : FLEET-PROVENANCE.json. Sans nouveau service ni connexion réelle. Contrôles dans hôte : 58. Tests Node : node --test model.test.mjs home.test.mjs careers.test.mjs fleet.test.mjs. Synchronisation automatique et équipages partagés à qualifier.
