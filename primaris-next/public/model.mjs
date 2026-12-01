@@ -257,3 +257,23 @@ export function parseState(raw){try{const obj=JSON.parse(raw||"{}");return {save
 export function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
 export function routeCategory(hash){if(route(hash)!=="carrieres")return "Tous";const query=String(hash||"").split("?")[1]||"";const match=query.match(/(?:^|&)secteur=(Civil|Militaire)(?:&|$)/);return match?match[1]:"Tous";}
+
+export const DEPARTMENT_LOGOS = Object.freeze({
+  "Administration centrale": "./brand/centralAdministration.webp",
+  "Académie Primaris": "./brand/primarisAcademy.webp",
+  "Exploration": "./brand/exploration.webp",
+  "Tourisme": "./brand/touring.webp",
+  "Commerce & transport": "./brand/trade.webp",
+  "Industrie": "./brand/industry.webp",
+  "Sciences": "./brand/sciences.webp",
+  "Médecine": "./brand/medicine.webp",
+  "Culture & sports": "./brand/culture.webp",
+  "État-major": "./brand/staff.webp",
+  "Aérospatial": "./brand/aerospatialDepartment.webp",
+  "Infanterie de marine": "./brand/infantryDepartment.webp",
+  "Logistique": "./brand/logisticsDepartment.webp",
+  "Recherche militaire": "./brand/militaryResearchDepartment.webp",
+  "Centre de formation": "./brand/militaryTrainingCenter.webp",
+  "Médecine militaire": "./brand/militaryMedicineDepartment.webp",
+  "Black Ops": "./brand/blackOpsDivision.webp"
+});

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {NAV,SHIPS,MISSIONS,route,filterItems,toggleId,parseState,esc} from "./public/model.mjs";
+import {DEPARTMENT_LOGOS,NAV,SHIPS,MISSIONS,route,filterItems,toggleId,parseState,esc} from "./public/model.mjs";
 test("route connue",()=>assert.ok((()=>route("#/hangar")==="hangar")()));
 test("route inconnue",()=>assert.ok((()=>route("#/unknown")==="accueil")()));
 test("route vide",()=>assert.ok((()=>route("")==="accueil")()));
@@ -17,3 +17,6 @@ test("état filtré",()=>assert.ok((()=>JSON.stringify(parseState('{"saved":["m1
 test("échappement HTML",()=>assert.ok((()=>esc('<a x="a">&')==="&lt;a x=&quot;a&quot;&gt;&amp;")()));
 test("navigation unique",()=>assert.ok((()=>new Set(NAV.map(x=>x[0])).size===NAV.length)()));
 test("identifiants vaisseaux uniques",()=>assert.ok((()=>new Set(SHIPS.map(x=>x.id)).size===SHIPS.length)()));
+
+test("17 emblèmes départementaux",()=>assert.ok(Object.keys(DEPARTMENT_LOGOS).length===17));
+test("emblèmes locaux",()=>assert.ok(Object.values(DEPARTMENT_LOGOS).every(p=>/^\.\/brand\/[a-zA-Z]+\.webp$/.test(p))));

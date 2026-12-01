@@ -1,0 +1,168 @@
+{
+  "schema": "primaris.brand-assets.v1",
+  "source_commit": "ff33df53b44324dcbf3d20453fda7078c00e0151",
+  "transformation": "none; copy existing Git blob by SHA",
+  "authority": "Historical HomeBtn.js, CivilianDepartments.js and MilitaryDepartments..js",
+  "assets": [
+    {
+      "name": "Les Primaris",
+      "key": "phoenix",
+      "source": "public/assets/img/phoenix.webp",
+      "sha": "b55830fc4d5417635e5f1b50a26ad117a3bac8f6",
+      "bytes": 104644,
+      "target": "public/brand/phoenix.webp"
+    },
+    {
+      "name": "Exercitus Primaris",
+      "key": "exercitus",
+      "source": "public/assets/img/exercitusPrimaris.webp",
+      "sha": "9d70db35e2487192391e9495badd664b6151cc28",
+      "bytes": 54130,
+      "target": "public/brand/exercitus.webp"
+    },
+    {
+      "name": "Administration centrale",
+      "key": "centralAdministration",
+      "source": "public/assets/img/departments/centralAdministration.webp",
+      "sha": "a4e9caf04e6a032ff8d44c8d0b846d4e10a775fc",
+      "bytes": 59522,
+      "target": "public/brand/centralAdministration.webp"
+    },
+    {
+      "name": "Académie Primaris",
+      "key": "primarisAcademy",
+      "source": "public/assets/img/departments/primarisAcademy.webp",
+      "sha": "e3139661cc98283ee21acc6086bc2c9274e39178",
+      "bytes": 66930,
+      "target": "public/brand/primarisAcademy.webp"
+    },
+    {
+      "name": "Exploration",
+      "key": "exploration",
+      "source": "public/assets/img/departments/exploration.webp",
+      "sha": "d8bd08fae2398961434ab9704709220edef90360",
+      "bytes": 61958,
+      "target": "public/brand/exploration.webp"
+    },
+    {
+      "name": "Tourisme",
+      "key": "touring",
+      "source": "public/assets/img/departments/touring.webp",
+      "sha": "6b666fbed9ccb5628f1937e8bc2ecea594d2b8e0",
+      "bytes": 78086,
+      "target": "public/brand/touring.webp"
+    },
+    {
+      "name": "Commerce & transport",
+      "key": "trade",
+      "source": "public/assets/img/departments/trade.webp",
+      "sha": "cbfadb78133e7201a307f7890a073bcf309237f4",
+      "bytes": 79822,
+      "target": "public/brand/trade.webp"
+    },
+    {
+      "name": "Industrie",
+      "key": "industry",
+      "source": "public/assets/img/departments/industry.webp",
+      "sha": "32cc1eede1db7f78fdfd7f89f8efafc75c406046",
+      "bytes": 68904,
+      "target": "public/brand/industry.webp"
+    },
+    {
+      "name": "Sciences",
+      "key": "sciences",
+      "source": "public/assets/img/departments/sciences.webp",
+      "sha": "72f94c9bb538ef0c04a1bfbfda2dae927ed67f07",
+      "bytes": 52896,
+      "target": "public/brand/sciences.webp"
+    },
+    {
+      "name": "Médecine",
+      "key": "medicine",
+      "source": "public/assets/img/departments/medicine.webp",
+      "sha": "242f1a2e4f214a3efe2d1b2b3c597a669e3f0f2e",
+      "bytes": 67770,
+      "target": "public/brand/medicine.webp"
+    },
+    {
+      "name": "Culture & sports",
+      "key": "culture",
+      "source": "public/assets/img/departments/culture.webp",
+      "sha": "afeb5e6a6545baf8da1fe257e47cc6549ebc11c4",
+      "bytes": 60980,
+      "target": "public/brand/culture.webp"
+    },
+    {
+      "name": "État-major",
+      "key": "staff",
+      "source": "public/assets/img/departments/staff.webp",
+      "sha": "411db1138d4481cc200e3766d3ac9d7dd128045b",
+      "bytes": 62030,
+      "target": "public/brand/staff.webp"
+    },
+    {
+      "name": "Aérospatial",
+      "key": "aerospatialDepartment",
+      "source": "public/assets/img/departments/aerospatialDepartment.webp",
+      "sha": "e025d59b42d3a1afb7388c34ddfaa5a1dba4aad2",
+      "bytes": 57786,
+      "target": "public/brand/aerospatialDepartment.webp"
+    },
+    {
+      "name": "Infanterie de marine",
+      "key": "infantryDepartment",
+      "source": "public/assets/img/departments/infantryDepartment.webp",
+      "sha": "81b13f7ffcf02280e78535a49e8adfbf80a75e8c",
+      "bytes": 60164,
+      "target": "public/brand/infantryDepartment.webp"
+    },
+    {
+      "name": "Logistique",
+      "key": "logisticsDepartment",
+      "source": "public/assets/img/departments/logisticsDepartment.webp",
+      "sha": "3cb7f5f8116cf9cb43c3986bb2adaefb60f84148",
+      "bytes": 59236,
+      "target": "public/brand/logisticsDepartment.webp"
+    },
+    {
+      "name": "Recherche militaire",
+      "key": "militaryResearchDepartment",
+      "source": "public/assets/img/departments/militaryResearchDepartment.webp",
+      "sha": "faf7fb360c0f306c159ffbca48f04015ce8c9611",
+      "bytes": 54964,
+      "target": "public/brand/militaryResearchDepartment.webp"
+    },
+    {
+      "name": "Centre de formation",
+      "key": "militaryTrainingCenter",
+      "source": "public/assets/img/departments/militaryTrainingCenter.webp",
+      "sha": "00bb556989f4b77786784c9c45f5f38b51bbc919",
+      "bytes": 58722,
+      "target": "public/brand/militaryTrainingCenter.webp"
+    },
+    {
+      "name": "Médecine militaire",
+      "key": "militaryMedicineDepartment",
+      "source": "public/assets/img/departments/militaryMedicineDepartment.webp",
+      "sha": "113b0772a7e6eb5d8fb87e7998527f2de5b2378d",
+      "bytes": 58202,
+      "target": "public/brand/militaryMedicineDepartment.webp"
+    },
+    {
+      "name": "Black Ops",
+      "key": "blackOpsDivision",
+      "source": "public/assets/img/departments/blackOpsDivision.webp",
+      "sha": "3f7872483e7bba2a55b30502062333ff6c73fb09",
+      "bytes": 66276,
+      "target": "public/brand/blackOpsDivision.webp"
+    },
+    {
+      "name": "Carrières multidépartements",
+      "key": "phoenix-department",
+      "source": "public/assets/img/departments/phoenix.webp",
+      "sha": "7445a16ce736606e6a752b2969de1b45cd18389f",
+      "bytes": 106430,
+      "target": "public/brand/phoenix-department.webp"
+    }
+  ]
+}

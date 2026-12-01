@@ -32,3 +32,6 @@ Accueil éditorial indépendant du tableau de bord, identité Les Primaris, réc
 
 ## S5 — publication et sources API
 Le projet Pages les-primaris-preview est lié à la branche de refonte et publie exclusivement primaris-next/public, sans Functions. Documentation des API : [API-SOURCES.md](API-SOURCES.md). 31 contrôles source/logiciels exécutés dans l'hôte (15 accueil et 16 modèle), dont 5 nouveaux tests de préfiltrage. Aucun raccordement réel aux API ni changement d'authentification.
+
+## S2 — identité officielle R4
+Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementaux + variante multidépartement conservés à l'identique. Provenance : [BRAND-ASSETS.json](BRAND-ASSETS.json). Les logos sont affichés dans l'en-tête, le favicon, les branches de l'accueil, le pied de page et les cartes organisation/carrières. Aucun changement de source API.

@@ -19,3 +19,8 @@ test("carrières militaires préfiltrées",()=>assert.ok((()=>html.includes('hre
 test("filtre invalide rejeté",()=>assert.ok((()=>routeCategory("#/carrieres?secteur=admin")==="Tous")()));
 test("filtre sans effet sur autre page",()=>assert.ok((()=>routeCategory("#/missions?secteur=Civil")==="Tous")()));
 test("filtre général conservé",()=>assert.ok((()=>routeCategory("#/carrieres")==="Tous")()));
+
+test("favicon officiel",()=>assert.ok(html.includes('rel="icon" href="./brand/phoenix.webp" type="image/webp"')));
+test("en-tête phénix",()=>assert.ok(html.includes('class="brand-logo" src="./brand/phoenix.webp"')));
+test("emblèmes civil et militaire",()=>{assert.ok(html.includes('class="branch-emblem" src="./brand/phoenix.webp"'));assert.ok(html.includes('class="branch-emblem" src="./brand/exercitus.webp"'));});
+test("marque provisoire retirée",()=>assert.ok(!html.includes("./mark.svg")));
