@@ -1,0 +1,44 @@
+{
+  "source": "FleetYards public model API",
+  "fields": [
+    "media.angledView.smallUrl",
+    "media.storeImage.smallUrl"
+  ],
+  "catalogCommit": "b2381fe9216cdc8728599e947db0d2250fd96163",
+  "observed": "2026-12-01",
+  "coverage": 251,
+  "total": 251,
+  "receipts": [
+    {
+      "pid": 34016,
+      "request": "d9c229ed-e9cc-4835-8d2e-cbe6e3ee1806",
+      "exit": 0
+    },
+    {
+      "pid": 23500,
+      "request": "a0ac6a23-524b-426b-8d12-7e410300bfd6",
+      "exit": 0
+    },
+    {
+      "pid": 23620,
+      "request": "31693e13-5dec-4120-9051-2f4adc59c1d9",
+      "exit": 0
+    }
+  ],
+  "sample": {
+    "slug": "anvl-carrack",
+    "status": 200,
+    "host": "storage.fltyrd.net",
+    "type": "image/webp",
+    "bytes": 18344,
+    "pid": 23728,
+    "request": "32716146-5994-4b15-8e05-9d1c86c5bf92"
+  },
+  "policy": "External thumbnails only; source credit, no binary redistribution, no arbitrary URLs or credentials, no referrer, lazy loading, missing/unavailable state. Provider terms remain to qualify before redistribution/commercial use.",
+  "rights": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ",
+  "tests": {
+    "priorHostRun": 66,
+    "repeatMediaChecks": 8,
+    "failed": 0
+  }
+}

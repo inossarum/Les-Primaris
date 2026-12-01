@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {SHIP_MEDIA as media,safeImage,renderMedia} from "./public/ship-media.mjs";
+test("Carrack image source",()=>assert.ok((()=>safeImage("anvl-carrack")===media["anvl-carrack"])()));
+test("unknown model returns no remote image",()=>assert.ok((()=>safeImage("missing")===null)()));
+test("prototype key not resolved",()=>assert.ok((()=>safeImage("__proto__")===null)()));
+test("card requests lazy 500px image",()=>assert.ok((()=>renderMedia({slug:"anvl-carrack",name:"Carrack"}).includes('loading="lazy"')&&renderMedia({slug:"anvl-carrack",name:"Carrack"}).includes(media["anvl-carrack"]))()));
+test("alt text escaped",()=>assert.ok((()=>renderMedia({slug:"anvl-carrack",name:'A"<test>'}).includes('A&quot;&lt;test&gt;'))()));
+test("missing image explicit fallback",()=>assert.ok((()=>renderMedia({slug:"missing",name:"Unknown"}).includes("Visuel indisponible")&&!renderMedia({slug:"missing",name:"Unknown"}).includes("<img"))()));
+test("external images no referrer",()=>assert.ok((()=>renderMedia({slug:"anvl-carrack",name:"Carrack"}).includes('referrerpolicy="no-referrer"'))()));
+test("detail image eager",()=>assert.ok((()=>renderMedia({slug:"anvl-carrack",name:"Carrack"},true).includes('loading="eager"'))()));

@@ -41,3 +41,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## S7 — catalogue et flottes R6
 251 modèles FleetYards, fiche Carrack corroborée Wiki avec écarts indiqués. 18 flottes historiques, affectations locales validées, conservation des six identifiants de démo. Source : FLEET-PROVENANCE.json. Sans nouveau service ni connexion réelle. Contrôles dans hôte : 58. Tests Node : node --test model.test.mjs home.test.mjs careers.test.mjs fleet.test.mjs. Synchronisation automatique et équipages partagés à qualifier.
+
+## R7 — catalogue illustré
+251/251 modèles reliés à une vignette FleetYards. Images externes, CSP limitée aux trois hôtes, attribution, lazy loading et repli explicite. Carrack HTTP 200 WebP (18344 octets). Aucun service payant ni copie d'images. Tests hôte : 66 contrôles avant commit, 8 contrôles média répétés. Navigateur authentifié non attesté. Voir SHIP-MEDIA-PROVENANCE.json.

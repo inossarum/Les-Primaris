@@ -23,3 +23,6 @@ Références : https://api.star-citizen.wiki/developers ; https://github.com/fle
 
 ## Qualification catalogue R6
 Instantané FleetYards : 2026-12-01T22:07:43.9523631Z, 3 pages, 251/251 slugs uniques, GET public non authentifié via Bridge (PID 4056, exit 0, lecture 9f5df6ee-e341-4e7f-9689-1a5ed8149a50). Champs factuels minimaux : nom, fabricant, classification, rôle, équipage, fret, longueur, disponibilité. Pas de reproduction des descriptions ou images FleetYards ; attribution et lien. Wiki Carrack 4.10.3-LIVE.13165946 : 456 SCU, équipage 6–12, version et source explicites. Documentation : https://api.star-citizen.wiki/developers (crédit, non commercial). Aucun appel fournisseur depuis le navigateur, aucun compte lié, pas de clés. Quotas/licences des données FleetYards à confirmer avant synchronisation automatique. Les autres API restent conservées.
+
+### R7 — visuels FleetYards
+Affichage des URLs de vignette du catalogue par slug (aucun fichier image FleetYards copié). Attribution et mention fansite non officiel. Domaine de redirection storage.fltyrd.net vérifié sur Carrack ; chargement différé, pas de referrer et fallback explicite. Conditions fournisseur à confirmer avant réutilisation commerciale ou redistribution. Preuves : SHIP-MEDIA-PROVENANCE.json.
