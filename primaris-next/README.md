@@ -47,3 +47,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## R8 — atlas galactique
 90 systèmes Wiki, projection XY interactive, 66 objets détaillés de Stanton/Pyro/Nyx (sur 877 annoncés), 19 chapitres historiques illustrés. Schémas non officiels, lore distinct du canon et de la disponibilité en jeu. Tests : node --test atlas.test.mjs ; 12 contrôles hôte avant commit, suite complète à relire. Voir ATLAS-PROVENANCE.json.
+
+## R9 — atlas complet et ressources UEX
+877 objets sur 90 systèmes, 205 ressources UEX et 52 archives de commerces originales. Prix indicatifs, aucun achat, aucune connexion payante. Les images des astres demeurent schématiques. R9 : 11 contrôles hôte ciblés. Voir ATLAS-R9-PROVENANCE.json.

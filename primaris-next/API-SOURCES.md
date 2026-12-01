@@ -29,3 +29,6 @@ Affichage des URLs de vignette du catalogue par slug (aucun fichier image FleetY
 
 ### R8 — atlas
 L'ancien endpoint FleetYards starsystems ne répond plus en JSON. Star Citizen Wiki API `/api/starsystems?page%5Bsize%5D=100` et `/api/starsystems/{code}?include=celestialObjects` vérifiés par Bridge. 90 systèmes, 66 objets sur trois systèmes ; 877 objets annoncés par `/api/celestial-objects`. Aucun appel API à la visite. Attribution Wiki ; pas de garantie de jouabilité. Preuves ATLAS-PROVENANCE.json.
+
+### R9 — données complètes Wiki et UEX
+Wiki : 9 pages via page[size]=100 et page[number], 877 objets uniques associés aux systèmes par ID. UEX : GET https://api.uexcorp.uk/2.0/commodities (public, 205 visibles au 01/12/2026), documentation https://uexcorp.space/api/documentation/id/get_commodities/. Prix moyens par SCU, zéro non renseigné, disponibilité selon fournisseur. Aucun token ni synchronisation live. Visuels historiques commerces restaurés par SHA; aucune correspondance inventée avec des terminaux actifs.

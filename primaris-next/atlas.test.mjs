@@ -11,6 +11,6 @@ test("Nyx contient 14 objets",()=>assert.ok((()=>api.get("NYX")?.objects.length=
 test("projection de tous les systèmes",()=>assert.ok((()=>api.project().length===90&&api.project().every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=16&&p.x<=784&&p.y>=16&&p.y<=384))()));
 test("19 chapitres illustrés",()=>assert.ok((()=>api.lore?.length===19&&api.lore.every(x=>x.image.startsWith("./atlas/lore/")))()));
 test("lore clairement identifié",()=>assert.ok((()=>api.render("lore","","").includes("fiction roleplay"))()));
-test("filtre système sans donnée détaillée",()=>assert.ok((()=>api.render("system","NEXUS","").includes("Détail non importé"))()));
+test("Nexus dispose de fiches",()=>assert.ok(api.get("NEXUS").objects.length===11));
 test("projection navigable au clavier",()=>assert.ok((()=>api.render("map","","").includes('href="#/encyclopedie?system=STANTON"'))()));
 test("fiche inconnue sans exception",()=>assert.ok((()=>api.render("system","<script>","").includes("Système introuvable"))()));

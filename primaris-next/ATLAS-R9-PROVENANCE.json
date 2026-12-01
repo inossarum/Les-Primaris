@@ -1,0 +1,459 @@
+{
+  "sourceCommit": "319faedf7f53be87e413d8f1d306ad666e9b083b",
+  "date": "2026-12-01",
+  "wiki": {
+    "url": "https://api.star-citizen.wiki/api/celestial-objects",
+    "pages": 9,
+    "total": 877,
+    "systemCount": 90,
+    "coveredSystems": 90,
+    "orphanCount": 0,
+    "previousRecordsPreserved": 66
+  },
+  "uex": {
+    "url": "https://api.uexcorp.uk/2.0/commodities",
+    "visible": 205,
+    "fields": "facts and average prices; 0 as unknown, non-buyable/sellable suppressed"
+  },
+  "receipts": [
+    {
+      "pid": 36872,
+      "request": "e3870946-30cd-4ecb-86e6-ce31189efc94",
+      "exit": 0
+    },
+    {
+      "pid": 37364,
+      "request": "7eee3f23-679a-469d-a3f6-fa38d22ed349",
+      "exit": 0
+    },
+    {
+      "pid": 29216,
+      "request": "4f177a58-fbe6-4e4d-a1d9-c0d66c804d0c",
+      "exit": 0
+    },
+    {
+      "pid": 38624,
+      "request": "28e1ed88-98b3-4ebb-a532-945f69af70b4",
+      "exit": 0
+    }
+  ],
+  "shops": [
+    {
+      "name": "FPS armour",
+      "image": "./atlas/shops/FPS_armour.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/FPS_armour.webp",
+      "sha": "201ed78f6430d4dc7bade68b4b2262f07ab99559",
+      "bytes": 212500,
+      "target": "public/atlas/shops/FPS_armour.webp"
+    },
+    {
+      "name": "FTL courrier",
+      "image": "./atlas/shops/FTL_courrier.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/FTL_courrier.webp",
+      "sha": "4b690032627e752b2132027fe7d269b5e77d11c7",
+      "bytes": 1222052,
+      "target": "public/atlas/shops/FTL_courrier.webp"
+    },
+    {
+      "name": "G loc",
+      "image": "./atlas/shops/G_loc.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/G_loc.webp",
+      "sha": "97f6eb87249072afe699821d5a94f58e93a9b2f8",
+      "bytes": 2482032,
+      "target": "public/atlas/shops/G_loc.webp"
+    },
+    {
+      "name": "HD showcase",
+      "image": "./atlas/shops/HD_showcase.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/HD_showcase.webp",
+      "sha": "c66d726a0496de3a379bee48831225659ae15d99",
+      "bytes": 466198,
+      "target": "public/atlas/shops/HD_showcase.webp"
+    },
+    {
+      "name": "M&V",
+      "image": "./atlas/shops/M%26V.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/M&V.webp",
+      "sha": "0eba5434322516899d1301538745b460ff5dd22b",
+      "bytes": 391844,
+      "target": "public/atlas/shops/M&V.webp"
+    },
+    {
+      "name": "MT planetary services",
+      "image": "./atlas/shops/MT_planetary_services.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/MT_planetary_services.webp",
+      "sha": "4078c5d4d77fc5117c0f128bc2fb381f6364349e",
+      "bytes": 1190832,
+      "target": "public/atlas/shops/MT_planetary_services.webp"
+    },
+    {
+      "name": "NB interstellar spaceport",
+      "image": "./atlas/shops/NB_interstellar_spaceport.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/NB_interstellar_spaceport.webp",
+      "sha": "e3e738899d791632ca4323d996d146a1cab0acc3",
+      "bytes": 4035010,
+      "target": "public/atlas/shops/NB_interstellar_spaceport.webp"
+    },
+    {
+      "name": "admin office",
+      "image": "./atlas/shops/admin_office.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/admin_office.webp",
+      "sha": "7a7f7f7ef23e344abe237e3a7a70fb09cc7f2f4e",
+      "bytes": 479648,
+      "target": "public/atlas/shops/admin_office.webp"
+    },
+    {
+      "name": "aparelli",
+      "image": "./atlas/shops/aparelli.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/aparelli.webp",
+      "sha": "ff88bcb0eb7183620accba01b2e57489f013e27c",
+      "bytes": 285648,
+      "target": "public/atlas/shops/aparelli.webp"
+    },
+    {
+      "name": "astro armada",
+      "image": "./atlas/shops/astro_armada.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/astro_armada.webp",
+      "sha": "6ed84a6ad981f62cf038bca970e8167696d2d9fb",
+      "bytes": 1859428,
+      "target": "public/atlas/shops/astro_armada.webp"
+    },
+    {
+      "name": "brentworth care center",
+      "image": "./atlas/shops/brentworth_care_center.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/brentworth_care_center.webp",
+      "sha": "a56eb9d5b38296e6e2069a7c797e5e97ddd67869",
+      "bytes": 1461498,
+      "target": "public/atlas/shops/brentworth_care_center.webp"
+    },
+    {
+      "name": "cafe musain",
+      "image": "./atlas/shops/cafe_musain.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/cafe_musain.webp",
+      "sha": "1fe764fcc04f779ab9d5d573cb9b1869d64cc784",
+      "bytes": 631644,
+      "target": "public/atlas/shops/cafe_musain.webp"
+    },
+    {
+      "name": "casaba outlet",
+      "image": "./atlas/shops/casaba_outlet.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/casaba_outlet.webp",
+      "sha": "017f14a9276d4fcce9fb0a2e5a2e3e01002dabfb",
+      "bytes": 291358,
+      "target": "public/atlas/shops/casaba_outlet.webp"
+    },
+    {
+      "name": "centermass",
+      "image": "./atlas/shops/centermass.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/centermass.webp",
+      "sha": "85bb8db2075ca1d0b089122b0fa7ad40d29d5bb1",
+      "bytes": 138724,
+      "target": "public/atlas/shops/centermass.webp"
+    },
+    {
+      "name": "central business district",
+      "image": "./atlas/shops/central_business_district.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/central_business_district.webp",
+      "sha": "68bd132ac7e7d12d02460f0c8c6e8d87805a2734",
+      "bytes": 1218918,
+      "target": "public/atlas/shops/central_business_district.webp"
+    },
+    {
+      "name": "conscientious objects",
+      "image": "./atlas/shops/conscientious_objects.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/conscientious_objects.webp",
+      "sha": "15a8fba2ba1a6f6739bb8fe0868bff5f5d842747",
+      "bytes": 594252,
+      "target": "public/atlas/shops/conscientious_objects.webp"
+    },
+    {
+      "name": "cordrys",
+      "image": "./atlas/shops/cordrys.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/cordrys.webp",
+      "sha": "88872c5e688235a58351dfb44913f0b55e9336ed",
+      "bytes": 664530,
+      "target": "public/atlas/shops/cordrys.webp"
+    },
+    {
+      "name": "cubby blast",
+      "image": "./atlas/shops/cubby_blast.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/cubby_blast.webp",
+      "sha": "d3208b7d2d046d62071fa19d27bea072af9bc00f",
+      "bytes": 338226,
+      "target": "public/atlas/shops/cubby_blast.webp"
+    },
+    {
+      "name": "dumper s depot",
+      "image": "./atlas/shops/dumper_s_depot.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/dumper_s_depot.webp",
+      "sha": "8324b62de2b80fdfa720c15d7faee7ff01ac898e",
+      "bytes": 267484,
+      "target": "public/atlas/shops/dumper_s_depot.webp"
+    },
+    {
+      "name": "ellroys",
+      "image": "./atlas/shops/ellroys.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/ellroys.webp",
+      "sha": "74e8880d4e04ff788b514ab547ace7654ce901da",
+      "bytes": 1324182,
+      "target": "public/atlas/shops/ellroys.webp"
+    },
+    {
+      "name": "factory line",
+      "image": "./atlas/shops/factory_line.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/factory_line.webp",
+      "sha": "da19c4fcb19d282a1a2bf67dccfbd5f048f0d2ee",
+      "bytes": 981126,
+      "target": "public/atlas/shops/factory_line.webp"
+    },
+    {
+      "name": "garcias greens",
+      "image": "./atlas/shops/garcias_greens.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/garcias_greens.webp",
+      "sha": "ed3caf5d11e4b363282386a56ab6a9c233ecb10f",
+      "bytes": 1150222,
+      "target": "public/atlas/shops/garcias_greens.webp"
+    },
+    {
+      "name": "garrity defense",
+      "image": "./atlas/shops/garrity_defense.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/garrity_defense.webp",
+      "sha": "41770e061fe9f99bf9b920f20acf1ddbb911ed57",
+      "bytes": 1171766,
+      "target": "public/atlas/shops/garrity_defense.webp"
+    },
+    {
+      "name": "gift shop",
+      "image": "./atlas/shops/gift_shop.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/gift_shop.webp",
+      "sha": "dd94e16b06edbfa9d85f05d9a235d78bf6deedfe",
+      "bytes": 738392,
+      "target": "public/atlas/shops/gift_shop.webp"
+    },
+    {
+      "name": "grand barter",
+      "image": "./atlas/shops/grand_barter.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/grand_barter.webp",
+      "sha": "7aa5280b49580482499bc159d201b4e3a09a44ad",
+      "bytes": 1034802,
+      "target": "public/atlas/shops/grand_barter.webp"
+    },
+    {
+      "name": "hospital area 18",
+      "image": "./atlas/shops/hospital_area_18.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/hospital_area_18.webp",
+      "sha": "aa9280fb8f66b8abaffa2fedd41da1053d8bf88a",
+      "bytes": 661260,
+      "target": "public/atlas/shops/hospital_area_18.webp"
+    },
+    {
+      "name": "io north tower",
+      "image": "./atlas/shops/io_north_tower.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/io_north_tower.webp",
+      "sha": "f1fb0d2fe563ae606a3a07964b62454ddc681043",
+      "bytes": 2354494,
+      "target": "public/atlas/shops/io_north_tower.webp"
+    },
+    {
+      "name": "kc trending",
+      "image": "./atlas/shops/kc_trending.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/kc_trending.webp",
+      "sha": "b441914632a1e0e8aac32f4433fc051690f6b2ca",
+      "bytes": 1292070,
+      "target": "public/atlas/shops/kc_trending.webp"
+    },
+    {
+      "name": "landing services",
+      "image": "./atlas/shops/landing_services.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/landing_services.webp",
+      "sha": "e2c79629cfefa3e1a35a74076203de49349b5da6",
+      "bytes": 1394034,
+      "target": "public/atlas/shops/landing_services.webp"
+    },
+    {
+      "name": "levski hospital",
+      "image": "./atlas/shops/levski_hospital.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/levski_hospital.webp",
+      "sha": "4498fa72eb339b59e228c1b308021240ce0beeb8",
+      "bytes": 312738,
+      "target": "public/atlas/shops/levski_hospital.webp"
+    },
+    {
+      "name": "live fire weapons",
+      "image": "./atlas/shops/live_fire_weapons.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/live_fire_weapons.webp",
+      "sha": "fcf74599c3570a832435da227896a8f59fdd8900",
+      "bytes": 203192,
+      "target": "public/atlas/shops/live_fire_weapons.webp"
+    },
+    {
+      "name": "maria pure of heart",
+      "image": "./atlas/shops/maria_pure_of_heart.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/maria_pure_of_heart.webp",
+      "sha": "db0870f33363bb5cb155587c736390c095ea4cc5",
+      "bytes": 1299038,
+      "target": "public/atlas/shops/maria_pure_of_heart.webp"
+    },
+    {
+      "name": "mining kiosk",
+      "image": "./atlas/shops/mining_kiosk.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/mining_kiosk.webp",
+      "sha": "3075067d80cbbd8143e3a3529ec5edba0518db66",
+      "bytes": 3287486,
+      "target": "public/atlas/shops/mining_kiosk.webp"
+    },
+    {
+      "name": "new deal",
+      "image": "./atlas/shops/new_deal.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/new_deal.webp",
+      "sha": "236fc42a176ed25c0f7f6dd8299e614bd57cb126",
+      "bytes": 1674688,
+      "target": "public/atlas/shops/new_deal.webp"
+    },
+    {
+      "name": "old 38",
+      "image": "./atlas/shops/old_38.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/old_38.webp",
+      "sha": "2a6ef19c97174161f6a4725241debe7e4d9dc106",
+      "bytes": 235890,
+      "target": "public/atlas/shops/old_38.webp"
+    },
+    {
+      "name": "omega pro",
+      "image": "./atlas/shops/omega_pro.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/omega_pro.webp",
+      "sha": "3cb7facbd418460f9a765ebb8c1589fb5938fa3c",
+      "bytes": 1227422,
+      "target": "public/atlas/shops/omega_pro.webp"
+    },
+    {
+      "name": "ore sales",
+      "image": "./atlas/shops/ore_sales.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/ore_sales.webp",
+      "sha": "a5e0bac0111bdaf6bdd1fc6e8642ddb501dd5396",
+      "bytes": 403948,
+      "target": "public/atlas/shops/ore_sales.webp"
+    },
+    {
+      "name": "pharmacy",
+      "image": "./atlas/shops/pharmacy.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/pharmacy.webp",
+      "sha": "715b7f482149d772fc80164301412e802542f137",
+      "bytes": 430514,
+      "target": "public/atlas/shops/pharmacy.webp"
+    },
+    {
+      "name": "platinum bay",
+      "image": "./atlas/shops/platinum_bay.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/platinum_bay.webp",
+      "sha": "8dcbd6661af68eaf00991ced5536a24e61f33780",
+      "bytes": 199432,
+      "target": "public/atlas/shops/platinum_bay.webp"
+    },
+    {
+      "name": "racing bar",
+      "image": "./atlas/shops/racing_bar.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/racing_bar.webp",
+      "sha": "f5c67d3c423e199e8c42fd1d6403f1368cd6c960",
+      "bytes": 723852,
+      "target": "public/atlas/shops/racing_bar.webp"
+    },
+    {
+      "name": "shubin interstellar",
+      "image": "./atlas/shops/shubin_interstellar.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/shubin_interstellar.webp",
+      "sha": "235d792a9d7d63f23944205e61114a77dad8c1e2",
+      "bytes": 1157716,
+      "target": "public/atlas/shops/shubin_interstellar.webp"
+    },
+    {
+      "name": "skutters",
+      "image": "./atlas/shops/skutters.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/skutters.webp",
+      "sha": "867aa055603a1b285afcaa64d015978ebe18b8fa",
+      "bytes": 2560438,
+      "target": "public/atlas/shops/skutters.webp"
+    },
+    {
+      "name": "supply shop",
+      "image": "./atlas/shops/supply_shop.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/supply_shop.webp",
+      "sha": "2296cb65b46cb601855a88a8bffcc1fad93d7c96",
+      "bytes": 433104,
+      "target": "public/atlas/shops/supply_shop.webp"
+    },
+    {
+      "name": "tammany and sons",
+      "image": "./atlas/shops/tammany_and_sons.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/tammany_and_sons.webp",
+      "sha": "605efccbe883d41043454371611734819065033b",
+      "bytes": 1835692,
+      "target": "public/atlas/shops/tammany_and_sons.webp"
+    },
+    {
+      "name": "teachs ship shop",
+      "image": "./atlas/shops/teachs_ship_shop.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/teachs_ship_shop.webp",
+      "sha": "7ec3d98744ed0b6d8c5e2585e3f935895b8fe056",
+      "bytes": 256968,
+      "target": "public/atlas/shops/teachs_ship_shop.webp"
+    },
+    {
+      "name": "technotic",
+      "image": "./atlas/shops/technotic.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/technotic.webp",
+      "sha": "f5d4f50ac9ccc73dff9ec46a646b3b6a005b6639",
+      "bytes": 384698,
+      "target": "public/atlas/shops/technotic.webp"
+    },
+    {
+      "name": "trade & development division",
+      "image": "./atlas/shops/trade_%26_development_division.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/trade_&_development_division.webp",
+      "sha": "75896333f1f9bdb9ef1ee3ab5c0c638f6a03eaab",
+      "bytes": 404284,
+      "target": "public/atlas/shops/trade_&_development_division.webp"
+    },
+    {
+      "name": "traveler rentals",
+      "image": "./atlas/shops/traveler_rentals.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/traveler_rentals.webp",
+      "sha": "d16bc3476161c24d2786ae6cc50fd6e318eddd2d",
+      "bytes": 190694,
+      "target": "public/atlas/shops/traveler_rentals.webp"
+    },
+    {
+      "name": "twyns",
+      "image": "./atlas/shops/twyns.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/twyns.webp",
+      "sha": "76d5f5e9c8187d98467e1e7b2474ddb006cf9922",
+      "bytes": 1169720,
+      "target": "public/atlas/shops/twyns.webp"
+    },
+    {
+      "name": "vantage rentals",
+      "image": "./atlas/shops/vantage_rentals.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/vantage_rentals.webp",
+      "sha": "eb93ad6077ceab4fcbea58f16fa9f3b5ce8074d3",
+      "bytes": 366468,
+      "target": "public/atlas/shops/vantage_rentals.webp"
+    },
+    {
+      "name": "wallys",
+      "image": "./atlas/shops/wallys.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/wallys.webp",
+      "sha": "ce320857a77e109813a3d20575c14a7a1800cb83",
+      "bytes": 482070,
+      "target": "public/atlas/shops/wallys.webp"
+    },
+    {
+      "name": "whammers",
+      "image": "./atlas/shops/whammers.webp",
+      "source": "public/assets/img/StarCitizenEncyclopedia/encyclopediaShopsBackgrounds/whammers.webp",
+      "sha": "a077b2be3f9b943d591440bee0f46734ce81ccb7",
+      "bytes": 478938,
+      "target": "public/atlas/shops/whammers.webp"
+    }
+  ],
+  "limitations": "No new planet images; schematic symbols; historical commerce images not proof of game availability, locations or inventory; public data snapshot, no live trading or membership writes."
+}

@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as atlas from "./public/atlas.mjs";
+import {findCommodities,renderResources} from "./public/economy.mjs";
+const eco={find:findCommodities,render:renderResources};
+test("877 objets consultables",()=>assert.ok((()=>atlas.findSystems("").reduce((n,s)=>n+atlas.getSystem(s.c).objects.length,0)===877)()));
+test("Nexus possède ses objets",()=>assert.ok((()=>atlas.getSystem("NEXUS").objects.length===11)()));
+test("205 marchandises visibles",()=>assert.ok((()=>eco.find("").length===205)()));
+test("Agricium prix moyen achat source",()=>assert.ok((()=>eco.find("Agricium").find(x=>x.name==="Agricium")?.buy===8213)()));
+test("Minerai sans cours achat non assimilé à zéro",()=>assert.ok((()=>eco.find("Agricium (Ore)")[0]?.buy===null)()));
+test("Recherche sans résultat",()=>assert.ok((()=>eco.find("zzzz-not-found").length===0)()));
+test("Prix non garantis",()=>assert.ok((()=>eco.render("").includes("prix moyens")&&eco.render("").includes("pas un devis"))()));
+test("Navigation ressources",()=>assert.ok((()=>atlas.atlasRoute("#/encyclopedie?mode=resources").mode==="resources")()));
+test("Fiches boutiques illustrées",()=>assert.ok((()=>atlas.renderAtlas("shops","","").includes("./atlas/shops/"))()));
+test("Galerie historique",()=>assert.ok((()=>atlas.renderAtlas("shops","","").includes("archives historiques"))()));
+test("Paramètre malformé récupérable",()=>assert.ok((()=>atlas.atlasRoute("#/encyclopedie?system=%ZZ").code==="")()));
