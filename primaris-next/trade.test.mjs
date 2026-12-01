@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as api from "./public/trade.mjs";
+test("capital et capacité bornent la quantité",()=>assert.ok((()=>api.calculateTrade({capacity:100,budget:550,buy:10,sell:15,fees:50})?.quantity===50)()));
+test("coût et bénéfice nets",()=>assert.ok((()=>api.calculateTrade({capacity:100,budget:550,buy:10,sell:15,fees:50})?.profit===200)()));
+test("perte visible",()=>assert.ok((()=>api.calculateTrade({capacity:10,budget:100,buy:10,sell:8,fees:0})?.profit===-20)()));
+test("prix zéro refusé",()=>assert.ok((()=>api.calculateTrade({capacity:10,budget:100,buy:0,sell:8,fees:0})===null)()));
+test("budget inférieur aux frais",()=>assert.ok((()=>api.calculateTrade({capacity:10,budget:10,buy:10,sell:8,fees:20})===null)()));
+test("capacité négative refusée",()=>assert.ok((()=>api.calculateTrade({capacity:-1,budget:100,buy:10,sell:15,fees:0})===null)()));
+test("NaN refusé",()=>assert.ok((()=>api.calculateTrade({capacity:10,budget:NaN,buy:10,sell:15,fees:0})===null)()));
+test("versions différentes exclues",()=>assert.ok((()=>api.compareQuotes([{terminal:1,buy:10,version:"a"},{terminal:2,sell:20,version:"b"}],100,1000,0).length===0)()));
+test("même terminal exclu",()=>assert.ok((()=>api.compareQuotes([{terminal:1,buy:10,sell:20,version:"a"}],100,1000,0).length===0)()));
+test("comparaison bénéfice net",()=>assert.ok((()=>api.compareQuotes([{terminal:1,buy:10,version:"a"},{terminal:2,sell:20,version:"a"},{terminal:3,sell:15,version:"a"}],10,100,0)[0]?.to===2)()));
+test("rendement raffinage",()=>assert.ok((()=>api.refine({ore:10,yieldPct:80,sell:100,fees:200,rawValue:300})?.profit===300)()));
+test("rendement supérieur à 100 refusé",()=>assert.ok((()=>api.refine({ore:10,yieldPct:101,sell:100,fees:200,rawValue:300})===null)()));
+test("hangar proposé en priorité",()=>assert.ok((()=>api.renderTrade(["carrack"]).includes('Hangar personnel')&&api.renderTrade(["carrack"]).includes('Carrack'))()));

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "base": "ef8892057065ee1b7e1ce0117ed3067c2d6745db",
+  "receipts": [
+    {
+      "pid": 38168,
+      "request": "b4cc9e6b-ec77-4fca-bb04-5ec507cba278",
+      "exit": 0
+    },
+    {
+      "pid": 25436,
+      "request": "48611956-47e9-4625-ab78-bcefa0671678",
+      "exit": 0
+    },
+    {
+      "pid": 22280,
+      "request": "a1288b91-d1bf-4cd8-8db1-22e3083cbcff",
+      "exit": 0
+    }
+  ],
+  "rawQuotes": 191,
+  "qualifiedQuotes": 191,
+  "terminals": 114,
+  "commodities": [
+    1,
+    3,
+    5,
+    33,
+    47,
+    51
+  ],
+  "assumptions": "prices per SCU; budget includes fees; whole SCU; compatible quote versions; terminal availability flags; no stock, travel time or container guarantee; manual refining inputs; no live orders or keys",
+  "validation": "13 host checks, native browser pending"
+}

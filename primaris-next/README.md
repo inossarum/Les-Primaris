@@ -50,3 +50,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## R9 — atlas complet et ressources UEX
 877 objets sur 90 systèmes, 205 ressources UEX et 52 archives de commerces originales. Prix indicatifs, aucun achat, aucune connexion payante. Les images des astres demeurent schématiques. R9 : 11 contrôles hôte ciblés. Voir ATLAS-R9-PROVENANCE.json.
+
+## R10 — préparation commerciale
+114 terminaux visibles et disponibles selon UEX, 191/191 relevés retenus sur six marchandises. Calcul de fret/capital/frais/gain, comparaison de prix par terminal à version identique, sélection hangar, simulation manuelle raffinage. Aucun stock ni trajet garanti. 13 contrôles ciblés dans hôte, suite à relire. Tests node --test *.test.mjs. Voir TRADE-PROVENANCE.json.

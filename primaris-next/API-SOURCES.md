@@ -32,3 +32,6 @@ L'ancien endpoint FleetYards starsystems ne répond plus en JSON. Star Citizen W
 
 ### R9 — données complètes Wiki et UEX
 Wiki : 9 pages via page[size]=100 et page[number], 877 objets uniques associés aux systèmes par ID. UEX : GET https://api.uexcorp.uk/2.0/commodities (public, 205 visibles au 01/12/2026), documentation https://uexcorp.space/api/documentation/id/get_commodities/. Prix moyens par SCU, zéro non renseigné, disponibilité selon fournisseur. Aucun token ni synchronisation live. Visuels historiques commerces restaurés par SHA; aucune correspondance inventée avec des terminaux actifs.
+
+### R10 — UEX terminaux et prix
+GET /terminals et /commodities_prices?id_commodity=1,3,5,33,47,51 (requêtes séparées). Références : https://uexcorp.space/api/documentation/id/get_commodities_prices/ et https://uexcorp.space/api/documentation/id/get_terminals/. Comparaisons d'instantanés, versions identiques, aucune transaction, ni prix/stock/route garantis. Voir TRADE-PROVENANCE.json.
