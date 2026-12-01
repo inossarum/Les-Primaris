@@ -1,0 +1,28 @@
+# Primaris — Horizon Operations (V1)
+
+Prototype interactif indépendant du React/Firebase historique, dans une branche isolée. Nouvelle direction graphique originale : interface de commandement spatial, palette nuit/acier/cyan/or. Aucun asset ancien, aucun logo RSI repris. Inspiration fonctionnelle : hub d'organisation RSI et encyclopédie Galactapedia, pas de copie d'interface.
+
+## Exécution
+
+- Depuis primaris-next : `node --test model.test.mjs` (Node 20+).
+- Aperçu local : `python -m http.server 8080 --directory public`, puis http://localhost:8080.
+- Cloudflare Workers Static Assets : `npx wrangler deploy --config wrangler.jsonc` **seulement après vérification de l'autorisation de publication**. Aucun Worker JS, D1, R2 ou service facturable. Le dossier public est l'unique sortie à publier. Cloudflare Pages peut aussi servir ce dossier sans build.
+
+## Modules
+
+Onze routes, filtres, fiches, sélection de vaisseaux et suivi de missions en local. Les données sont fictives. Pas d'authentification, de paiement, de modification serveur ni de droits administratifs réels. Pas de dépendance externe à l'exécution, pas de télémétrie. Les règles de sécurité Firebase ne sont pas présumées valides. L'API FleetYards et les données de l'ancien site ne sont pas interrogées.
+
+## Roadmap stable PRIMARIS-NEXT-20261201
+
+1. S1 inventaire Git et conservation historique — PASS, base ff33df53b44324dcbf3d20453fda7078c00e0151.
+2. S2 design original et navigation — candidat source.
+3. S3 catalogue/missions/hangar de démonstration — candidat source ; 16 contrôles de logique exécutés dans l'hôte avant création de l'arbre.
+4. S4 tests navigateur desktop/mobile, accessibilité et sécurité — PENDING.
+5. S5 publication Cloudflare statique isolée et vérification HTTP — PENDING.
+6. S6 authentification réelle, rôles, règles de données et audit de l'existant — PENDING.
+7. S7 migration progressive des données, fonctions civiles/militaires, équipages, grades, promotions, marketplace et réseau social — PENDING.
+8. S8 E2E complet, sauvegarde/rollback et validation propriétaire — PENDING.
+
+Décisions : V1 sans dépendances de runtime et sans migration destructive ; stockage local de démonstration ; modules métier détaillés ultérieurement avec backend sécurisé. Aucun changement de branche historique ou d'infrastructure Synestra. FREE_ONLY. Aucune GitHub Actions.
+
+Sources : https://robertsspaceindustries.com/en/community/orgs ; https://developers.cloudflare.com/workers/static-assets/binding/ ; https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/.
