@@ -35,3 +35,6 @@ Le projet Pages les-primaris-preview est lié à la branche de refonte et publie
 
 ## S2 — identité officielle R4
 Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementaux + variante multidépartement conservés à l'identique. Provenance : [BRAND-ASSETS.json](BRAND-ASSETS.json). Les logos sont affichés dans l'en-tête, le favicon, les branches de l'accueil, le pied de page et les cartes organisation/carrières. Aucun changement de source API.
+
+## S7 — catalogue historique
+116 métiers civils, 10 catégories, huit divisions militaires et 23 grades repris. Les anciens placeholders de carrière militaire ne sont pas publiés. 48 icônes réutilisées par SHA. Source : CAREERS-PROVENANCE.json. Test : node --test model.test.mjs home.test.mjs careers.test.mjs. Contrôles dans hôte : 47, navigateur restant.

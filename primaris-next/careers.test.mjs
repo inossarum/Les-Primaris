@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DEPARTMENTS as catalog,RANK_GROUPS as rankGroups,findCareers as searchCareer,departmentFromHash} from "./public/careers.mjs";
+test("116 carrières civiles historiques",()=>assert.ok((()=>catalog.flatMap(x=>x.jobs).length===116)()));
+test("10 catégories civiles et 8 militaires",()=>assert.ok((()=>catalog.filter(x=>x.category==="Civil").length===10&&catalog.filter(x=>x.category==="Militaire").length===8)()));
+test("recherche du pionnier",()=>assert.ok((()=>searchCareer("pionnier","Civil").some(x=>x.id==="explorationDepartment"&&x.jobs.some(j=>j.id==="chief-explorer")))()));
+test("filtre secteur militaire",()=>assert.ok((()=>searchCareer("","Militaire").length===8)()));
+test("filtre département valide",()=>assert.ok((()=>searchCareer("","Civil","explorationDepartment").length===1)()));
+test("filtre département inconnu",()=>assert.ok((()=>searchCareer("","Civil","bogus").length===0)()));
+test("recherche sans résultat",()=>assert.ok((()=>searchCareer("zzzz-not-found","Tous").length===0)()));
+test("grades historiques",()=>assert.ok((()=>rankGroups.flatMap(x=>x[1]).length===23)()));
+test("identifiants métiers uniques",()=>assert.ok((()=>new Set(catalog.flatMap(x=>x.jobs.map(j=>j.id))).size===116)()));
+test("route département stable",()=>assert.equal(departmentFromHash("#/carrieres?secteur=Civil&departement=explorationDepartment"),"explorationDepartment"));

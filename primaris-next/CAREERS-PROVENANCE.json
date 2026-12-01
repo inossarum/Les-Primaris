@@ -1,0 +1,252 @@
+{
+  "sourceCommit": "ff33df53b44324dcbf3d20453fda7078c00e0151",
+  "sourceBlobs": [
+    "a0ca162abc0a90b4b834e2db1d3b9fbf7601d19d",
+    "feb22c1c68e176553487b2209c78940a11937ba2",
+    "7cbfa6376aecc0f415278c533da3478b5dd9c030"
+  ],
+  "civilJobs": 116,
+  "militaryPlaceholderPolicy": "excluded; division summaries editorial, not approved roles",
+  "assets": [
+    {
+      "source": "public/assets/img/departments/jobs/primarque.webp",
+      "target": "public/brand/jobs/primarque.webp",
+      "sha": "c0f8a15cd2f81211d464959748c1ab089d91ff06"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/civilianExecutioner.webp",
+      "target": "public/brand/jobs/civilianExecutioner.webp",
+      "sha": "0c14123585e93317b12401076a6285992d701f01"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/treasurer.webp",
+      "target": "public/brand/jobs/treasurer.webp",
+      "sha": "335a1d7e9d007221930ef0f72ddcbc3045dc9141"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/polemarque.webp",
+      "target": "public/brand/jobs/polemarque.webp",
+      "sha": "637e8b6af0cb12aa6fb0e0c6c6e8cea01ceb82b9"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/academyDirector.webp",
+      "target": "public/brand/jobs/academyDirector.webp",
+      "sha": "d7a34daf073de5428a0c3e279f4f8be44091dbaa"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/academyTeamChief.webp",
+      "target": "public/brand/jobs/academyTeamChief.webp",
+      "sha": "e7abcc2110022af108c2b1ac40d0b0d130aeb7cd"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/academyTeacher.webp",
+      "target": "public/brand/jobs/academyTeacher.webp",
+      "sha": "21755b359634b17c71680df6b427515e6c1aedad"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/academyIntern.webp",
+      "target": "public/brand/jobs/academyIntern.webp",
+      "sha": "c48ad1876f9de35f3b8626431e126270357f12d1"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationDirector.webp",
+      "target": "public/brand/jobs/explorationDirector.webp",
+      "sha": "46ac8b9ad2e58d7662b8aa61097a8abdf68f6f85"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationSectorChief.webp",
+      "target": "public/brand/jobs/explorationSectorChief.webp",
+      "sha": "9a215cdce7c4db986245bebe05c9a7d5b3daccfb"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationExplorerChief.webp",
+      "target": "public/brand/jobs/explorationExplorerChief.webp",
+      "sha": "81f846437d908d8b48f1473d3fa682e02a195dd8"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationExplorer.webp",
+      "target": "public/brand/jobs/explorationExplorer.webp",
+      "sha": "778b0f72df0fba3d3da263b0fb3fc338194350d1"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationExplorerApprentice.webp",
+      "target": "public/brand/jobs/explorationExplorerApprentice.webp",
+      "sha": "a99a850cc7e8c73d3e70fb612018ff6ea0936205"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationNavigatorChief.webp",
+      "target": "public/brand/jobs/explorationNavigatorChief.webp",
+      "sha": "c020391290be9cb88151df06208d72936b0fada3"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationNavigator.webp",
+      "target": "public/brand/jobs/explorationNavigator.webp",
+      "sha": "cf88ed7b49ef23e17ee05333cfee19b792a33220"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationNavigatorApprentice.webp",
+      "target": "public/brand/jobs/explorationNavigatorApprentice.webp",
+      "sha": "5f54bb3bd5f9653065207c562463f3c8f2f9fa3b"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationGroundVehiculeDriverChief.webp",
+      "target": "public/brand/jobs/explorationGroundVehiculeDriverChief.webp",
+      "sha": "256ed2b9c9da529e7bf1ac62516d8ffe4144e9f1"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationGroundVehiculeDriver.webp",
+      "target": "public/brand/jobs/explorationGroundVehiculeDriver.webp",
+      "sha": "55d5cc4e81ce9a3ddf1514abcf0d9f5731130eaf"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/explorationGroundVehiculeDriverApprentice.webp",
+      "target": "public/brand/jobs/explorationGroundVehiculeDriverApprentice.webp",
+      "sha": "9ddc31d070763b79151f1a082de5033f0beee361"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/touringDirector.webp",
+      "target": "public/brand/jobs/touringDirector.webp",
+      "sha": "2b2a7ef09fabd72bd25c82a36472d0996274ad6b"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/touringSectorChief.webp",
+      "target": "public/brand/jobs/touringSectorChief.webp",
+      "sha": "01c957b5ee216fc8da079b8e072824aa57077288"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/touringFleetChief.webp",
+      "target": "public/brand/jobs/touringFleetChief.webp",
+      "sha": "39a1dc66165582db10c8790c34f4ce4b7e018680"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/touringCaptain.webp",
+      "target": "public/brand/jobs/touringCaptain.webp",
+      "sha": "5ca93a5cf110014bb7ae83635836599b48583968"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/touringCookChief.webp",
+      "target": "public/brand/jobs/touringCookChief.webp",
+      "sha": "b7ac14c9002c0b8d94acf8ba25e88196c1784aec"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/exploration.webp",
+      "target": "public/brand/jobs/exploration.webp",
+      "sha": "ba99bbca5347071395dd5c08078fe2c296f23fc3"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingDirector.webp",
+      "target": "public/brand/jobs/tradingDirector.webp",
+      "sha": "6131400eaeef8b76ddd8d0e92b474019a6735a9f"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingSectorChief.webp",
+      "target": "public/brand/jobs/tradingSectorChief.webp",
+      "sha": "0737ac549b839f085ae48b5e9730c8a146a9ddf9"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingFleetTravelingMerchantChief.webp",
+      "target": "public/brand/jobs/tradingFleetTravelingMerchantChief.webp",
+      "sha": "7f73b8642d7ae5a989deecca5526cf51b6637ad8"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingCapitalTravellingMerchant.webp",
+      "target": "public/brand/jobs/tradingCapitalTravellingMerchant.webp",
+      "sha": "c5877ea884b388d6a8a559171c50f965107af064"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingLargeTravellingMerchant.webp",
+      "target": "public/brand/jobs/tradingLargeTravellingMerchant.webp",
+      "sha": "66fc694441daedd426c96c2639cd39e8127397ec"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingMediumTravellingMerchant.webp",
+      "target": "public/brand/jobs/tradingMediumTravellingMerchant.webp",
+      "sha": "f76aee68b987771058734e1cc59c979f2cd267e2"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingLightTravellingMerchant.webp",
+      "target": "public/brand/jobs/tradingLightTravellingMerchant.webp",
+      "sha": "8c8fc1e4990dcc190d2dac7a899d442629f41bec"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/trading.webp",
+      "target": "public/brand/jobs/trading.webp",
+      "sha": "ca16a740bbff0723c59cc7e667d9720d6fa4c680"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingDeliveryManChief.webp",
+      "target": "public/brand/jobs/tradingDeliveryManChief.webp",
+      "sha": "c6d656bc62f22a7787c96b4757235c58e0b4cf54"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingDeliveryMan.webp",
+      "target": "public/brand/jobs/tradingDeliveryMan.webp",
+      "sha": "65e3d0507fad93cf6fd69c59dcaf5611f0a2ef82"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingDeliveryManApprentice.webp",
+      "target": "public/brand/jobs/tradingDeliveryManApprentice.webp",
+      "sha": "4a8865502942cf9a2e9015ed64d2a8d00b109f85"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingTaxiTeamChief.webp",
+      "target": "public/brand/jobs/tradingTaxiTeamChief.webp",
+      "sha": "52776fc6a90921bdff7e935a8be9f29d0db1387d"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingTaxi.webp",
+      "target": "public/brand/jobs/tradingTaxi.webp",
+      "sha": "bf08a92dfe63360871ca1d4747ece35df532a565"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/tradingPrivateDriver.webp",
+      "target": "public/brand/jobs/tradingPrivateDriver.webp",
+      "sha": "f0c7aed0f488960399641bd22358ece8aeb438eb"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/industryDirector.webp",
+      "target": "public/brand/jobs/industryDirector.webp",
+      "sha": "f2fb7ec83066084c39b37c3d300fc0be51010161"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/industrySectorChief.webp",
+      "target": "public/brand/jobs/industrySectorChief.webp",
+      "sha": "16e12976eed81f0320c41d0e736dad0b3a4f3202"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/industryFleetMinorChief.webp",
+      "target": "public/brand/jobs/industryFleetMinorChief.webp",
+      "sha": "25e0affaa14a14e50a2d32973729859605f28b59"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/industryMinorCapitalShipChief.webp",
+      "target": "public/brand/jobs/industryMinorCapitalShipChief.webp",
+      "sha": "a1abeaf308d55182dc7a2ad7ea10f78477f2d0ef"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/industryMinorChief.webp",
+      "target": "public/brand/jobs/industryMinorChief.webp",
+      "sha": "d690be8af01b06281f27d296397f134a97053f34"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/sciences.webp",
+      "target": "public/brand/jobs/sciences.webp",
+      "sha": "72f94c9bb538ef0c04a1bfbfda2dae927ed67f07"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/medicine.webp",
+      "target": "public/brand/jobs/medicine.webp",
+      "sha": "242f1a2e4f214a3efe2d1b2b3c597a669e3f0f2e"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/culture.webp",
+      "target": "public/brand/jobs/culture.webp",
+      "sha": "afeb5e6a6545baf8da1fe257e47cc6549ebc11c4"
+    },
+    {
+      "source": "public/assets/img/departments/jobs/phoenix.webp",
+      "target": "public/brand/jobs/phoenix.webp",
+      "sha": "7445a16ce736606e6a752b2969de1b45cd18389f"
+    }
+  ]
+}
