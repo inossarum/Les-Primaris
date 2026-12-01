@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {NAV} from "./public/model.mjs";
+const html=readFileSync(new URL("./public/index.html",import.meta.url),"utf8");
+test("identité unique",()=>assert.ok((h=>! /Horizon Operations/i.test(h)&&h.includes("<title>Les Primaris</title>"))(html)));
+test("accueil lisible sans JS",()=>assert.ok((h=>/<div id="view"[^>]*>[\s\S]*?<h1[^>]*>/.test(h))(html)));
+test("identité historique",()=>assert.ok((h=>/renaissance/i.test(h)&&/sécurité/i.test(h)&&/richesse/i.test(h)&&/prospérité/i.test(h))(html)));
+test("branches civile et militaire",()=>assert.ok((h=>h.includes("Exercitus Primaris")&&h.includes("Secteur civil"))(html)));
+test("accès membres distinct",()=>assert.ok((h=>h.includes('href="#/profil"')&&h.includes('href="#/carrieres"'))(html)));
+test("aucun chiffre de membre fictif",()=>assert.ok((h=>! /membres actifs|recrutement ouvert/i.test(h))(html)));
+test("contenu autonome",()=>assert.ok((h=>h.includes('class="public-hero"')&&h.includes('class="public-join"'))(html)));
+test("image locale préchargée",()=>assert.ok((h=>h.includes('rel="preload" as="image" href="./frontier.svg"'))(html)));
+test("preview non indexée",()=>assert.ok((h=>h.includes('name="robots" content="noindex,nofollow"'))(html)));
+test("routes publiques connues",()=>{for(const [,route] of html.matchAll(/href="#\/([^"]+)"/g))assert.ok(NAV.some(r=>r[0]===route));});

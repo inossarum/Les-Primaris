@@ -1,4 +1,4 @@
-# Primaris — Horizon Operations (V1)
+# Les Primaris (V1)
 
 Prototype interactif indépendant du React/Firebase historique, dans une branche isolée. Nouvelle direction graphique originale : interface de commandement spatial, palette nuit/acier/cyan/or. Aucun asset ancien, aucun logo RSI repris. Inspiration fonctionnelle : hub d'organisation RSI et encyclopédie Galactapedia, pas de copie d'interface.
 
@@ -26,3 +26,6 @@ Onze routes, filtres, fiches, sélection de vaisseaux et suivi de missions en lo
 Décisions : V1 sans dépendances de runtime et sans migration destructive ; stockage local de démonstration ; modules métier détaillés ultérieurement avec backend sécurisé. Aucun changement de branche historique ou d'infrastructure Synestra. FREE_ONLY. Aucune GitHub Actions.
 
 Sources : https://robertsspaceindustries.com/en/community/orgs ; https://developers.cloudflare.com/workers/static-assets/binding/ ; https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/.
+
+## S2 — accueil public R2 (2026-12-01)
+Accueil éditorial indépendant du tableau de bord, identité Les Primaris, récit historique adapté de src/pages/Home.js au commit ff33df53b44324dcbf3d20453fda7078c00e0151, illustrations SVG originales (frontier/colony/fleet), CSS isolée, liens vers les modules existants. Aucun asset externe ni donnée réelle. Pages de carrières partagées (filtrage manuel civil/militaire). 9 assertions de contenu exécutées avant/après, 16 régressions modèle exécutées, liens internes vérifiés. Test reproductible : node --test model.test.mjs home.test.mjs. Tests réels navigateur et déploiement encore non attestés.
