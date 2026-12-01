@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-01",
+  "source": "https://api.star-citizen.wiki/api/starsystems",
+  "systemCount": 90,
+  "objectCount": 66,
+  "totalObjectsAdvertised": 877,
+  "detailSystems": [
+    "STANTON",
+    "PYRO",
+    "NYX"
+  ],
+  "bridgeReceipts": [
+    "c90fc9a3-e566-4d58-a2ba-2c8c062abb2e",
+    "4a0cf348-220b-402d-b953-542254872fa0"
+  ],
+  "legacySourceCommit": "ff33df53b44324dcbf3d20453fda7078c00e0151",
+  "loreSourceBlob": "63f3ed155835ba8381bc97ff5e8cde7410410b5e",
+  "assets": [
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/1944.webp",
+      "sha": "823cc62c7f841ec57676cd76cd132118931df898",
+      "bytes": 318952,
+      "target": "public/atlas/lore/1944.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2000.webp",
+      "sha": "d933a08439a119ba99b4957332f7b163775d7157",
+      "bytes": 775904,
+      "target": "public/atlas/lore/2000.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2075.webp",
+      "sha": "c0c0105ff33e5a0338796ac8f8997b85e04dec0b",
+      "bytes": 211378,
+      "target": "public/atlas/lore/2075.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/terraformeur.webp",
+      "sha": "9350821a79e29f9de38372f7e1c408e2169e5e9b",
+      "bytes": 380588,
+      "target": "public/atlas/lore/terraformeur.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2232.webp",
+      "sha": "997bf5f66f86c9d78cee2bb037ccd01a7292bf55",
+      "bytes": 46252,
+      "target": "public/atlas/lore/2232.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2380.webp",
+      "sha": "ee8210e85903489e4fbd2c1f1abc236e68ffcb52",
+      "bytes": 9056,
+      "target": "public/atlas/lore/2380.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2438.webp",
+      "sha": "e00f0e904d8af65bcda9c07563d0b4c2a1f95830",
+      "bytes": 32036,
+      "target": "public/atlas/lore/2438.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2523.webp",
+      "sha": "7ba75b9534d83f3fa3d3f9cff54d6b9fd0ae558a",
+      "bytes": 19294,
+      "target": "public/atlas/lore/2523.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2530.webp",
+      "sha": "9668b3d423b4b7747f5451025e57d39af3f0469b",
+      "bytes": 28500,
+      "target": "public/atlas/lore/2530.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2541.webp",
+      "sha": "792412b6a2e9d81c24fed2ad54a450405d45a84a",
+      "bytes": 34532,
+      "target": "public/atlas/lore/2541.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2546.webp",
+      "sha": "d9e8f6d10e656e38c9f24f1b7f693d502ac2268d",
+      "bytes": 21764,
+      "target": "public/atlas/lore/2546.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2603.webp",
+      "sha": "9dbebf16b53ec3d4903878ce8b0cd401186366ab",
+      "bytes": 33632,
+      "target": "public/atlas/lore/2603.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2681.webp",
+      "sha": "b85a72a45622d574b6dea4bb9a8f9cee94c590c0",
+      "bytes": 13204,
+      "target": "public/atlas/lore/2681.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2697.webp",
+      "sha": "3463a409081fbbf8317ec2de11448ed2aabce316",
+      "bytes": 17006,
+      "target": "public/atlas/lore/2697.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2780.webp",
+      "sha": "626c770648316ebbcf7769c1b76388b2e7fb905d",
+      "bytes": 16284,
+      "target": "public/atlas/lore/2780.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2792.webp",
+      "sha": "1dcc0c82e2b3bbb764e92989456ffb7ae2ba0f4e",
+      "bytes": 33148,
+      "target": "public/atlas/lore/2792.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2800.webp",
+      "sha": "7faeb4eeaeafa6baa174748db7dcb553ba5ac6f4",
+      "bytes": 33200,
+      "target": "public/atlas/lore/2800.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2945.webp",
+      "sha": "cd2a1b543100f63a5056a7da410fdcf956adf674",
+      "bytes": 17262,
+      "target": "public/atlas/lore/2945.webp"
+    },
+    {
+      "source": "public/assets/img/StarCitizenEncyclopedia/primarisLore/2953.webp",
+      "sha": "a5ef5377117aaf8634e3430e68c924e13bc1e0bb",
+      "bytes": 23404,
+      "target": "public/atlas/lore/2953.webp"
+    }
+  ],
+  "decision": "Partial atlas: all systems, details limited to three; Wiki lore does not certify game availability; schematic symbols; original lore images reused byte-identically; no external image expansion or paid services."
+}

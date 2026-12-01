@@ -44,3 +44,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## R7 — catalogue illustré
 251/251 modèles reliés à une vignette FleetYards. Images externes, CSP limitée aux trois hôtes, attribution, lazy loading et repli explicite. Carrack HTTP 200 WebP (18344 octets). Aucun service payant ni copie d'images. Tests hôte : 66 contrôles avant commit, 8 contrôles média répétés. Navigateur authentifié non attesté. Voir SHIP-MEDIA-PROVENANCE.json.
+
+## R8 — atlas galactique
+90 systèmes Wiki, projection XY interactive, 66 objets détaillés de Stanton/Pyro/Nyx (sur 877 annoncés), 19 chapitres historiques illustrés. Schémas non officiels, lore distinct du canon et de la disponibilité en jeu. Tests : node --test atlas.test.mjs ; 12 contrôles hôte avant commit, suite complète à relire. Voir ATLAS-PROVENANCE.json.

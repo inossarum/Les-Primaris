@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {findSystems,getSystem,projectSystems,renderAtlas,LORE} from "./public/atlas.mjs";
+const api={find:findSystems,get:getSystem,project:projectSystems,render:renderAtlas,lore:LORE};
+test("90 systèmes uniques",()=>assert.ok((()=>api.find("").length===90&&new Set(api.find("").map(x=>x.c)).size===90)()));
+test("recherche insensible à la casse",()=>assert.ok((()=>api.find("stanton").some(x=>x.c==="STANTON"))()));
+test("système inconnu absent",()=>assert.ok((()=>api.get("NOT_A_SYSTEM")===null)()));
+test("Stanton contient 29 objets",()=>assert.ok((()=>api.get("STANTON")?.objects.length===29)()));
+test("Pyro contient 23 objets",()=>assert.ok((()=>api.get("PYRO")?.objects.length===23)()));
+test("Nyx contient 14 objets",()=>assert.ok((()=>api.get("NYX")?.objects.length===14)()));
+test("projection de tous les systèmes",()=>assert.ok((()=>api.project().length===90&&api.project().every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=16&&p.x<=784&&p.y>=16&&p.y<=384))()));
+test("19 chapitres illustrés",()=>assert.ok((()=>api.lore?.length===19&&api.lore.every(x=>x.image.startsWith("./atlas/lore/")))()));
+test("lore clairement identifié",()=>assert.ok((()=>api.render("lore","","").includes("fiction roleplay"))()));
+test("filtre système sans donnée détaillée",()=>assert.ok((()=>api.render("system","NEXUS","").includes("Détail non importé"))()));
+test("projection navigable au clavier",()=>assert.ok((()=>api.render("map","","").includes('href="#/encyclopedie?system=STANTON"'))()));
+test("fiche inconnue sans exception",()=>assert.ok((()=>api.render("system","<script>","").includes("Système introuvable"))()));

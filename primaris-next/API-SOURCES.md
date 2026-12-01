@@ -26,3 +26,6 @@ Instantané FleetYards : 2026-12-01T22:07:43.9523631Z, 3 pages, 251/251 slugs un
 
 ### R7 — visuels FleetYards
 Affichage des URLs de vignette du catalogue par slug (aucun fichier image FleetYards copié). Attribution et mention fansite non officiel. Domaine de redirection storage.fltyrd.net vérifié sur Carrack ; chargement différé, pas de referrer et fallback explicite. Conditions fournisseur à confirmer avant réutilisation commerciale ou redistribution. Preuves : SHIP-MEDIA-PROVENANCE.json.
+
+### R8 — atlas
+L'ancien endpoint FleetYards starsystems ne répond plus en JSON. Star Citizen Wiki API `/api/starsystems?page%5Bsize%5D=100` et `/api/starsystems/{code}?include=celestialObjects` vérifiés par Bridge. 90 systèmes, 66 objets sur trois systèmes ; 877 objets annoncés par `/api/celestial-objects`. Aucun appel API à la visite. Attribution Wiki ; pas de garantie de jouabilité. Preuves ATLAS-PROVENANCE.json.
