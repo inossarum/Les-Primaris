@@ -1,0 +1,16 @@
+# R11 — dossier RP et frontière serveur
+
+Base R10 : 79d0e74ebf852c8f1cbae616c132a66ce8ae0774. L'application reste un aperçu statique protégé. R11 ajoute un brouillon RP, une sauvegarde JSON versionnée et un contrat de permissions serveur non raccordé. Aucun compte réel n'est créé. Les anciens stockages sont lus en fallback et ne sont pas supprimés. Les nouvelles écritures utilisent un instantané unique, primaris-member-preview-v1. Le rétablissement R10 relit seulement les anciens stockages : exporter le JSON avant rollback.
+
+## Décision de sécurité
+Cloudflare Pages existant, Access conservé, aucun D1 Primaris listé. Inventaire Access : 19 applications, aucun domaine Primaris correspondant ; issuer d'organisation connu mais audience exacte non attestée. Billing Read HTTP 403. Les Pages Functions consomment des quotas Workers ; pas d'activation sans plan et limite qualifiés. Ne jamais déduire une identité d'un simple header email ou d'un JWT non vérifié. Réutiliser Access avec validation cryptographique de signature, issuer, audience, expiration et identité humaine. Utiliser subject stable issu du JWT et membership côté serveur. Voir https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/ et https://developers.cloudflare.com/workers/platform/pricing/.
+
+## Étapes restantes
+1. Vérifier audience Access de Primaris et plan gratuit / absence d'overage. Ne modifier aucune règle d'accès sans qualification.
+2. Qualifier D1 isolée Primaris, migrations transactionnelles, aucun import historique implicite. Code serveur hors public.
+3. Configurer un validateur JWT éprouvé, sessions et révocation, refus par défaut ; utiliser le rôle depuis D1, non depuis le client. Initialiser le premier administrateur par une opération owner-only attestée, jamais par premier visiteur.
+4. Activer API /me et /hangar à portée du sujet, protéger les mutations CSRF/origin, requêtes paramétrées, concurrence et journaux sans secrets. Annuaire à champs minimaux. Ne pas importer les emails ou les données Firebase tant que les règles et le consentement ne sont pas vérifiés.
+5. Tester authentification réelle, altération JWT, absence et mauvaise audience, séparation deux comptes, candidat/membre/modérateur/admin, suspension, restauration D1, rollback R10. Aucune promotion de l'API avant E2E.
+
+## Contrats candidats
+server/authorization.mjs (jamais importé par public) attend un acteur construit uniquement par un adaptateur JWT vérifié + lecture D1. Ce module n'est pas une authentification. server/migrations/0001_members.sql reste un brouillon non appliqué. Un administrateur ne change pas sa propre appartenance ; changement d'un tiers journalisé atomiquement lors de l'implémentation. Le grade militaire reste distinct du rôle web. Les affectations souhaitées sont distinctes des affectations officielles.

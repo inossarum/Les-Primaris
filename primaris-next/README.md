@@ -53,3 +53,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## R10 — préparation commerciale
 114 terminaux visibles et disponibles selon UEX, 191/191 relevés retenus sur six marchandises. Calcul de fret/capital/frais/gain, comparaison de prix par terminal à version identique, sélection hangar, simulation manuelle raffinage. Aucun stock ni trajet garanti. 13 contrôles ciblés dans hôte, suite à relire. Tests node --test *.test.mjs. Voir TRADE-PROVENANCE.json.
+
+## R11 — dossier personnel
+Brouillon RP local, département souhaité, sauvegarde JSON versionnée et restauration validée. Les grades et permissions réels ne sont pas actifs. Le contrat serveur et la migration candidate sont hors public ; voir MEMBER-ARCHITECTURE.md. 22 contrôles ciblés dans l'hôte. Aucun D1 provisionné ni Functions activées.
