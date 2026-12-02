@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "release": "R16",
+  "sourceCommit": "765bbfe43e8af7c59cf6fbe3810f3557234dbd82",
+  "deployment": {
+    "id": "5aeaad22-dffd-4b92-8d06-5d6e98b6bd04",
+    "canonicalCommit": "765bbfe43e8af7c59cf6fbe3810f3557234dbd82",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T10:46:52.156853Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "8b021150992dcae76c61de97c17f68eff3aace79",
+      "run": 46864041291,
+      "job": 143400551845,
+      "total": 195,
+      "pass": 179,
+      "fail": 16
+    },
+    "green": {
+      "run": 46864399635,
+      "job": 143401799092,
+      "total": 198,
+      "pass": 198,
+      "fail": 0
+    },
+    "newTests": 20
+  },
+  "scope": {
+    "adminDirectoryMax": 100,
+    "role": "active administrator",
+    "targetProtection": "No self changes, no change of existing administrators, no grant administrator",
+    "transaction": "D1 batch: same actor/target/revision predicates, audit before/after and update",
+    "remoteSchemaChange": false,
+    "newEnrollment": false,
+    "accessPolicyChanged": false
+  },
+  "counts": [
+    {
+      "members": 1,
+      "active_admins": 1
+    },
+    {
+      "audits": 0
+    }
+  ],
+  "limits": {
+    "authenticatedBrowserE2E": "PENDING",
+    "remoteAdminMutation": "PENDING",
+    "liveTwoAccountIsolation": "PENDING",
+    "visualQA": "PENDING",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 9ffceeb2-4cec-4b0a-bd91-1068ee083a07; no schema migration.",
+  "hpsyn": {
+    "freshnessOperation": "5dee22a7-c69c-4bda-b832-28b4df31ff0c",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Advisory design brief and optimization plan; no native screenshot",
+    "hooks": "PARTIAL"
+  }
+}
