@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-02",
+  "release": "R24",
+  "sourceCommit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+  "deployment": {
+    "id": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "canonicalCommit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "aiBindings": null,
+    "deployEndedAt": "2026-12-02T13:49:27.705933Z"
+  },
+  "tests": {
+    "baseline": {
+      "commit": "b3a453a4771cb89bce49c1a5861b0893047897d0",
+      "run": 46893963313,
+      "job": 143505243628,
+      "native": 272,
+      "browserPassed": 29,
+      "browserFailed": 1,
+      "defect": "Obsolete preview notice"
+    },
+    "runnerIncidents": {
+      "run": 46894352538,
+      "jobs": [
+        143506608200,
+        143507527972
+      ],
+      "failure": "Chromium DevToolsActivePort startup timeout before UI tests"
+    },
+    "secondRed": {
+      "commit": "3a68779d13e1ede3d068cb8c93651e3cea371340",
+      "run": 46894859292,
+      "job": 143508385361,
+      "native": 272,
+      "browserPassed": 30,
+      "browserFailed": 1,
+      "defect": "HTTP 401 generic error"
+    },
+    "green": {
+      "run": 46895315453,
+      "job": 143509995346,
+      "native": {
+        "total": 275,
+        "pass": 275,
+        "fail": 0,
+        "skipped": 0
+      },
+      "browser": {
+        "pass": 31,
+        "fail": 0,
+        "exceptions": [],
+        "missingLocalResources": [],
+        "routes": 11,
+        "viewports": [
+          "1440x900",
+          "390x844"
+        ]
+      }
+    },
+    "preDeployCorrection": "MIME comparison precedence defect reproduced with controlled transport before correction; native regression tests added."
+  },
+  "changes": [
+    "Correct preview notice",
+    "Explain authentication denial and recovery in both community modules",
+    "Strict JSON MIME validation",
+    "Persist isolated Chromium regression runner"
+  ],
+  "live": {
+    "browserTabContext": "R23 community page and assistant rendered; private modules displayed generic session/request error",
+    "bridge": "efb72c48-617a-44f9-bfe1-d094b32bb527 anonymous Access redirect",
+    "authenticatedAPI": "PENDING; exact live error status not known"
+  },
+  "limits": {
+    "browser": "Real Chromium with exact checked-out static assets; private endpoints return controlled HTTP401; external HTTPS blocked",
+    "liveMultiUser": "PENDING",
+    "visualScreenshotReview": "PENDING",
+    "lighthouse": "NOT_MEASURED",
+    "fullAccessibility": "PENDING",
+    "nativeAI": "PENDING",
+    "access": "unchanged",
+    "D1": "No mutation",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment ea4cd516-e60a-4d0f-bdcc-8a6998e9a83c; no data migration.",
+  "hpsyn": {
+    "freshnessOperation": "b8deaf1d-548f-4819-ad41-c081d77e7656",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; DOM geometry tested, manual visual review pending",
+    "hooks": "PARTIAL"
+  }
+}
