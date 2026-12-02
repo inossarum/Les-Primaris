@@ -1,0 +1,331 @@
+{
+  "release": "R27.17-TUMBRIL-VANDUUL",
+  "baseCommit": "f009585b6534a9c924c3e76ddc6e391b22972a46",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Public RSI media reference URLs from hyperlink groups 210-221; Cyclone standard excluded as previously qualified. No redistribution license established."
+  },
+  "metrics": {
+    "sourceTriangles": 6812204,
+    "triangles": 895965,
+    "sourceGeometryBytes": 150083952,
+    "glbBytes": 21921944,
+    "triangleReductionPercent": 86.84764871985631,
+    "minimumSilhouetteIoU": 0.9716609167077378,
+    "maxBoundsDrift": 0.0016600055872023547,
+    "newCatalogEntries": 12,
+    "uniqueGlbDigestsInLot": 12,
+    "cumulativeLocalRenderedReported": 212
+  },
+  "models": [
+    {
+      "id": "fy-tmbl-cyclone-aa",
+      "url": "https://robertsspaceindustries.com/media/i1bgu8c0m3r8tr/source/TUMBRIL_CYCLONE_AA.ctm",
+      "group": 210,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "486b329207c791afbdcd0bf88a773832996d95fefe2d7d96a55b98d11757c1a4",
+      "sourceBytes": 2764685,
+      "glbSha256": "b0c9411cc568177084aae09c48261b6e70a78489122a1d1efca838c6ccbe8e7a",
+      "glbBytes": 1611120,
+      "sourceTriangles": 548791,
+      "triangles": 58662,
+      "sourceGeometryBytes": 13562364,
+      "silhouette": [
+        0.9909416237978081,
+        0.985193019566367,
+        0.9716609167077378
+      ],
+      "boundsDrift": 0.001631803757826121,
+      "relativeError": 0.0038444383535534143,
+      "target": 60000,
+      "reduction": 0.8812065507163795
+    },
+    {
+      "id": "fy-tmbl-cyclone-mt",
+      "url": "https://media.robertsspaceindustries.com/jiwipkd7q2ukc/source.ctm",
+      "group": 211,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "cdf29527aece4152d210edc2921aaed8aa376a4e30466b6e09f8cab99755dcfc",
+      "sourceBytes": 1528599,
+      "glbSha256": "3ea64907df6ec5062df66f2c2a95932d00185f841942ad68ebdbd722271d066f",
+      "glbBytes": 1179584,
+      "sourceTriangles": 360965,
+      "triangles": 59693,
+      "sourceGeometryBytes": 6703152,
+      "silhouette": [
+        0.9853249475890985,
+        0.9965701219512195,
+        0.9822019867549668
+      ],
+      "boundsDrift": 0.0015638861210546349,
+      "relativeError": 0.0021272196900099516,
+      "target": 60000,
+      "reduction": 0.8240254733892354
+    },
+    {
+      "id": "fy-tmbl-cyclone-rc",
+      "url": "https://robertsspaceindustries.com/media/8cadofq6qo4dyr/source/TUMBRIL_CYCLONE_RC.ctm",
+      "group": 212,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "0e20ff34cac2101b81a1e12310cada0b3dc12b9be3bfafa771e4cc9020e52932",
+      "sourceBytes": 2389993,
+      "glbSha256": "576e5db64a72c3a0919a8851d65371fdd1153a4e945df13defc10304ee93c9a2",
+      "glbBytes": 1642500,
+      "sourceTriangles": 468801,
+      "triangles": 59323,
+      "sourceGeometryBytes": 11525412,
+      "silhouette": [
+        0.9953596287703016,
+        0.9872476089266737,
+        0.97655847501288
+      ],
+      "boundsDrift": 0.0016427744531444788,
+      "relativeError": 0.0031643235124647617,
+      "target": 60000,
+      "reduction": 0.8574888255621578
+    },
+    {
+      "id": "fy-tmbl-cyclone-rn",
+      "url": "https://robertsspaceindustries.com/media/igt24zjwuo5g9r/source/TUMBRIL_CYCLONE_RN.ctm",
+      "group": 213,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "43e1483ac31903c98601883942bfc6d898de0b072b3712ffd7fa5e907d030e92",
+      "sourceBytes": 3305575,
+      "glbSha256": "2ea6b8c713c8ac7f220c6daffcf392cc18d9bfbb5148d999ded697ee50be3bf0",
+      "glbBytes": 1650684,
+      "sourceTriangles": 673003,
+      "triangles": 59835,
+      "sourceGeometryBytes": 16721916,
+      "silhouette": [
+        0.9938552571688667,
+        0.9851241864789481,
+        0.9751395230847285
+      ],
+      "boundsDrift": 0.0016559734705042272,
+      "relativeError": 0.003452623961493373,
+      "target": 60000,
+      "reduction": 0.901286192323894
+    },
+    {
+      "id": "fy-tmbl-cyclone-tr",
+      "url": "https://robertsspaceindustries.com/media/b50t19ut6e94tr/source/TUMBRIL_CYCLONE_TR_.ctm",
+      "group": 214,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "081ec3b1857f9c272dec31a3b2547d03704a3222ef362b3e8765a592a919b7eb",
+      "sourceBytes": 2400167,
+      "glbSha256": "bb38076d9e7445eaddbeec8b962c0543eb2dad9f383ee00b6a9b54debc048ad4",
+      "glbBytes": 1653864,
+      "sourceTriangles": 476956,
+      "triangles": 59310,
+      "sourceGeometryBytes": 11782392,
+      "silhouette": [
+        0.9884144323071831,
+        0.9868530307223914,
+        0.9763937719738824
+      ],
+      "boundsDrift": 0.0016600055872023547,
+      "relativeError": 0.0031642653048038483,
+      "target": 60000,
+      "reduction": 0.8596325771541127
+    },
+    {
+      "id": "fy-tmbl-nova",
+      "url": "https://robertsspaceindustries.com/media/dic42iqv0y11cr/source/TUMBRIL_NOVA_TANK.ctm",
+      "group": 215,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "1d798c20c4e7aa4a67065c645580c1f246c30c14e93827674d6f42ac2faa5bb0",
+      "sourceBytes": 3633668,
+      "glbSha256": "d54e617922f517df9f6f2ccfdc69bddc846b27df178ddcb044ec78c9a680967d",
+      "glbBytes": 1658112,
+      "sourceTriangles": 900000,
+      "triangles": 59839,
+      "sourceGeometryBytes": 22411152,
+      "silhouette": [
+        0.9955061229075385,
+        0.9979871912168344,
+        0.9894879620210241
+      ],
+      "boundsDrift": 0.0009800959205108835,
+      "relativeError": 0.0012917231069877744,
+      "target": 60000,
+      "reduction": 0.9260139773270022
+    },
+    {
+      "id": "fy-tmbl-ranger-cv",
+      "url": "https://media.robertsspaceindustries.com/ed2k9ve63sy9q/source.ctm",
+      "group": 216,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "72f8d40ee3f45ebabee7b981188b8f75b4ea6b6c421c6a7fb3ab5a23287e977a",
+      "sourceBytes": 1984348,
+      "glbSha256": "433001e7ae7cd3d5ad4710dbfb5c36dbce87c3fa30db8c1936e93f1b4e0bb8a5",
+      "glbBytes": 2457204,
+      "sourceTriangles": 734341,
+      "triangles": 119815,
+      "sourceGeometryBytes": 13260084,
+      "silhouette": [
+        0.9982326478149101,
+        0.9963695038321904,
+        0.9934450109249818
+      ],
+      "boundsDrift": 0.0001617290040864395,
+      "relativeError": 0.0006100661703385413,
+      "target": 120000,
+      "reduction": 0.8146916716364693
+    },
+    {
+      "id": "fy-tmbl-ranger-rc",
+      "url": "https://media.robertsspaceindustries.com/rxfh5x5wynvo3/source.ctm",
+      "group": 217,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "4ab7273f36bc51b20f5deea54d47459c87f7b5edf6f6cf29c688805aa78b8bce",
+      "sourceBytes": 2916562,
+      "glbSha256": "e84b49f9f9ff118eaf440f807b5cf1b7476151e4d195c83c77b7e963f2a85cff",
+      "glbBytes": 2620588,
+      "sourceTriangles": 799899,
+      "triangles": 119983,
+      "sourceGeometryBytes": 14474520,
+      "silhouette": [
+        0.9975493729277786,
+        0.994985374007522,
+        0.9895079594790159
+      ],
+      "boundsDrift": 0.0001476645983529943,
+      "relativeError": 0.0006796130328439176,
+      "target": 120000,
+      "reduction": 0.8189516474466856
+    },
+    {
+      "id": "fy-tmbl-ranger-tr",
+      "url": "https://media.robertsspaceindustries.com/b7tvpl7woo3s1/source.ctm",
+      "group": 218,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "77465a47d9e425258f1d9d2d665128ba7882ab9bd27e406d0c33e30cb0524ca3",
+      "sourceBytes": 2434990,
+      "glbSha256": "4a71ca718bfddffa02bdaa7eaa2e22d19923af7ef708e724ae724ab00ca92cfa",
+      "glbBytes": 2441832,
+      "sourceTriangles": 853903,
+      "triangles": 119792,
+      "sourceGeometryBytes": 15487848,
+      "silhouette": [
+        0.9976055450535601,
+        0.9982275788727402,
+        0.9941733430444283
+      ],
+      "boundsDrift": 0.00031212350229456464,
+      "relativeError": 0.0006223832024261355,
+      "target": 120000,
+      "reduction": 0.8423388452675931
+    },
+    {
+      "id": "fy-tmbl-storm",
+      "url": "https://media.robertsspaceindustries.com/n1672tvhloxum/source.ctm",
+      "group": 219,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "212310741f57b7bbea31e22735b08b3e709e8feb43a35d78ac9f58b263b8fe2f",
+      "sourceBytes": 1412173,
+      "glbSha256": "b2b1e210d66962d75a6aa75f8fd4ac929a9bf8c5f9a2a542f562255f93235310",
+      "glbBytes": 1140900,
+      "sourceTriangles": 339213,
+      "triangles": 59951,
+      "sourceGeometryBytes": 6242160,
+      "silhouette": [
+        0.9962601288177851,
+        0.9978506787330317,
+        0.9927667269439421
+      ],
+      "boundsDrift": 0.000423866144976668,
+      "relativeError": 0.0012446893379092216,
+      "target": 60000,
+      "reduction": 0.81722672920912
+    },
+    {
+      "id": "fy-tmbl-storm-aa",
+      "url": "https://media.robertsspaceindustries.com/3ktsv52k62t3u/source.ctm",
+      "group": 220,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "87f3dc11f1b75bb81b0819f5b14fbff75a1e75831064b6c9de170a91da2ce596",
+      "sourceBytes": 1673968,
+      "glbSha256": "e63c77fbfb97608d8927054ca9c8a8aa1e3c9c5ab0974cf9a6cfe8b10dae6a9c",
+      "glbBytes": 1559888,
+      "sourceTriangles": 322399,
+      "triangles": 59943,
+      "sourceGeometryBytes": 8004084,
+      "silhouette": [
+        0.9988970588235294,
+        0.9976300643268254,
+        0.9965156794425087
+      ],
+      "boundsDrift": 0.00032226669888336235,
+      "relativeError": 0.0012206798419356346,
+      "target": 60000,
+      "reduction": 0.8051134895635778
+    },
+    {
+      "id": "fy-vncl-scythe",
+      "url": "https://robertsspaceindustries.com/media/21qi67il3hjrar/source/VANDUUL-Scythe4.ctm",
+      "group": 221,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "e4ed345cdfc7d025ba39dbae8db2b548ac5ac0ad3b3e4583cc5f91d538f9673c",
+      "sourceBytes": 2011076,
+      "glbSha256": "2208dcc6c9eb4264c6e580b2d5c3c355500f345ee11298dfb295c121c71faa11",
+      "glbBytes": 2305668,
+      "sourceTriangles": 333933,
+      "triangles": 59819,
+      "sourceGeometryBytes": 9908868,
+      "silhouette": [
+        0.9777878513145966,
+        0.9902159244264508,
+        0.9914244878513578
+      ],
+      "boundsDrift": 0.0001998279828008206,
+      "relativeError": 0.0009133767453022301,
+      "target": 60000,
+      "reduction": 0.7673126738594156
+    }
+  ],
+  "tests": {
+    "conversionReceipt": "b0589430-230a-48eb-89e4-f22f82a21887",
+    "integrityAndBrowserReceipt": "5a27f155-6cca-4373-942d-a9db889b7ffc",
+    "readbackReceipt": "0f851365-daea-498f-9099-7570a6bc4d04",
+    "browserPass": 17,
+    "browserFail": 0,
+    "sourceOutputPairsVerified": 12,
+    "fullRegression": "Not rerun; no tracked production code changed"
+  },
+  "preflight": {
+    "receipt": "8d54d6cb-29bd-4288-98bf-aaf90a40614a",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "a23687f5-453a-44ed-9df1-4a279318cd55",
+    "localCodeBase": "8c98285f8d42ab70ac621f777c95decea9bbe9f8",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "reconstruction": {
+    "privateFolderRef": "TEMP/primaris-holoviewer-r2717-tumbril-vanduul",
+    "manifest": "manifest.json",
+    "runbook": "FANKIT-3D-RUNBOOK.md",
+    "converter": "holoviewer-lod.mjs",
+    "procedure": "Reuse permitted source bytes; verify source SHA256; qualifyCtmLod; save fresh private GLB and verify digest; run browser-smoke.mjs --holoviewer-local-only."
+  },
+  "limitations": [
+    "Local technical QA only. Redistribution rights outside Fankit remain unverified.",
+    "Cumulative local count based on prior reported tests; R27.8 evidence publication unresolved.",
+    "No physical mobile or comparative visual fidelity certification.",
+    "No deployment."
+  ],
+  "billing": "FREE_ONLY"
+}
