@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "base": "601c67e1de0dd80fd607f02c572fa5699882678c",
+  "access": {
+    "appId": "731eab36-d8b9-4ef1-929a-89593a56cc47",
+    "policyId": "98870304-4c26-4e35-b615-b776f813c123",
+    "path": "les-primaris-preview.pages.dev/api/*",
+    "ownerOnly": true,
+    "issuer": "https://late-silence-f620.cloudflareaccess.com",
+    "audience": "9dadf4ff6d0d82812c6e1f792a5fd1d5fb7fbeea2837881d4304bd4904883490",
+    "session": "1h",
+    "idps": [
+      "onetimepin",
+      "google"
+    ],
+    "preflightBypass": false
+  },
+  "owner": {
+    "method": "Cloudflare Access user UID matched authenticated human Bridge subject and unique Cloudflare account email",
+    "databaseVerified": true,
+    "memberCount": 1,
+    "personalIdentifier": "NOT_IN_GIT"
+  },
+  "dependency": {
+    "package": "jose",
+    "version": "6.2.19",
+    "metadataReceipt": "b747b679-de90-45dd-8381-6b0b613b2876",
+    "integrity": "sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q=="
+  },
+  "activation": "Candidate: enable only after native CI, production configuration and real Access login qualification. No local auto-sync or public member enrollment."
+}

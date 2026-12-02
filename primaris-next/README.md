@@ -59,3 +59,6 @@ Brouillon RP local, département souhaité, sauvegarde JSON versionnée et resta
 
 ## R12 — service membre candidat
 API métier /me et /hangar, révision optimiste, séparation des sujets, tests SQLite natifs. Non déployé, sans nouvelle ressource Cloudflare. Tests `node --test *.test.mjs` avec Node 22+.
+
+## R14 — API pilote authentifiée
+`npm ci --ignore-scripts --no-audit --no-fund && npm test`. Application Access /api/* propriétaire seul, JOSE 6.2.19 verrouillé, serveur candidat et routes limitées. Les données locales ne sont pas automatiquement transférées. Voir AUTH-QUALIFICATION.json.
