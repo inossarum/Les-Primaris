@@ -1,0 +1,75 @@
+{
+  "release": "R25.4",
+  "date": "2026-12-02",
+  "previousCommit": "94d93b3783a07829fc70ff64d20e827aba8b40c2",
+  "scope": "Read-only live qualification; no account or database mutation",
+  "deployment": {
+    "id": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "status": "success",
+    "failOpen": false,
+    "previewDeploymentSetting": "none",
+    "activeBranchHead": "f4bcd1bc40b794f6db5e867129c831a4d649a6d2",
+    "deltaToActiveHead": [
+      "primaris-next/PORTAL-QUALIFICATION.json"
+    ]
+  },
+  "negativeHTTP": {
+    "method": "GET",
+    "followRedirects": false,
+    "status": 302,
+    "routes": [
+      "/api/me",
+      "/api/admin/members",
+      "/api/communication",
+      "/api/operations",
+      "/api/academy",
+      "/api/community",
+      "/api/hangar"
+    ],
+    "pass": 7,
+    "fail": 0,
+    "receipt": "58bf3ee3-fb68-4e01-90a9-66c16f7d6c21",
+    "limitations": "Redirect response only; no authenticated application response or redirect target independently asserted."
+  },
+  "d1": {
+    "query": "aggregate role/status and schema count",
+    "activeAdministrators": 1,
+    "otherMembers": 0,
+    "selectedTablesPresent": 5,
+    "changes": 0
+  },
+  "access": {
+    "policyDecision": "allow",
+    "selectorTypes": [
+      "email"
+    ],
+    "modified": false
+  },
+  "browser": {
+    "receipt": "abb41ba2-bae1-4fbc-9657-e98578aefe72",
+    "observed": "Existing tab showed legacy session diagnostic on community and communication; deployed source already includes revised diagnostic; stale tab suspected, not proven.",
+    "assetAnonymousStatus": [
+      302,
+      302
+    ],
+    "assetReceipt": "de051847-e37b-4897-8581-5725566bcce5",
+    "noReloadPerformed": true
+  },
+  "remaining": [
+    "Reload authenticated owner tab and verify current UI and GET /api/me without exposing private fields",
+    "Verify second named account eligibility and authorization before any invitation or Access policy change",
+    "Verify isolated real authenticated D1 writes with approved test data and rollback",
+    "R26 accessibility/performance"
+  ],
+  "hpsyn": {
+    "canonicalCommit": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "commandBlob": "78f6b686e24457c425a16ad072342f489fb54d70",
+    "freshnessOperation": "ba7479e1-a2f3-4f68-9fe3-3cfd916b3204",
+    "memoryManifest": "1486c68d1c3da1d34ed9d8f9f13dfa94f55cc7f6",
+    "memoryEntries": 181,
+    "memoryLookup": "NO_MATCH_IN_MANIFEST for Primaris/Access targeted search",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "billing": "FREE_ONLY; no resources or deployments added"
+}
