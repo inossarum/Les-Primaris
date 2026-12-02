@@ -1,4 +1,4 @@
-import {normalize} from "./model.mjs";
+import {normalize} from "./model-core.mjs";
 export const DEPARTMENTS = [
   {
     "id": "centralAdministration",

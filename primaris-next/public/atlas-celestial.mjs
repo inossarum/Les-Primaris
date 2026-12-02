@@ -1,5 +1,5 @@
 import {SYSTEMS,OBJECTS,LORE,ATLAS_META} from "./atlas-data.mjs";
-import {esc,normalize} from "./model.mjs";
+import {esc,normalize} from "./model-core.mjs";
 export {LORE};
 export function findSystems(q=""){const term=normalize(q);return SYSTEMS.filter(s=>normalize([s.n,s.c,s.a].join(" ")).includes(term)).sort((a,b)=>a.n.localeCompare(b.n,"fr"));}
 export function getSystem(code){const s=SYSTEMS.find(x=>x.c===code);return s?{...s,objects:OBJECTS.filter(x=>x.system===code)}:null;}

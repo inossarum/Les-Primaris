@@ -1,5 +1,5 @@
 import {renderCrew,renderOwnCrew,renderHistory} from "./crew-client.mjs";
-import {esc as e} from "./model.mjs";
+import {esc as e} from "./model-core.mjs";
 const states={open:"Inscriptions ouvertes",closed:"Inscriptions closes",completed:"Terminée",cancelled:"Annulée"};
 const request=async(path,body)=>{const r=await fetch("/api/operations"+path,{method:body?"PUT":"GET",credentials:"same-origin",redirect:"error",cache:"no-store",headers:body?{"Content-Type":"application/json","Accept":"application/json"}:{"Accept":"application/json"},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});if(!r.ok||!/^application\/json(?:;|$)/i.test(r.headers.get("content-type")||""))throw Error(String(r.status));return await r.json();};
 const button=(action,i,label)=>'<button type="button" class="outline" data-op="'+action+'" data-op-index="'+i+'">'+e(label)+'</button>';

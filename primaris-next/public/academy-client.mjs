@@ -1,4 +1,4 @@
-import {esc as e} from "./model.mjs";
+import {esc as e} from "./model-core.mjs";
 const state={open:"Inscriptions ouvertes",closed:"Inscriptions closes",completed:"Terminée",cancelled:"Annulée"};
 const results={passed:"Évaluation réussie",failed:"Évaluation non validée"};
 const qualifications={assessed:"Évaluée, non délivrée",awarded:"Qualification délivrée",revoked:"Qualification révoquée"};

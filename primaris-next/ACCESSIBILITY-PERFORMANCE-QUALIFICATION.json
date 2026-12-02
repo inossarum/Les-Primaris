@@ -390,5 +390,101 @@
       "Integrate accessible dialog name and qualify real authenticated sessions."
     ],
     "billing": "FREE_ONLY; no deployment or new resources."
+  },
+  "compactCatalogIndex": {
+    "release": "R26.6",
+    "date": "2026-12-02",
+    "status": "PASS_LOCAL",
+    "baseCommit": "d4031a1d116ae591888ab5af2d56cc6e06c279c2",
+    "scope": "Generated compact ship/dept/rank index; model-core compatibility split; defer full catalog for fleets/nonempty hangar/trade and full careers for career search or guide. Member, fleet, crew and admin selectors use compact projection. Existing v1 backup schema unchanged.",
+    "measurement": {
+      "method": "Same local Chromium fresh-profile HTTP fixture with private APIs returning 401, external HTTPS blocked; --catalog-only and --demand-only agree",
+      "before": {
+        "modules": 8,
+        "encodedBytes": 190835
+      },
+      "after": {
+        "modules": 7,
+        "encodedBytes": 62420
+      },
+      "savedBytes": 128415,
+      "cumulativeBaseline": {
+        "modules": 22,
+        "encodedBytes": 599841
+      },
+      "cumulativeSavedBytes": 537421,
+      "automaticApiCalls": 0,
+      "perExplicitCommunicationOrCommunityLoad": 1
+    },
+    "tests": {
+      "red": {
+        "pass": 3,
+        "fail": 1,
+        "expectedFailure": "home defers full ship and career catalogs",
+        "exit": 1,
+        "receipt": "755c9960-b805-4ee1-840d-6dbf4b265238"
+      },
+      "green": {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0,
+        "receipt": "60a7414d-37e6-4a77-ba7d-74d4f8057b8d",
+        "coverage": "cold reload with v1 backup, export equality, Carrack fleet assignment retained, profile/organization avoid full careers, careers opens on demand"
+      },
+      "compactIndex": {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0,
+        "receipt": "6ff03ab6-9f81-449e-ab0e-ab28932e6768",
+        "coverage": "canonical ship identity/name parity, department and rank parity, all ship IDs accepted and unknown ID denied, v1 backup across every canonical department"
+      },
+      "fullNative": {
+        "pass": 283,
+        "fail": 0,
+        "exit": 0
+      },
+      "demand": {
+        "pass": 28,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullBrowser": {
+        "pass": 31,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullReceipt": "5afc2330-294d-47ef-ab0c-fe68213d24fc",
+      "diffCheck": "exit 0; Windows LF/CRLF advisory"
+    },
+    "recovery": {
+      "firstTransform": "CRLF anchor mismatch before application changes",
+      "receipt": "c1ea41cb-c1c2-4b51-a9a0-abd326f29f45",
+      "correctiveAction": "normalize CRLF for exact text transformations; rerun isolated script",
+      "verifiedReceipt": "6ff03ab6-9f81-449e-ab0e-ab28932e6768"
+    },
+    "preflight": {
+      "synestraMain": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+      "freshnessReceipt": "9c41e4c1-3dc9-4085-95ac-ffe3cc346237",
+      "skillsSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+      "nativeEngines": "NOT_ATTESTED"
+    },
+    "cloudflareReadOnly": {
+      "canonicalDeployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+      "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+      "status": "success",
+      "preview": "none"
+    },
+    "limitations": [
+      "Local encoded JS bytes, not real Cloudflare billing or production timing.",
+      "Generated projection must be regenerated with node generate-catalog-index.mjs whenever source identities change; parity tests catch drift.",
+      "Dedicated import failure, cold deep links and rapid navigation tests pending.",
+      "Authenticated owner/second account and D1 production query counts pending.",
+      "Previously identified accessible dialog name remains pending."
+    ],
+    "next": [
+      "Prioritize recovery/rapid navigation and accessible dialog TDD over further marginal initial JS optimization.",
+      "Qualify direct cold deep links and authenticated sessions; review release integration without deployment unless authorized."
+    ],
+    "billing": "FREE_ONLY; no deployment or new resources."
   }
 }

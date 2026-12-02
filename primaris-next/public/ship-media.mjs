@@ -1,4 +1,4 @@
-import {esc} from "./model.mjs";
+import {esc} from "./model-core.mjs";
 export const SHIP_MEDIA = Object.freeze({
   "orig-100i": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImYyMzU2YzhmLTBiMTUtNDllMy1iNjgwLWIyMDAyOTY0NzdiOSIsInB1ciI6ImJsb2JfaWQifX0=--c3849404daddb2ee0d23745ec8f758520b975dde/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
   "orig-125a": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImYxOGE0ZTU5LTFlODEtNDI2YS1iOWU4LTA1MjlhMGRhZmM3NSIsInB1ciI6ImJsb2JfaWQifX0=--8eb3cbf9badae905e2d778b93a3b526f30e15931/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",

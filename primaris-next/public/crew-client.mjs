@@ -1,5 +1,5 @@
-import {esc as e} from "./model.mjs";
-import {SHIP_CATALOG} from "./catalog.mjs";
+import {esc as e} from "./model-core.mjs";
+import {SHIP_INDEX as SHIP_CATALOG} from "./catalog-index.mjs";
 const positions={pilot:"Pilote",copilot:"Copilote",gunner:"Opérateur de tourelle",engineer:"Ingénieur",medic:"Médecin",cargo:"Fret",scout:"Éclaireur",passenger:"Passager"};
 const presence={unconfirmed:"Non confirmée",present:"Présent",absent:"Absent"};
 const opt=(v,n,s)=>'<option value="'+e(v)+'"'+(v===s?' selected':'')+'>'+e(n)+'</option>';

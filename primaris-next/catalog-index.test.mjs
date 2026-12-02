@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {SHIP_CATALOG} from "./public/catalog.mjs";
+import {DEPARTMENTS,RANK_GROUPS} from "./public/careers.mjs";
+import {SHIP_INDEX,DEPARTMENT_INDEX,RANK_INDEX} from "./public/catalog-index.mjs";
+import {parseState} from "./public/model-core.mjs";
+import {parseBackup} from "./public/member.mjs";
+test("compact ship index preserves every canonical ship identity and name",()=>assert.deepEqual(SHIP_INDEX,SHIP_CATALOG.map(({id,name})=>({id,name}))));
+test("compact department and rank index preserves canonical organization",()=>{assert.deepEqual(DEPARTMENT_INDEX,DEPARTMENTS.map(({id,name,category,detail,logo,jobs})=>({id,name,category,detail,logo,jobCount:jobs.length})));assert.deepEqual(RANK_INDEX,RANK_GROUPS);});
+test("legacy selection accepts all canonical ships without admitting unknown IDs",()=>{const ids=SHIP_CATALOG.map(s=>s.id);assert.deepEqual(parseState(JSON.stringify({hangar:[...ids,"not-a-real-ship"],saved:["m1","bad"]})),{hangar:ids,saved:["m1"]});});
+test("version 1 backup keeps every department and ship assignment",()=>{for(const d of DEPARTMENTS){const backup={version:1,profile:{callsign:"Fixture",rpName:"Test",department:d.id,bio:""},state:{hangar:["carrack"],saved:["m1"]},fleetPlan:{carrack:"EX1Rc."}};assert.deepEqual(parseBackup(JSON.stringify(backup)),backup);}});

@@ -1,5 +1,5 @@
 import {communicationRequest,describeCommunicationError} from "./communication-client.mjs";
-import {esc as e} from "./model.mjs";
+import {esc as e} from "./model-core.mjs";
 const date=t=>new Date(t*1000).toLocaleString("fr-FR");
 async function request(path="",body){const r=await fetch("/api/community"+path,{method:body?"PUT":"GET",credentials:"same-origin",redirect:"error",cache:"no-store",headers:body?{"Content-Type":"application/json","Accept":"application/json"}:{"Accept":"application/json"},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});if(!r.ok||!/^application\/json(?:;|$)/i.test(r.headers.get("content-type")||""))throw Error(String(r.status));return await r.json();}
 const validEntry=p=>p&&typeof p.id==="string"&&/^[a-f0-9-]{36}$/.test(p.id)&&typeof p.authorName==="string"&&typeof p.body==="string"&&p.body.length<=2000&&typeof p.mine==="boolean"&&Number.isSafeInteger(p.createdAt);

@@ -1,4 +1,4 @@
-import {esc as e} from "./model.mjs";
+import {esc as e} from "./model-core.mjs";
 const reasons={spam:"Spam",harassment:"Harcèlement",inappropriate:"Contenu inapproprié",other:"Autre"};
 const date=t=>new Date(t*1000).toLocaleString("fr-FR");
 export async function communicationRequest(path="",body){const r=await fetch("/api/communication"+path,{method:body?"PUT":"GET",credentials:"same-origin",redirect:"error",cache:"no-store",headers:body?{"Content-Type":"application/json","Accept":"application/json"}:{"Accept":"application/json"},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});if(!r.ok||(r.headers.get("content-type")||"").toLowerCase().split(";")[0].trim()!=="application/json")throw Error(String(r.status));return await r.json();}
