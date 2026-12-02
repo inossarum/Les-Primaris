@@ -8,7 +8,7 @@ import {meshToGlb} from "./fankit-convert.mjs";
 import {validateLocalGlb,MAX_GLB_BYTES} from "./public/ship-3d-policy.mjs";
 import {SHIP_CATALOG} from "./public/catalog.mjs";
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
-export async function decodeAuthorizedCtm(raw,expected){
+export async function decodeCtmGeometry(raw,expected){
  if(!Buffer.isBuffer(raw)||raw.length<36||raw.length>MAX_GLB_BYTES)throw Error("Invalid CTM size");
  if(!/^[a-f0-9]{64}$/.test(expected)||hash(raw)!==expected)throw Error("Source SHA256 mismatch");
  const vc=raw.readUInt32LE(12),tc=raw.readUInt32LE(16),uv=raw.readUInt32LE(20),attr=raw.readUInt32LE(24),flags=raw.readUInt32LE(28),comment=raw.readUInt32LE(32);
@@ -32,7 +32,14 @@ export async function decodeAuthorizedCtm(raw,expected){
  if(stream.offset<0||stream.offset>input.length)throw Error("Truncated CTM payload");
  file.body;
  `,context,{timeout:15000});
- const result=meshToGlb(decoded);if(result.vertices!==vc||result.triangles!==tc)throw Error("CTM counts differ");validateLocalGlb(result.buffer);return result;
+ const vertices=Float32Array.from(decoded.vertices),indices=Uint32Array.from(decoded.indices),normals=decoded.normals?.length?Float32Array.from(decoded.normals):undefined;
+ if(vertices.length!==vc*3||indices.length!==tc*3||normals&&normals.length!==vertices.length)throw Error("CTM counts differ");
+ if(vertices.some(x=>!Number.isFinite(x))||normals?.some(x=>!Number.isFinite(x)))throw Error("Nonfinite geometry");
+ if(indices.some(x=>x>=vc))throw Error("Invalid triangle index");
+ return {vertices,indices,normals};
+}
+export async function decodeAuthorizedCtm(raw,expected){
+ const result=meshToGlb(await decodeCtmGeometry(raw,expected));validateLocalGlb(result.buffer);return result;
 }
 async function convert(source,id,expected,output){
  const ship=SHIP_CATALOG.find(x=>x.id===id);if(!ship)throw Error("Unknown catalog ID");
