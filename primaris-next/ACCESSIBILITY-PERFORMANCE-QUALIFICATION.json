@@ -228,5 +228,87 @@
       "Isolate remaining eager catalog/guide dependencies.",
       "Complete failure-first import/recovery and accessibility checks before production qualification."
     ]
+  },
+  "catalogDeferredLoading": {
+    "release": "R26.4",
+    "date": "2026-12-02",
+    "status": "PASS_LOCAL",
+    "baseCommit": "0fe81b79efb1e697875276d143d03a2f62be3dfa",
+    "scope": "Separate celestial atlas, economy/shop gallery and trade calculator. Keep original atlas API as compatibility facade; unchanged datasets and API routes. Current hash and connected root guard stale asynchronous renders.",
+    "measurement": {
+      "method": "Same browser-smoke.mjs --demand-only on isolated local Chromium with fresh profile, 401 simulated private endpoints, external HTTPS blocked",
+      "before": {
+        "modules": 14,
+        "encodedBytes": 545440
+      },
+      "after": {
+        "modules": 10,
+        "encodedBytes": 310562
+      },
+      "savedBytes": 234878,
+      "cumulativeBaseline": {
+        "modules": 22,
+        "encodedBytes": 599841
+      },
+      "cumulativeSavedBytes": 289279,
+      "automaticApiCalls": 0,
+      "perExplicitCommunicationOrCommunityLoad": 1
+    },
+    "tests": {
+      "red": {
+        "pass": 22,
+        "fail": 3,
+        "failures": [
+          "home does not fetch atlas economy or trade data",
+          "map loads only celestial data",
+          "resources load economy without trade"
+        ],
+        "exit": 1,
+        "receipt": "03ffb5f3-7274-4473-a70e-1a0d62dc5b9b"
+      },
+      "green": {
+        "pass": 25,
+        "fail": 0,
+        "exit": 0,
+        "receipt": "17566093-63d4-4def-a160-af20021a0404"
+      },
+      "fullNative": {
+        "pass": 279,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullBrowser": {
+        "pass": 31,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullReceipt": "ca7f6b55-5dda-44e7-8665-195eed2c7ec9",
+      "diffReviewReceipt": "7d4a2f5c-c160-4159-b15f-7e60c252672a"
+    },
+    "preflight": {
+      "synestraMain": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+      "freshnessReceipt": "c9f40018-b192-41c3-8e7b-8411f661e555",
+      "skillsSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+      "nativeEngines": "NOT_ATTESTED"
+    },
+    "cloudflareReadOnly": {
+      "canonicalDeployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+      "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+      "status": "success",
+      "preview": "none"
+    },
+    "limitations": [
+      "Local encoded JS bytes, not actual Cloudflare bandwidth or timing.",
+      "No dedicated rapid route-switch or import failure/recovery test yet.",
+      "Authenticated owner/second account and D1 production query counts pending.",
+      "Ship catalog, ship media and career/guide data still eagerly loaded.",
+      "Previously identified accessible dialog name still pending."
+    ],
+    "next": [
+      "Defer ship media and guide catalog where safe, with TDD and dependency graph review.",
+      "Verify cold deep links, network failure/recovery, rapid route changes.",
+      "Integrate and regression-test dialog accessible name; qualify real sessions before deployment."
+    ],
+    "billing": "FREE_ONLY; no deployment or new resources."
   }
 }
