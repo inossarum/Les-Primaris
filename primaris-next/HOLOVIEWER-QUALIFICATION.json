@@ -1,0 +1,194 @@
+{
+  "release": "R27.4",
+  "baseCommit": "03889f9abee003050cd8a710ac70b53726ee36ac",
+  "status": "PARTIAL_LOCAL_EXTENSION_QUALIFIED",
+  "date": "2026-12-02",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "type": "community reference to public RSI Holoviewers",
+    "officialFanPolicy": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ",
+    "terms": "https://robertsspaceindustries.com/en/tos",
+    "redistributionOutsideFankit": "NOT_VERIFIED",
+    "identity": "catalog name and source reference; not publisher-supplied checksum or visual identity audit"
+  },
+  "inventory": {
+    "catalog": 251,
+    "existingFankit": 14,
+    "additionalCandidates": 218,
+    "noLinkInSource": 6,
+    "notListed": 13,
+    "matchedReferences": 232,
+    "distinctReportedLinkGroups": 215,
+    "sourceLinkedNames": 243,
+    "sourceReportedVehicles": 250,
+    "sourceReportedMissing": 7,
+    "file": "HOLOVIEWER-INVENTORY.json",
+    "automatedRedditFetch": "FAILED; manually transcribed public reference names without retrying restricted endpoint"
+  },
+  "localQualification": {
+    "carrack": {
+      "id": "carrack",
+      "name": "Carrack",
+      "status": "LOCAL_TECHNICAL_ONLY_RIGHTS_PENDING",
+      "sourceURL": "https://media.robertsspaceindustries.com/5d19z1ni409r5/source.ctm",
+      "sourceBytes": 859689,
+      "sourceSha256": "c5264151a4b99a8202281e3d411479513c4265f33b6f20d09cf8e4df67d5700a",
+      "glbBytes": 3566856,
+      "glbSha256": "05363535f1209247a97a84fb7c799e910970ef5b4211c56b2300d13f8598ca60",
+      "vertices": 109833,
+      "triangles": 187336
+    },
+    "priority": [
+      {
+        "id": "fy-aegs-hammerhead",
+        "url": "https://robertsspaceindustries.com/media/6tk7y9bo869byr/source/AEGIS_HAMMERHEAD_v3.ctm",
+        "status": "NOT_QUALIFIED",
+        "reason": "Taille GLB invalide"
+      },
+      {
+        "id": "fy-aegs-idris-m",
+        "url": "https://media.robertsspaceindustries.com/rui1ecy702hcj/source.ctm",
+        "finalURL": "https://media.robertsspaceindustries.com/rui1ecy702hcj/source.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 3000534,
+        "sourceSha256": "32a4c44e32917c7d4aac7165de5649c609a9e1842e69d221c8d5cc80d14ac33c",
+        "glbBytes": 17807412,
+        "glbSha256": "657a72a368a43bcd07ce6155d42b565efc7d5436f5eedde77e8517e7e0888c04",
+        "triangles": 707456,
+        "vertices": 388198
+      },
+      {
+        "id": "fy-aegs-idris-p",
+        "url": "https://media.robertsspaceindustries.com/ld5xf2238sqvb/source.ctm",
+        "finalURL": "https://media.robertsspaceindustries.com/ld5xf2238sqvb/source.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 2911739,
+        "sourceSha256": "33a500a528cf8e11b49cdd84532fd73882d640516f62a2951dcc7bb497065fd2",
+        "glbBytes": 17287124,
+        "glbSha256": "7f887c89763061d9a5d50f9120ce10a1e22df649aaf31d8a7fe09a07d9f29e24",
+        "triangles": 686384,
+        "vertices": 377055
+      },
+      {
+        "id": "fy-aegs-javelin",
+        "url": "https://robertsspaceindustries.com/media/kvt3bfwjb1cxwr/source/AEGIS_JAVELIN.ctm",
+        "status": "NOT_QUALIFIED",
+        "reason": "Taille GLB invalide"
+      },
+      {
+        "id": "fy-aegs-reclaimer",
+        "url": "https://robertsspaceindustries.com/media/dsofjsnag9vvkr/source/AEGIS-Reclaimer.ctm",
+        "status": "NOT_QUALIFIED",
+        "reason": "Taille GLB invalide"
+      },
+      {
+        "id": "fy-anvl-arrow",
+        "url": "https://robertsspaceindustries.com/media/tz3cozg51fyi7r/source/ANVIL_ARROW2.ctm",
+        "finalURL": "https://robertsspaceindustries.com/media/tz3cozg51fyi7r/source/ANVIL_ARROW2.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 2011667,
+        "sourceSha256": "fd18facc9e7685b8d349722a2d2adf78f0427804e9d4ad80ef312209285290f6",
+        "glbBytes": 10682944,
+        "glbSha256": "0b94c0818c40a7536105b793154a46617825cfff94ad48442533d8ccea994acf",
+        "triangles": 423109,
+        "vertices": 233527
+      },
+      {
+        "id": "fy-anvl-odin",
+        "url": "https://media.robertsspaceindustries.com/mhwmpvt2e8h0w/source.ctm",
+        "finalURL": "https://media.robertsspaceindustries.com/mhwmpvt2e8h0w/source.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 3239067,
+        "sourceSha256": "eae61175d595463e1b4821837c810ca7ae25df980d4c1552963043c973cb898b",
+        "glbBytes": 17465544,
+        "glbSha256": "2d34b5083c24ca85b164057e82a14ffa135c3dacecd9d75033215c02f8be5280",
+        "triangles": 706429,
+        "vertices": 374467
+      },
+      {
+        "id": "c2",
+        "url": "https://robertsspaceindustries.com/media/bzk12730mpuv8r/source/CRUSADER_HERCULES_STARLIFTER_C2.ctm",
+        "finalURL": "https://robertsspaceindustries.com/media/bzk12730mpuv8r/source/CRUSADER_HERCULES_STARLIFTER_C2.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 2013556,
+        "sourceSha256": "b805a9ee53a0b516559661647f0cce56553eac3f1a9ef697969844243a13459e",
+        "glbBytes": 11218544,
+        "glbSha256": "1185a3fdd1b33c0075f5b6d0999f0e27b61a9e8333d74d66a308b069995c4fc6",
+        "triangles": 610706,
+        "vertices": 324086
+      },
+      {
+        "id": "fy-drak-kraken",
+        "url": "https://robertsspaceindustries.com/media/bkqg6vmixwic8r/source/DRAKE_KRAKEN.ctm",
+        "status": "NOT_QUALIFIED",
+        "reason": "Budget géométrique dépassé"
+      },
+      {
+        "id": "fy-rsi-polaris",
+        "url": "https://robertsspaceindustries.com/media/l8fs5ivw36mdvr/source/RSI-Polaris.ctm",
+        "finalURL": "https://robertsspaceindustries.com/media/l8fs5ivw36mdvr/source/RSI-Polaris.ctm",
+        "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+        "sourceBytes": 3968975,
+        "sourceSha256": "7f03de5a897f4fde4f6385cf89c702cca4107638da55759689e4283333310ce5",
+        "glbBytes": 14989176,
+        "glbSha256": "ff65eba8d451c0a493607821f49f58add8ac7d4e489cfb5a4ed164ecc6fd1d67",
+        "triangles": 839714,
+        "vertices": 409297
+      }
+    ],
+    "manifestReceipts": [
+      "c3aa5b7e-757c-4551-beb6-06216783f7ff",
+      "850b9f74-e5f0-4e03-ba8c-6922118edecd"
+    ],
+    "distinctNewConvertedAndRendered": 7,
+    "existingFankitRendered": 14,
+    "totalDistinctLocalRendered": 21,
+    "publicReleaseAssets": 14,
+    "extraAssetBinariesInGit": false,
+    "sourceAndOutputHashes": "SHA256 recorded from bytes; not an independent publisher checksum",
+    "oversizedRejected": 4
+  },
+  "tests": {
+    "converterInitialRed": "0af9b50b-a6c6-493a-9c69-f49f1510b613",
+    "converterFunctionalRed": "d023b603-7295-4f13-a72f-22e54a4c8fbe",
+    "converterGreenAndSabreExactReproduction": "f2e3273d-c86a-4363-96d2-0ba8c30b2734",
+    "inventoryRed": "d5e2de03-33fe-44c1-9d96-3b955d5cf9ad",
+    "inventoryGreen": "7898b858-29db-4b3c-af0d-a9a29a9b0322",
+    "browserRed": "93089157-8d2f-489e-ba9c-413fb51b3c04",
+    "browserGreen": "8cc0516a-8ac8-4969-972d-d48c978d4397",
+    "fullRegressionBeforeTestOnlyExtension": "5b422e65-7fc7-47e4-b596-b62b9ca6c7ba",
+    "priorityHarnessRed": "96655930-b345-42ce-8eb8-b61c3e0b2d9a",
+    "priorityHarnessRecovery": "Use exact catalog name, reset route before each test; no production changes",
+    "finalNative": 306,
+    "finalNativeReceipt": "96655930-b345-42ce-8eb8-b61c3e0b2d9a",
+    "catalog": 4,
+    "demand": 28,
+    "resilience": 7,
+    "visual": 38,
+    "browser": 31,
+    "ship3d": 6,
+    "fankit": 16,
+    "lod": 15,
+    "holoviewerLocal": 11,
+    "holoviewerLocalReceipt": "5bf5fe0f-10fa-41dc-ae95-21469691f660",
+    "totalLatestBatteries": 462,
+    "failedLatest": 0,
+    "initialModules": 7,
+    "initialJsBytes": 63652
+  },
+  "preflight": {
+    "receipt": "5c05461a-b8ce-49e0-b56d-100b5262a7f8",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "232 reference matches do not establish 232 available or authorized binary assets.",
+    "Four additional geometries failed existing GLB size or aggregate geometry limits; not admitted.",
+    "No source outside the Fankit added to release stage.",
+    "Only the 14 Fankit models have qualified LOD and staged native delivery; seven additional assets tested using local file selection.",
+    "No full visual comparison or physical mobile GPU qualification.",
+    "No production deployment."
+  ],
+  "billing": "FREE_ONLY"
+}

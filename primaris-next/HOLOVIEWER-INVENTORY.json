@@ -1,0 +1,2462 @@
+{
+  "schema": "primaris.holoviewer-inventory.v1",
+  "source": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+  "sourceDate": "2026-05-24",
+  "checkedDate": "2026-12-02",
+  "catalogCommit": "03889f9abee003050cd8a710ac70b53726ee36ac",
+  "sourceReported": {
+    "vehicles": 250,
+    "ctmReferences": 243,
+    "missing": 7
+  },
+  "transcription": {
+    "method": "Manual factual transcription of public linked names and repeated hyperlink groups; referenceGroup refers to web source hyperlink numbering, not asset ID; links except Carrack not individually retrieved.",
+    "groups": 215,
+    "linkedNames": 243,
+    "distinctGroupsMatched": 215
+  },
+  "counts": {
+    "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING": 218,
+    "NOT_LISTED_IN_SOURCE": 13,
+    "FANKIT_LOCAL_QUALIFIED": 14,
+    "NO_LINK_IN_SOURCE": 6
+  },
+  "rows": [
+    {
+      "id": "fy-orig-100i",
+      "name": "100i",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "100i",
+      "referenceGroup": 167,
+      "representative": "100i",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-125a",
+      "name": "125a",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "125a",
+      "referenceGroup": 168,
+      "representative": "125a",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-135c",
+      "name": "135c",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "135c",
+      "referenceGroup": 169,
+      "representative": "135c",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-300i",
+      "name": "300i",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "300i",
+      "referenceGroup": 170,
+      "representative": "300i",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-315p",
+      "name": "315p",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "315p",
+      "referenceGroup": 171,
+      "representative": "315p",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-325a",
+      "name": "325a",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "325a",
+      "referenceGroup": 172,
+      "representative": "325a",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-350r",
+      "name": "350r",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "350r",
+      "referenceGroup": 173,
+      "representative": "350r",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-400i",
+      "name": "400i",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "400i",
+      "referenceGroup": 174,
+      "representative": "400i",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-600i-executive-edition",
+      "name": "600i Executive-Edition",
+      "maker": "Origin Jumpworks",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-orig-600i-explorer",
+      "name": "600i Explorer",
+      "maker": "Origin Jumpworks",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "600i Explorer",
+      "referenceGroup": 175,
+      "representative": "600i Explorer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-600i-touring",
+      "name": "600i Touring",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "600i Touring",
+      "referenceGroup": 176,
+      "representative": "600i Touring",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-85x",
+      "name": "85X",
+      "maker": "Origin Jumpworks",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-orig-890-jump",
+      "name": "890 Jump",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "890 Jump",
+      "referenceGroup": 177,
+      "representative": "890 Jump",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-a1-spirit",
+      "name": "A1 Spirit",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "A1 Spirit",
+      "referenceGroup": 84,
+      "representative": "A1 Spirit",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-a2-hercules",
+      "name": "A2 Hercules",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "A2 Hercules",
+      "referenceGroup": 85,
+      "representative": "A2 Hercules",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-apollo-medivac",
+      "name": "Apollo Medivac",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Apollo Medivac",
+      "referenceGroup": 185,
+      "representative": "Apollo Medivac",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-apollo-triage",
+      "name": "Apollo Triage",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Apollo Triage",
+      "referenceGroup": 186,
+      "representative": "Apollo Triage",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-ares-inferno",
+      "name": "Ares Inferno",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ares Inferno",
+      "referenceGroup": 86,
+      "representative": "Ares Inferno",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-ares-ion",
+      "name": "Ares Ion",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ares Ion",
+      "referenceGroup": 87,
+      "representative": "Ares Ion",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-arrastra",
+      "name": "Arrastra",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Arrastra",
+      "referenceGroup": 187,
+      "representative": "Arrastra",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-arrow",
+      "name": "Arrow",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Arrow",
+      "referenceGroup": 33,
+      "representative": "Arrow",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-asgard",
+      "name": "Asgard",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Asgard",
+      "referenceGroup": 34,
+      "representative": "Asgard",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-atls",
+      "name": "ATLS",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "ATLS",
+      "referenceGroup": 66,
+      "representative": "ATLS",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-atls-geo",
+      "name": "ATLS GEO",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "ATLS GEO",
+      "referenceGroup": 67,
+      "representative": "ATLS GEO",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-atls-ikti-akuma",
+      "name": "ATLS IKTI Akuma",
+      "maker": "Argo Astronautics",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-cl",
+      "name": "Aurora Mk I CL",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I CL",
+      "referenceGroup": 188,
+      "representative": "Aurora Mk I CL",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-es",
+      "name": "Aurora Mk I ES",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I ES",
+      "referenceGroup": 188,
+      "representative": "Aurora Mk I CL",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-ln",
+      "name": "Aurora Mk I LN",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I LN",
+      "referenceGroup": 188,
+      "representative": "Aurora Mk I CL",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-lx",
+      "name": "Aurora Mk I LX",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I LX",
+      "referenceGroup": 189,
+      "representative": "Aurora Mk I LX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-mr",
+      "name": "Aurora Mk I MR",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I MR",
+      "referenceGroup": 188,
+      "representative": "Aurora Mk I CL",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-se",
+      "name": "Aurora Mk I SE",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk I SE",
+      "referenceGroup": 188,
+      "representative": "Aurora Mk I CL",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-aurora-mk-ii",
+      "name": "Aurora Mk II",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Aurora Mk II",
+      "referenceGroup": 190,
+      "representative": "Aurora Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-avenger-stalker",
+      "name": "Avenger Stalker",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Avenger Stalker",
+      "referenceGroup": 7,
+      "representative": "Avenger Stalker",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-avenger-titan",
+      "name": "Avenger Titan",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Avenger Titan",
+      "referenceGroup": 8,
+      "representative": "Avenger Titan",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-avenger-titan-renegade",
+      "name": "Avenger Titan Renegade",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Avenger Titan Renegade",
+      "referenceGroup": 8,
+      "representative": "Avenger Titan",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-avenger-warlock",
+      "name": "Avenger Warlock",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Avenger Warlock",
+      "referenceGroup": 9,
+      "representative": "Avenger Warlock",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-ballista",
+      "name": "Ballista",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ballista",
+      "referenceGroup": 32,
+      "representative": "Anvil Ballista Dunestalker",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-grey-basher",
+      "name": "Basher",
+      "maker": "Grey's Market",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-bengal",
+      "name": "Bengal",
+      "maker": "Roberts Space Industries",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-espr-blade",
+      "name": "Blade",
+      "maker": "Esperia",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Blade",
+      "referenceGroup": 114,
+      "representative": "Blade",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-buccaneer",
+      "name": "Buccaneer",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Buccaneer",
+      "referenceGroup": 95,
+      "representative": "Buccaneer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-c1-spirit",
+      "name": "C1 Spirit",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "C1 Spirit",
+      "referenceGroup": 88,
+      "representative": "C1 Spirit",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "c2",
+      "name": "C2 Hercules",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "C2 Hercules",
+      "referenceGroup": 89,
+      "representative": "C2 Hercules",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "pisces",
+      "name": "C8 Pisces",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "C8 Pisces",
+      "referenceGroup": 35,
+      "representative": "C8 Pisces",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-c8r-pisces",
+      "name": "C8R Pisces",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "C8R Pisces",
+      "referenceGroup": 35,
+      "representative": "C8 Pisces",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-c8x-pisces-expedition",
+      "name": "C8X Pisces Expedition",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "C8X Pisces Expedition",
+      "referenceGroup": 36,
+      "representative": "C8X Pisces Expedition",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "carrack",
+      "name": "Carrack",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Carrack",
+      "referenceGroup": 37,
+      "representative": "Carrack",
+      "reportedSharedMesh": true,
+      "sourceURL": "https://media.robertsspaceindustries.com/5d19z1ni409r5/source.ctm",
+      "technicalQualification": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING"
+    },
+    {
+      "id": "fy-drak-caterpillar",
+      "name": "Caterpillar",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Caterpillar",
+      "referenceGroup": 96,
+      "representative": "Caterpillar",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-centurion",
+      "name": "Centurion",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Centurion",
+      "referenceGroup": 38,
+      "representative": "Centurion",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-clipper",
+      "name": "Clipper",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Clipper",
+      "referenceGroup": 97,
+      "representative": "Clipper",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-andromeda",
+      "name": "Constellation Mk IV Andromeda",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Constellation Andromeda",
+      "referenceGroup": 191,
+      "representative": "Constellation Andromeda",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-aquila",
+      "name": "Constellation Mk IV Aquila",
+      "maker": "Roberts Space Industries",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Constellation Aquila",
+      "referenceGroup": 192,
+      "representative": "Constellation Aquila",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-phoenix",
+      "name": "Constellation Mk IV Phoenix",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Constellation Phoenix",
+      "referenceGroup": 193,
+      "representative": "Constellation Phoenix",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-taurus",
+      "name": "Constellation Mk IV Taurus",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Constellation Taurus",
+      "referenceGroup": 194,
+      "representative": "Constellation Taurus",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-constellation-mk-v-centaurus",
+      "name": "Constellation Mk V Centaurus",
+      "maker": "Roberts Space Industries",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-drak-corsair",
+      "name": "Corsair",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Corsair",
+      "referenceGroup": 98,
+      "representative": "Corsair",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-crucible",
+      "name": "Crucible",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Crucible",
+      "referenceGroup": 39,
+      "representative": "Crucible",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-csv-sm",
+      "name": "CSV-SM",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "CSV-SM",
+      "referenceGroup": 68,
+      "representative": "CSV-SM",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "cutlass",
+      "name": "Cutlass Black",
+      "maker": "Drake Interplanetary",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Cutlass Black",
+      "referenceGroup": 99,
+      "representative": "Cutlass Black",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-drak-cutlass-blue",
+      "name": "Cutlass Blue",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutlass Blue",
+      "referenceGroup": 100,
+      "representative": "Cutlass Blue",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-cutlass-red",
+      "name": "Cutlass Red",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutlass Red",
+      "referenceGroup": 101,
+      "representative": "Cutlass Red",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-cutlass-steel",
+      "name": "Cutlass Steel",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutlass Steel",
+      "referenceGroup": 99,
+      "representative": "Cutlass Black",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-drak-cutter",
+      "name": "Cutter",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutter",
+      "referenceGroup": 102,
+      "representative": "Cutter",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-cutter-rambler",
+      "name": "Cutter Rambler",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutter Rambler",
+      "referenceGroup": 103,
+      "representative": "Cutter Rambler",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-cutter-scout",
+      "name": "Cutter Scout",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cutter Scout",
+      "referenceGroup": 104,
+      "representative": "Cutter Scout",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone",
+      "name": "Cyclone",
+      "maker": "Tumbril",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Cyclone",
+      "referenceGroup": 209,
+      "representative": "Cyclone",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone-aa",
+      "name": "Cyclone AA",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cyclone AA",
+      "referenceGroup": 210,
+      "representative": "Cyclone AA",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone-mt",
+      "name": "Cyclone MT",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cyclone MT",
+      "referenceGroup": 211,
+      "representative": "Cyclone MT",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone-rc",
+      "name": "Cyclone RC",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cyclone RC",
+      "referenceGroup": 212,
+      "representative": "Cyclone RC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone-rn",
+      "name": "Cyclone RN",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cyclone RN",
+      "referenceGroup": 213,
+      "representative": "Cyclone RN",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-cyclone-tr",
+      "name": "Cyclone TR",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Cyclone TR",
+      "referenceGroup": 214,
+      "representative": "Cyclone TR",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-banu-defender",
+      "name": "Defender",
+      "maker": "Banu",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Defender",
+      "referenceGroup": 75,
+      "representative": "Defender",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-dragonfly-black",
+      "name": "Dragonfly Black",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Dragonfly Black",
+      "referenceGroup": 105,
+      "representative": "Dragonfly Black",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-drak-dragonfly-starkitten-edition",
+      "name": "Dragonfly Starkitten Edition",
+      "maker": "Drake Interplanetary",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-drak-dragonfly-yellowjacket",
+      "name": "Dragonfly Yellowjacket",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Dragonfly Yellowjacket",
+      "referenceGroup": 105,
+      "representative": "Dragonfly Black",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-crus-e1-spirit",
+      "name": "E1 Spirit",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "E1 Spirit",
+      "referenceGroup": 90,
+      "representative": "E1 Spirit",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-eclipse",
+      "name": "Eclipse",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Eclipse",
+      "referenceGroup": 10,
+      "representative": "Eclipse",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-endeavor",
+      "name": "Endeavor",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Endeavor",
+      "referenceGroup": 144,
+      "representative": "Endeavor",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-expanse",
+      "name": "Expanse",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Expanse",
+      "referenceGroup": 145,
+      "representative": "Expanse",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7a-hornet-mk-i",
+      "name": "F7A Hornet Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7A Hornet Mk I",
+      "referenceGroup": 40,
+      "representative": "F7A Hornet Mk I",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-f7a-hornet-mk-ii",
+      "name": "F7A Hornet Mk II",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7A Hornet Mk II",
+      "referenceGroup": 41,
+      "representative": "F7A Hornet Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-hornet-mk-i",
+      "name": "F7C Hornet Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C Hornet Mk I",
+      "referenceGroup": 40,
+      "representative": "F7A Hornet Mk I",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-f7c-hornet-mk-ii",
+      "name": "F7C Hornet Mk II",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C Hornet Mk II",
+      "referenceGroup": 42,
+      "representative": "F7C Hornet Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-hornet-wildfire-mk-i",
+      "name": "F7C Hornet Wildfire Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C Hornet Wildfire Mk I",
+      "referenceGroup": 43,
+      "representative": "F7C Hornet Wildfire Mk I",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-m-super-hornet-heartseeker-mk-i",
+      "name": "F7C-M Super Hornet Heartseeker Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-M Super Hornet Heartseeker Mk I",
+      "referenceGroup": 44,
+      "representative": "F7C-M Super Hornet Heartseeker Mk I",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-f7c-m-super-hornet-mk-i",
+      "name": "F7C-M Super Hornet Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "F7C-M Super Hornet Mk I",
+      "referenceGroup": 44,
+      "representative": "F7C-M Super Hornet Heartseeker Mk I",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-f7c-m-super-hornet-mk-ii",
+      "name": "F7C-M Super Hornet Mk II",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-M Super Hornet Mk II",
+      "referenceGroup": 45,
+      "representative": "F7C-M Super Hornet Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-r-hornet-tracker-mk-i",
+      "name": "F7C-R Hornet Tracker Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-R Hornet Tracker Mk I",
+      "referenceGroup": 46,
+      "representative": "F7C-R Hornet Tracker Mk I",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-r-hornet-tracker-mk-ii",
+      "name": "F7C-R Hornet Tracker Mk II",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-R Hornet Tracker Mk II",
+      "referenceGroup": 47,
+      "representative": "F7C-R Hornet Tracker Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-s-hornet-ghost-mk-i",
+      "name": "F7C-S Hornet Ghost Mk I",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-S Hornet Ghost Mk I",
+      "referenceGroup": 48,
+      "representative": "F7C-S Hornet Ghost Mk I",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f7c-s-hornet-ghost-mk-ii",
+      "name": "F7C-S Hornet Ghost Mk II",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F7C-S Hornet Ghost Mk II",
+      "referenceGroup": 49,
+      "representative": "F7C-S Hornet Ghost Mk II",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-f8c-lightning",
+      "name": "F8C Lightning",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F8C Lightning",
+      "referenceGroup": 50,
+      "representative": "F8C Lightning",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-f8c-lightning-executive-edition",
+      "name": "F8C Lightning Executive Edition",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "F8C Lightning Executive Edition",
+      "referenceGroup": 50,
+      "representative": "F8C Lightning",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-misc-fortune",
+      "name": "Fortune",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Fortune",
+      "referenceGroup": 146,
+      "representative": "Fortune",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-freelancer",
+      "name": "Freelancer",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Freelancer",
+      "referenceGroup": 147,
+      "representative": "Freelancer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-freelancer-dur",
+      "name": "Freelancer DUR",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Freelancer DUR",
+      "referenceGroup": 148,
+      "representative": "Freelancer DUR",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-freelancer-max",
+      "name": "Freelancer MAX",
+      "maker": "MISC",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Freelancer MAX",
+      "referenceGroup": 149,
+      "representative": "Freelancer MAX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-freelancer-mis",
+      "name": "Freelancer MIS",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Freelancer MIS",
+      "referenceGroup": 150,
+      "representative": "Freelancer MIS",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-fury",
+      "name": "Fury",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Fury",
+      "referenceGroup": 134,
+      "representative": "Fury",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-fury-lx",
+      "name": "Fury LX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Fury LX",
+      "referenceGroup": 135,
+      "representative": "Fury LX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-fury-mx",
+      "name": "Fury MX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Fury MX",
+      "referenceGroup": 136,
+      "representative": "Fury MX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-g12",
+      "name": "G12",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "G12",
+      "referenceGroup": 178,
+      "representative": "G12",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-g12a",
+      "name": "G12a",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "G12a",
+      "referenceGroup": 179,
+      "representative": "G12a",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-g12r",
+      "name": "G12r",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "G12r",
+      "referenceGroup": 180,
+      "representative": "G12r",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-galaxy",
+      "name": "Galaxy",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Galaxy",
+      "referenceGroup": 195,
+      "representative": "Galaxy",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-genesis",
+      "name": "Genesis",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Genesis",
+      "referenceGroup": 91,
+      "representative": "Genesis",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-gladiator",
+      "name": "Gladiator",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Gladiator",
+      "referenceGroup": 51,
+      "representative": "Gladiator",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "gladius",
+      "name": "Gladius",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Gladius",
+      "referenceGroup": 11,
+      "representative": "Gladius",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-gladius-pirate-edition",
+      "name": "Gladius Pirate Edition",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Gladius Pirate Edition",
+      "referenceGroup": 11,
+      "representative": "Gladius",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-gladius-valiant",
+      "name": "Gladius Valiant",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Gladius Valiant",
+      "referenceGroup": 12,
+      "representative": "Gladius Valiant",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-glaive",
+      "name": "Glaive",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Glaive",
+      "referenceGroup": 115,
+      "representative": "Glaive",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-golem",
+      "name": "Golem",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Golem",
+      "referenceGroup": 106,
+      "representative": "Golem",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-golem-ox",
+      "name": "Golem OX",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Golem OX",
+      "referenceGroup": 107,
+      "representative": "Golem OX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-guardian",
+      "name": "Guardian",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Guardian",
+      "referenceGroup": 137,
+      "representative": "Guardian",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-guardian-mx",
+      "name": "Guardian MX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Guardian MX",
+      "referenceGroup": 138,
+      "representative": "Guardian MX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-guardian-qi",
+      "name": "Guardian QI",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Guardian QI",
+      "referenceGroup": 139,
+      "representative": "Guardian QI",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-hammerhead",
+      "name": "Hammerhead",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hammerhead",
+      "referenceGroup": 13,
+      "representative": "Hammerhead",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-hawk",
+      "name": "Hawk",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hawk",
+      "referenceGroup": 52,
+      "representative": "Hawk",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-herald",
+      "name": "Herald",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Herald",
+      "referenceGroup": 108,
+      "representative": "Herald",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-hermes",
+      "name": "Hermes",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hermes",
+      "referenceGroup": 196,
+      "representative": "Hermes",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-hoverquad",
+      "name": "HoverQuad",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "HoverQuad",
+      "referenceGroup": 76,
+      "representative": "HoverQuad",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-hull-a",
+      "name": "Hull A",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hull A",
+      "referenceGroup": 151,
+      "representative": "Hull A",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-hull-b",
+      "name": "Hull B",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hull B",
+      "referenceGroup": 152,
+      "representative": "Hull B",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-hull-c",
+      "name": "Hull C",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hull C",
+      "referenceGroup": 153,
+      "representative": "Hull C",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-hull-d",
+      "name": "Hull D",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hull D",
+      "referenceGroup": 154,
+      "representative": "Hull D",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-hull-e",
+      "name": "Hull E",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hull E",
+      "referenceGroup": 155,
+      "representative": "Hull E",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-hurricane",
+      "name": "Hurricane",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Hurricane",
+      "referenceGroup": 53,
+      "representative": "Hurricane",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-gama-hyun",
+      "name": "Hyun",
+      "maker": "Gatac Manufacture",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-aegs-idris-m",
+      "name": "Idris-M",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Idris-M",
+      "referenceGroup": 14,
+      "representative": "Idris-M",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-idris-p",
+      "name": "Idris-P",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Idris-P",
+      "referenceGroup": 15,
+      "representative": "Idris-P",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-intrepid",
+      "name": "Intrepid",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Intrepid",
+      "referenceGroup": 92,
+      "representative": "Intrepid",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-ironclad",
+      "name": "Ironclad",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ironclad",
+      "referenceGroup": 109,
+      "representative": "Ironclad",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-drak-ironclad-assault",
+      "name": "Ironclad Assault",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ironclad Assault",
+      "referenceGroup": 109,
+      "representative": "Ironclad",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-javelin",
+      "name": "Javelin",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Javelin",
+      "referenceGroup": 16,
+      "representative": "Javelin",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-xnaa-khartu-al",
+      "name": "Khartu-al",
+      "maker": "Aopoa",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Khartu-Al",
+      "referenceGroup": 62,
+      "representative": "Khartu-Al",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-kraken",
+      "name": "Kraken",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Kraken",
+      "referenceGroup": 110,
+      "representative": "Kraken",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-drak-kraken-privateer",
+      "name": "Kraken Privateer",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Kraken Privateer",
+      "referenceGroup": 110,
+      "representative": "Kraken",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-krig-l-21-wolf",
+      "name": "L-21 Wolf",
+      "maker": "Kruger Intergalactic",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "L-21 Wolf",
+      "referenceGroup": 130,
+      "representative": "L-21 Wolf",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-krig-l-22-alpha-wolf",
+      "name": "L-22 Alpha Wolf",
+      "maker": "Kruger Intergalactic",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "L-22 Alpha Wolf",
+      "referenceGroup": 131,
+      "representative": "L-22 Alpha Wolf",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-legionnaire",
+      "name": "Legionnaire",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Legionnaire",
+      "referenceGroup": 54,
+      "representative": "Legionnaire",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-liberator",
+      "name": "Liberator",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Liberator",
+      "referenceGroup": 55,
+      "representative": "Liberator",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-lynx",
+      "name": "Lynx",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Lynx",
+      "referenceGroup": 197,
+      "representative": "Lynx",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-crus-m2-hercules",
+      "name": "M2 Hercules",
+      "maker": "Crusader Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "M2 Hercules",
+      "referenceGroup": 93,
+      "representative": "M2 Hercules",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-m50",
+      "name": "M50",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "M50",
+      "referenceGroup": 181,
+      "representative": "M50",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-m80",
+      "name": "M80",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "M80",
+      "referenceGroup": 182,
+      "representative": "M80",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-mantis",
+      "name": "Mantis",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mantis",
+      "referenceGroup": 198,
+      "representative": "Mantis",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-marauder",
+      "name": "Marauder",
+      "maker": "Drake Interplanetary",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-vncl-mauler-destroyer",
+      "name": "Mauler Destroyer",
+      "maker": "Vanduul",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-grin-mdc",
+      "name": "MDC",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MDC",
+      "referenceGroup": 124,
+      "representative": "MDC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-banu-merchantman",
+      "name": "Merchantman",
+      "maker": "Banu",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-crus-mercury-star-runner",
+      "name": "Mercury Star Runner",
+      "maker": "Crusader Industries",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Mercury",
+      "referenceGroup": 94,
+      "representative": "Mercury",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-meteor",
+      "name": "Meteor",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Meteor",
+      "referenceGroup": 199,
+      "representative": "Meteor",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-mole",
+      "name": "MOLE",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MOLE",
+      "referenceGroup": 65,
+      "representative": "Argo Mole Carbon Edition",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-argo-moth",
+      "name": "MOTH",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MOTH",
+      "referenceGroup": 69,
+      "representative": "MOTH",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-mpuv-cargo",
+      "name": "MPUV Cargo",
+      "maker": "Argo Astronautics",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "MPUV Cargo",
+      "referenceGroup": 70,
+      "representative": "MPUV Cargo",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-mpuv-personnel",
+      "name": "MPUV Personnel",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MPUV Personnel",
+      "referenceGroup": 71,
+      "representative": "MPUV Personnel",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-mpuv-tractor",
+      "name": "MPUV Tractor",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MPUV Tractor",
+      "referenceGroup": 72,
+      "representative": "MPUV Tractor",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-mtc",
+      "name": "MTC",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "MTC",
+      "referenceGroup": 125,
+      "representative": "MTC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-mule",
+      "name": "Mule",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mule",
+      "referenceGroup": 111,
+      "representative": "Mule",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-mustang-alpha",
+      "name": "Mustang Alpha",
+      "maker": "Consolidated Outland",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Mustang Alpha",
+      "referenceGroup": 77,
+      "representative": "Mustang Alpha",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-cnou-mustang-beta",
+      "name": "Mustang Beta",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mustang Beta",
+      "referenceGroup": 78,
+      "representative": "Mustang Beta",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-mustang-delta",
+      "name": "Mustang Delta",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mustang Delta",
+      "referenceGroup": 79,
+      "representative": "Mustang Delta",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-mustang-gamma",
+      "name": "Mustang Gamma",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mustang Gamma",
+      "referenceGroup": 80,
+      "representative": "Mustang Gamma",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-mustang-omega",
+      "name": "Mustang Omega",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Mustang Omega",
+      "referenceGroup": 81,
+      "representative": "Mustang Omega",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-nautilus",
+      "name": "Nautilus",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Nautilus",
+      "referenceGroup": 17,
+      "representative": "Nautilus",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-cnou-nomad",
+      "name": "Nomad",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Nomad",
+      "referenceGroup": 82,
+      "representative": "Nomad",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-nova",
+      "name": "Nova",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Nova",
+      "referenceGroup": 215,
+      "representative": "Nova",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-xnaa-nox",
+      "name": "Nox",
+      "maker": "Aopoa",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Nox",
+      "referenceGroup": 63,
+      "representative": "Nox",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-xnaa-nox-kue",
+      "name": "Nox Kue",
+      "maker": "Aopoa",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Nox Kue",
+      "referenceGroup": 63,
+      "representative": "Nox",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-anvl-odin",
+      "name": "Odin",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Odin",
+      "referenceGroup": 56,
+      "representative": "Odin",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-odyssey",
+      "name": "Odyssey",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Odyssey",
+      "referenceGroup": 156,
+      "representative": "Odyssey",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-orion",
+      "name": "Orion",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Orion",
+      "referenceGroup": 200,
+      "representative": "Orion",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-krig-p-52-merlin",
+      "name": "P-52 Merlin",
+      "maker": "Kruger Intergalactic",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "P-52 Merlin",
+      "referenceGroup": 132,
+      "representative": "P-52 Merlin",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-krig-p-72-archimedes",
+      "name": "P-72 Archimedes",
+      "maker": "Kruger Intergalactic",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "P-72 Archimedes",
+      "referenceGroup": 133,
+      "representative": "P-72 Archimedes",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-paladin",
+      "name": "Paladin",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Paladin",
+      "referenceGroup": 57,
+      "representative": "Paladin",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-perseus",
+      "name": "Perseus",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Perseus",
+      "referenceGroup": 201,
+      "representative": "Perseus",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-cnou-pioneer",
+      "name": "Pioneer",
+      "maker": "Consolidated Outland",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Pioneer",
+      "referenceGroup": 83,
+      "representative": "Pioneer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-pitbull",
+      "name": "Pitbull",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Pitbull",
+      "referenceGroup": 112,
+      "representative": "Pitbull",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-polaris",
+      "name": "Polaris",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Polaris",
+      "referenceGroup": 202,
+      "representative": "Polaris",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "prospector",
+      "name": "Prospector",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Prospector",
+      "referenceGroup": 157,
+      "representative": "Prospector",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-prowler",
+      "name": "Prowler",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Prowler",
+      "referenceGroup": 116,
+      "representative": "Prowler",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-prowler-utility",
+      "name": "Prowler Utility",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Prowler Utility",
+      "referenceGroup": 117,
+      "representative": "Prowler Utility",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-ptv",
+      "name": "PTV",
+      "maker": "Greycat Industrial",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-mrai-pulse",
+      "name": "Pulse",
+      "maker": "Mirai",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-mrai-pulse-lx",
+      "name": "Pulse LX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Pulse LX",
+      "referenceGroup": 140,
+      "representative": "Pulse LX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-raft",
+      "name": "RAFT",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "RAFT",
+      "referenceGroup": 73,
+      "representative": "RAFT",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-gama-railen",
+      "name": "Railen",
+      "maker": "Gatac Manufacture",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Railen",
+      "referenceGroup": 121,
+      "representative": "Railen",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-ranger-cv",
+      "name": "Ranger CV",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ranger CV",
+      "referenceGroup": 216,
+      "representative": "Ranger CV",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-ranger-rc",
+      "name": "Ranger RC",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ranger RC",
+      "referenceGroup": 217,
+      "representative": "Ranger RC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-ranger-tr",
+      "name": "Ranger TR",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ranger TR",
+      "referenceGroup": 218,
+      "representative": "Ranger TR",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-razor",
+      "name": "Razor",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Razor",
+      "referenceGroup": 141,
+      "representative": "Razor",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-razor-ex",
+      "name": "Razor EX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Razor EX",
+      "referenceGroup": 142,
+      "representative": "Razor EX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-mrai-razor-lx",
+      "name": "Razor LX",
+      "maker": "Mirai",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Razor LX",
+      "referenceGroup": 143,
+      "representative": "Razor LX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-reclaimer",
+      "name": "Reclaimer",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Reclaimer",
+      "referenceGroup": 18,
+      "representative": "Reclaimer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-redeemer",
+      "name": "Redeemer",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Redeemer",
+      "referenceGroup": 19,
+      "representative": "Redeemer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-reliant-kore",
+      "name": "Reliant Kore",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Reliant Kore",
+      "referenceGroup": 158,
+      "representative": "Reliant Kore",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-reliant-mako",
+      "name": "Reliant Mako",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Reliant Mako",
+      "referenceGroup": 159,
+      "representative": "Reliant Mako",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-reliant-sen",
+      "name": "Reliant Sen",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Reliant Sen",
+      "referenceGroup": 160,
+      "representative": "Reliant Sen",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-reliant-tana",
+      "name": "Reliant Tana",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Reliant Tana",
+      "referenceGroup": 161,
+      "representative": "Reliant Tana",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-retaliator",
+      "name": "Retaliator",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Retaliator",
+      "referenceGroup": 20,
+      "representative": "Retaliator",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-roc",
+      "name": "ROC",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "ROC",
+      "referenceGroup": 126,
+      "representative": "ROC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-roc-ds",
+      "name": "ROC-DS",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "ROC-DS",
+      "referenceGroup": 127,
+      "representative": "ROC-DS",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-krig-s-65-stingray",
+      "name": "S-65 Stingray",
+      "maker": "Kruger Intergalactic",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-aegs-sabre",
+      "name": "Sabre",
+      "maker": "Aegis Dynamics",
+      "status": "FANKIT_LOCAL_QUALIFIED",
+      "sourceLabel": "Sabre",
+      "referenceGroup": 21,
+      "representative": "Sabre",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-sabre-comet",
+      "name": "Sabre Comet",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Sabre Comet",
+      "referenceGroup": 22,
+      "representative": "Sabre Comet",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-sabre-firebird",
+      "name": "Sabre Firebird",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Sabre Firebird",
+      "referenceGroup": 23,
+      "representative": "Sabre Firebird",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-sabre-peregrine",
+      "name": "Sabre Peregrine",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Sabre Peregrine",
+      "referenceGroup": 24,
+      "representative": "Sabre Peregrine",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-sabre-raven",
+      "name": "Sabre Raven",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Sabre Raven",
+      "referenceGroup": 25,
+      "representative": "Sabre Raven",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-sabre-raven-ex",
+      "name": "Sabre Raven EX",
+      "maker": "Aegis Dynamics",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-salvation",
+      "name": "Salvation",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Salvation",
+      "referenceGroup": 203,
+      "representative": "Salvation",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-xnaa-san-tok-yai",
+      "name": "San'tok.yai",
+      "maker": "Aopoa",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "San'tok.yāi",
+      "referenceGroup": 64,
+      "representative": "San'tok.yāi",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-scorpius",
+      "name": "Scorpius",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Scorpius",
+      "referenceGroup": 204,
+      "representative": "Scorpius",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-rsi-scorpius-antares",
+      "name": "Scorpius Antares",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Scorpius Antares",
+      "referenceGroup": 204,
+      "representative": "Scorpius",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-vncl-scythe",
+      "name": "Scythe",
+      "maker": "Vanduul",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Scythe",
+      "referenceGroup": 221,
+      "representative": "Scythe",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grey-shiv",
+      "name": "Shiv",
+      "maker": "Grey's Market",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Shiv",
+      "referenceGroup": 123,
+      "representative": "Shiv",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-skylark",
+      "name": "Skylark",
+      "maker": "Roberts Space Industries",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-anvl-spartan",
+      "name": "Spartan",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Spartan",
+      "referenceGroup": 58,
+      "representative": "Spartan",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-argo-srv",
+      "name": "SRV",
+      "maker": "Argo Astronautics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "SRV",
+      "referenceGroup": 74,
+      "representative": "SRV",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-starfarer",
+      "name": "Starfarer",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Starfarer",
+      "referenceGroup": 162,
+      "representative": "Starfarer",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-starfarer-gemini",
+      "name": "Starfarer Gemini",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Starfarer Gemini",
+      "referenceGroup": 163,
+      "representative": "Starfarer Gemini",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-starlancer-max",
+      "name": "Starlancer MAX",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Starlancer MAX",
+      "referenceGroup": 164,
+      "representative": "Starlancer MAX",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-starlancer-tac",
+      "name": "Starlancer TAC",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Starlancer TAC",
+      "referenceGroup": 165,
+      "representative": "Starlancer TAC",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-misc-starlite",
+      "name": "Starlite",
+      "maker": "MISC",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Starlite",
+      "referenceGroup": 166,
+      "representative": "Starlite",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-stinger",
+      "name": "Stinger",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Stinger",
+      "referenceGroup": 118,
+      "representative": "Stinger",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-storm",
+      "name": "Storm",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Storm",
+      "referenceGroup": 219,
+      "representative": "Storm",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-tmbl-storm-aa",
+      "name": "Storm AA",
+      "maker": "Tumbril",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Storm AA",
+      "referenceGroup": 220,
+      "representative": "Storm AA",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-stv",
+      "name": "STV",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "STV",
+      "referenceGroup": 128,
+      "representative": "STV",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-gama-syulen",
+      "name": "Syulen",
+      "maker": "Gatac Manufacture",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Syulen",
+      "referenceGroup": 122,
+      "representative": "Syulen",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-talon",
+      "name": "Talon",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Talon",
+      "referenceGroup": 119,
+      "representative": "Talon",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-espr-talon-shrike",
+      "name": "Talon Shrike",
+      "maker": "Esperia",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Talon Shrike",
+      "referenceGroup": 120,
+      "representative": "Talon Shrike",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-terrapin",
+      "name": "Terrapin",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Terrapin",
+      "referenceGroup": 59,
+      "representative": "Terrapin",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-terrapin-medic",
+      "name": "Terrapin Medic",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Terrapin Medic",
+      "referenceGroup": 60,
+      "representative": "Terrapin Medic",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-tiburon",
+      "name": "Tiburon",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Tiburon",
+      "referenceGroup": 26,
+      "representative": "Tiburon",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-gama-tyilui",
+      "name": "Tyilui",
+      "maker": "Gatac Manufacture",
+      "status": "NOT_LISTED_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-ursa",
+      "name": "Ursa",
+      "maker": "Roberts Space Industries",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-ursa-fortuna",
+      "name": "Ursa Fortuna",
+      "maker": "Roberts Space Industries",
+      "status": "NO_LINK_IN_SOURCE"
+    },
+    {
+      "id": "fy-rsi-ursa-medivac",
+      "name": "Ursa Medivac",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Ursa Medivac",
+      "referenceGroup": 205,
+      "representative": "Ursa Medivac",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-grin-utv",
+      "name": "UTV",
+      "maker": "Greycat Industrial",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "UTV",
+      "referenceGroup": 129,
+      "representative": "UTV",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-anvl-valkyrie",
+      "name": "Valkyrie",
+      "maker": "Anvil Aerospace",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Valkyrie",
+      "referenceGroup": 61,
+      "representative": "Valkyrie",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-aegs-vanguard-harbinger",
+      "name": "Vanguard Harbinger",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vanguard Harbinger",
+      "referenceGroup": 27,
+      "representative": "Vanguard Harbinger",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-vanguard-hoplite",
+      "name": "Vanguard Hoplite",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vanguard Hoplite",
+      "referenceGroup": 28,
+      "representative": "Vanguard Hoplite",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-vanguard-sentinel",
+      "name": "Vanguard Sentinel",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vanguard Sentinel",
+      "referenceGroup": 29,
+      "representative": "Vanguard Sentinel",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-vanguard-warden",
+      "name": "Vanguard Warden",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vanguard Warden",
+      "referenceGroup": 30,
+      "representative": "Vanguard Warden",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-aegs-vulcan",
+      "name": "Vulcan",
+      "maker": "Aegis Dynamics",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vulcan",
+      "referenceGroup": 31,
+      "representative": "Vulcan",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-drak-vulture",
+      "name": "Vulture",
+      "maker": "Drake Interplanetary",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Vulture",
+      "referenceGroup": 113,
+      "representative": "Vulture",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-orig-x1",
+      "name": "X1",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "X1",
+      "referenceGroup": 183,
+      "representative": "X1",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-orig-x1-force",
+      "name": "X1 Force",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "X1 Force",
+      "referenceGroup": 183,
+      "representative": "X1",
+      "reportedSharedMesh": true
+    },
+    {
+      "id": "fy-orig-x1-velocity",
+      "name": "X1 Velocity",
+      "maker": "Origin Jumpworks",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "X1 Velocity",
+      "referenceGroup": 184,
+      "representative": "X1 Velocity",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-cl",
+      "name": "Zeus Mk II CL",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Zeus Mk II CL",
+      "referenceGroup": 206,
+      "representative": "Zeus Mk II CL",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-es",
+      "name": "Zeus Mk II ES",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Zeus Mk II ES",
+      "referenceGroup": 207,
+      "representative": "Zeus Mk II ES",
+      "reportedSharedMesh": false
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-mr",
+      "name": "Zeus Mk II MR",
+      "maker": "Roberts Space Industries",
+      "status": "PUBLIC_CTM_REFERENCE_RIGHTS_PENDING",
+      "sourceLabel": "Zeus Mk II MR",
+      "referenceGroup": 208,
+      "representative": "Zeus Mk II MR",
+      "reportedSharedMesh": false
+    }
+  ]
+}

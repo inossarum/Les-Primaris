@@ -6,7 +6,7 @@ import {join,resolve,extname,sep} from "node:path";
 import {spawn} from "node:child_process";
 import assert from "node:assert/strict";
 import {setTimeout as sleep} from "node:timers/promises";
-import {NAV} from "./public/model.mjs";
+import {NAV,SHIPS} from "./public/model.mjs";
 import {makeGlb} from "./ship-3d-fixture.mjs";
 const root=resolve(process.env.PRIMARIS_STATIC_ROOT||"public");
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".ico":"image/x-icon"};
@@ -46,7 +46,30 @@ try{
  await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--fankit-lod-only")){
+ if(process.argv.includes("--holoviewer-local-only")){
+ const asset=process.env.PRIMARIS_LOCAL_CARRACK_GLB;if(!asset)throw Error("Set PRIMARIS_LOCAL_CARRACK_GLB to privately qualified Carrack GLB");
+ await check("candidate reference not preloaded",async()=>{await go("flottes");await ready("flottes");await evaluate('(()=>{const q=document.querySelector("#query");q.value="Carrack";q.dispatchEvent(new Event("input",{bubbles:true}));})()');await probe(()=>evaluate('!!document.querySelector("button[data-action=ship][data-id=carrack]")'));await evaluate('document.querySelector("button[data-action=ship][data-id=carrack]").click()');assert.equal(requests.filter(x=>x.path.includes("holoviewer-candidates")).length,0);});
+ await check("Carrack reference explicitly distinguished from integrated model",async()=>{await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');await probe(()=>evaluate('!!document.querySelector("#detail input[type=file]")'));assert.ok(await evaluate('document.querySelector("[data-ship3d-source]").textContent.includes("non intégré")'));assert.equal(await evaluate('document.querySelector("[data-holoviewer-reference]").getAttribute("href")'),"https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/");assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")).length,0);});
+ await check("actual local RSI Carrack draws 187336 triangles without server upload",async()=>{const {root:dom}=await call("DOM.getDocument");const {nodeId}=await call("DOM.querySelector",{nodeId:dom.nodeId,selector:"#detail input[type=file]"});assert.ok(nodeId);await call("DOM.setFileInputFiles",{nodeId,files:[asset]});await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)===187336'),30000);assert.ok(await evaluate('document.querySelector("[data-ship3d-source]").textContent.includes("identité non vérifiée")'));});
+ await check("closing local Carrack viewer cleans resources without API or model downloads",async()=>{await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));assert.equal(requests.filter(x=>x.path.startsWith("/api/")||x.path.endsWith(".glb")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ if(process.env.PRIMARIS_LOCAL_HOLOVIEWER_PACK){
+  const folder=resolve(process.env.PRIMARIS_LOCAL_HOLOVIEWER_PACK),manifest=JSON.parse(await readFile(join(folder,"manifest.json"),"utf8"));
+  for(const item of manifest.results.filter(x=>x.status==="LOCAL_CONVERSION_PASS_RIGHTS_PENDING")){await check("local priority model "+item.id,async()=>{
+   if(await evaluate('document.querySelector("#detail").open'))await evaluate('document.querySelector("#closeDialog").click()');await go("accueil");await go("flottes");await ready("flottes");
+   const q=SHIPS.find(x=>x.id===item.id)?.name;assert.ok(q,"Missing exact catalog identity");
+   await evaluate("(()=>{const q=document.querySelector('#query');q.value="+JSON.stringify(q)+";q.dispatchEvent(new Event('input',{bubbles:true}));})()");
+   const sel='button[data-action=ship][data-id="'+item.id+'"]';await probe(()=>evaluate("!!document.querySelector("+JSON.stringify(sel)+")"));
+   await evaluate("document.querySelector("+JSON.stringify(sel)+").click()");await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
+   await probe(()=>evaluate('!!document.querySelector("#detail input[type=file]")'));
+   const {root:dom}=await call("DOM.getDocument"),{nodeId}=await call("DOM.querySelector",{nodeId:dom.nodeId,selector:"#detail input[type=file]"});
+   assert.ok(nodeId);await call("DOM.setFileInputFiles",{nodeId,files:[join(folder,item.id+".glb")]});
+   await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)==='+item.triangles),30000);
+   assert.ok(await evaluate('document.querySelector("[data-ship3d-source]").textContent.includes("identité non vérifiée")'));
+   await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));
+  });}
+  await check("priority pack did not upload or request models from server",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")||x.path.endsWith(".glb")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }
+ }else if(process.argv.includes("--fankit-lod-only")){
  const assets=()=>requests.filter(x=>x.path.endsWith(".glb"));
  const cases=JSON.parse(await readFile(join(root,"fankit-models","manifest.json"),"utf8")).entries;
  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
