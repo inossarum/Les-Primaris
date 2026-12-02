@@ -6,7 +6,7 @@ const MAX_BODY=8192;
 const response=(status,body)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}});
 const denied=(status,error)=>response(status,{error});
 const keysets=new Map();
-export function createAccessVerifier({issuer,audience,resolveKey}={}){
+export function createAccessVerifier({issuer,audience,resolveKey,includeEmail=false}={}){
  if(!issuerPattern.test(issuer||"")||!audiencePattern.test(audience||""))return async()=>null;
  if(!resolveKey){
   if(!keysets.has(issuer))keysets.set(issuer,createRemoteJWKSet(new URL(issuer+"/cdn-cgi/access/certs"),{timeoutDuration:3000,cooldownDuration:30000,cacheMaxAge:600000}));
@@ -17,7 +17,7 @@ export function createAccessVerifier({issuer,audience,resolveKey}={}){
   try{
    const {payload:p}=await jwtVerify(token,resolveKey,{issuer,audience,algorithms:["RS256"],requiredClaims:["iss","aud","sub","iat","exp","email","type"],clockTolerance:5,maxTokenAge:"1h"});
    if(p.type!=="app"||typeof p.sub!=="string"||!p.sub||p.sub.length>200||typeof p.email!=="string"||!p.email.includes("@")||p.email.length>320||p.common_name||p.service_token_id)return null;
-   return {subject:p.sub};
+   return includeEmail?{subject:p.sub,email:p.email}:{subject:p.sub};
   }catch{return null;}
  };
 }
@@ -31,7 +31,7 @@ async function boundedJSON(request){
 export function createHttpHandler({enabled=false,db,issuer,audience,origin,resolveKey}={}){
  let configured=false;try{configured=enabled===true&&!!db?.prepare&&issuerPattern.test(issuer||"")&&audiencePattern.test(audience||"")&&new URL(origin).origin===origin&&origin.startsWith("https://");}catch{}
  if(!configured)return async()=>denied(503,"not_configured");
- const verify=createAccessVerifier({issuer,audience,resolveKey});
+ const verify=createAccessVerifier({issuer,audience,resolveKey,includeEmail:true});
  return async request=>{
   try{
    const url=new URL(request.url);
@@ -39,7 +39,7 @@ export function createHttpHandler({enabled=false,db,issuer,audience,origin,resol
    const method=request.method;
    // ChatGPT appends this inert attribution to outbound links. Only accept it on reads.
    const attributionOnly=method==="GET"&&url.search==="?utm_source=chatgpt.com";
-   if(!["/api/me","/api/hangar","/api/admin/members"].includes(url.pathname)||(url.search&&!attributionOnly))return denied(404,"not_found");
+   if(!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment"].includes(url.pathname)||(url.search&&!attributionOnly))return denied(404,"not_found");
    if(!["GET","PUT","DELETE"].includes(method)||url.pathname!=="/api/hangar"&&method==="DELETE")return denied(405,"method_not_allowed");
    if(method!=="GET"&&request.headers.get("origin")!==origin)return denied(403,"origin_denied");
    const identity=await verify(request.headers.get("cf-access-jwt-assertion"));

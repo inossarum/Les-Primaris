@@ -1,6 +1,7 @@
 // Candidate application service, NOT a published Pages Function.
 // verifyIdentity must be installed by a trusted server adapter; never pass client claims.
 import {authorize} from "./authorization.mjs";
+import {recruitment} from "./recruitment-service.mjs";
 import {administerMembers} from "./admin-service.mjs";
 import {cleanProfile} from "../public/member.mjs";
 import {SHIPS} from "../public/model.mjs";
@@ -15,7 +16,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
  return async function handle(request){
   if(!db?.prepare||typeof verifyIdentity!=="function"||typeof origin!=="string"||!origin.startsWith("https://"))return reply(503,{error:"not_configured"});
   try{
-   if(!request||!["/api/me","/api/hangar","/api/admin/members"].includes(request.path))return reply(404,{error:"not_found"});
+   if(!request||!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment"].includes(request.path))return reply(404,{error:"not_found"});
    const method=request.method;
    if(!["GET","PUT","DELETE"].includes(method)||request.path!=="/api/hangar"&&method==="DELETE")return reply(405,{error:"method_not_allowed"});
    if(method!=="GET"&&request.origin!==origin)return reply(403,{error:"origin_denied"});
@@ -23,6 +24,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
    if(!identity||!subject(identity.subject))return reply(401,{error:"authentication_required"});
    const id=identity.subject;
    const actor=await db.prepare("SELECT role,status FROM members WHERE subject=?").bind(id).first();
+   if(["/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment"].includes(request.path)){if(method!=="PUT")return reply(405,{error:"method_not_allowed"});return await recruitment(db,identity,actor,request.path,request.body);}
    if(!actor)return reply(403,{error:"membership_required"});
    if(request.path==="/api/admin/members")return await administerMembers(db,{subject:id,role:actor.role,status:actor.status,verified:true},method,request.body);
    const action=(request.path==="/api/me"?"profile":"hangar")+":"+(method==="GET"?"read":"write");
