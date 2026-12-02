@@ -27,5 +27,44 @@
     "metadataReceipt": "b747b679-de90-45dd-8381-6b0b613b2876",
     "integrity": "sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q=="
   },
-  "activation": "Candidate: enable only after native CI, production configuration and real Access login qualification. No local auto-sync or public member enrollment."
+  "activation": "DEPLOYED_OWNER_PILOT; authenticated browser E2E pending; no browser auto-sync",
+  "runtime": {
+    "id": "db6177f0-2658-4a70-91e1-f1bc05510b53",
+    "stage": {
+      "name": "deploy",
+      "started_on": "2026-12-02T08:12:17.780896Z",
+      "ended_on": "2026-12-02T08:12:23.343081Z",
+      "status": "success"
+    },
+    "commit": "3695f88b06151295f13b20a025d01c38c91eff0d",
+    "canonicalId": "db6177f0-2658-4a70-91e1-f1bc05510b53",
+    "functions": true,
+    "failOpen": false,
+    "counts": [
+      {
+        "members": 1,
+        "active_admins": 1
+      },
+      {
+        "hangars": 0
+      }
+    ],
+    "ci": {
+      "run": 46838915478,
+      "job": 143314185277,
+      "tests": 160,
+      "failures": 0
+    },
+    "bridgeAnonymous": {
+      "request": "2d0bb4b3-613d-42cc-8070-5466dd8bcdb8",
+      "exit": 0,
+      "paths": [
+        "/",
+        "/api/me",
+        "/api/hangar"
+      ],
+      "result": "Redirected to Access login HTML; no authenticated API response observed"
+    },
+    "remaining": "Owner signs in to /api/me and verifies actual 200 administrator response; test authenticated D1 writes and two-user isolation before UI synchronization; no automatic role granting."
+  }
 }
