@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createMemberService} from "./server/member-service.mjs";
+const origin="https://example.invalid", schema=readFileSync(new URL("./server/migrations/0001_members.sql",import.meta.url),"utf8");
+const migration=readFileSync(new URL("./server/migrations/0002_invitations.sql",import.meta.url),"utf8");
+const email="pilot@example.invalid";
+function setup(){const db=new DatabaseSync(":memory:");db.exec(schema);db.exec(migration);db.exec("INSERT INTO members(subject,role,status) VALUES ('owner','administrator','active'),('member','member','active'),('blocked','candidate','suspended')");
+const binding={prepare(sql){return {bind(...args){const s=db.prepare(sql);return {first:async()=>s.get(...args)??null,all:async()=>({results:s.all(...args)}),run:async()=>({meta:{changes:Number(s.run(...args).changes)}})}}}}};
+const call=(path,body,subject="owner",address="owner@example.invalid",from=origin)=>createMemberService({db:binding,origin,verifyIdentity:async()=>subject?{subject,email:address}:null})({path,method:"PUT",body,origin:from});
+const issue=()=>call("/api/admin/invitations",{email});
+const redeem=(code,subject="new",address=email)=>call("/api/recruitment",{code},subject,address);
+return {db,call,issue,redeem};}
+test("owner issues one-time invitation without storing secret or email in plaintext",async()=>{const {db,issue}=setup();try{const r=await issue();assert.equal(r.status,201);assert.match(r.body.code,/^[a-f0-9]{64}$/);assert.match(r.body.id,/^[a-f0-9-]{36}$/);const row=db.prepare("SELECT * FROM recruitment_invites").get();assert.ok(!JSON.stringify(row).includes(r.body.code));assert.ok(!JSON.stringify(row).includes(email));}finally{db.close();}});
+test("verified matching identity becomes pending candidate, never administrator",async()=>{const {db,issue,redeem}=setup();try{const r=await issue();assert.equal(r.status,201);assert.equal((await redeem(r.body.code)).status,201);const m=db.prepare("SELECT role,status FROM members WHERE subject='new'").get();assert.equal(m.role,"candidate");assert.equal(m.status,"pending");assert.equal((await redeem(r.body.code,"second")).status,403);}finally{db.close();}});
+test("wrong verified email cannot redeem or consume invite",async()=>{const {db,issue,redeem}=setup();try{const r=await issue();assert.equal(r.status,201);assert.equal((await redeem(r.body.code,"intruder","other@example.invalid")).status,403);assert.equal((await redeem(r.body.code)).status,201);}finally{db.close();}});
+test("existing member cannot consume invitation",async()=>{const {db,issue,redeem}=setup();try{const r=await issue();assert.equal(r.status,201);assert.equal((await redeem(r.body.code,"member")).status,403);assert.equal((await redeem(r.body.code)).status,201);}finally{db.close();}});
+test("expired invitation rejected",async()=>{const {db,issue,redeem}=setup();try{const r=await issue();assert.equal(r.status,201);db.exec("UPDATE recruitment_invites SET expires_at=1");assert.equal((await redeem(r.body.code)).status,403);}finally{db.close();}});
+test("owner can revoke unused invitation",async()=>{const {db,call,issue,redeem}=setup();try{const r=await issue();assert.equal(r.status,201);assert.equal((await call("/api/admin/invitations/revoke",{id:r.body.id})).status,200);assert.equal((await redeem(r.body.code)).status,403);}finally{db.close();}});
+test("ordinary member cannot issue invitation",async()=>{const {db,call}=setup();try{assert.equal((await call("/api/admin/invitations",{email},"member")).status,403);assert.equal(db.prepare("SELECT count(*) n FROM recruitment_invites").get().n,0);}finally{db.close();}});
+test("client cannot select role or email during redemption",async()=>{const {db,call,issue}=setup();try{const r=await issue();assert.equal(r.status,201);assert.equal((await call("/api/recruitment",{code:r.body.code,role:"administrator"},"new",email)).status,400);}finally{db.close();}});
+test("unauthenticated and cross-origin requests denied",async()=>{const {db,call}=setup();try{assert.equal((await call("/api/recruitment",{code:"a".repeat(64)},null,email)).status,401);assert.equal((await call("/api/admin/invitations",{email},"owner",email,"https://other.invalid")).status,403);}finally{db.close();}});
