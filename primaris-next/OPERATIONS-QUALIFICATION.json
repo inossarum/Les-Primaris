@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "release": "R18",
+  "sourceCommit": "ca8824efa5d07d1de96045732311edbdef4556df",
+  "deployment": {
+    "id": "7c0c3998-9b81-4b56-a6a9-ab842df1a444",
+    "canonicalCommit": "ca8824efa5d07d1de96045732311edbdef4556df",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T11:14:15.609133Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "5707848f7a39435702e76ea395c0b1337e99d304",
+      "run": 46868613086,
+      "job": 143416513846,
+      "total": 219,
+      "pass": 207,
+      "fail": 12
+    },
+    "green": {
+      "run": 46868944655,
+      "job": 143417667999,
+      "total": 219,
+      "pass": 219,
+      "fail": 0
+    }
+  },
+  "migration": {
+    "blob": "9946b3beb5e87d6715a2fb0b25f6c362d37ea6d0",
+    "applied": true,
+    "tables": [
+      "operations",
+      "operation_participants"
+    ],
+    "indexes": [
+      "operations_start",
+      "operations_participant_subject"
+    ],
+    "foreignKeyCheck": [],
+    "operations": 0,
+    "participants": 0,
+    "members": 1,
+    "activeAdmins": 1
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "browserE2E": "PENDING",
+    "remoteOperationLifecycle": "PENDING",
+    "multiUserCapacity": "PENDING",
+    "detailedCrewAssignments": "PENDING",
+    "AI": "DEFERRED",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment ed977848-28ed-4a5d-8597-c9bd3a4cdba7; preserve additive tables.",
+  "hpsyn": {
+    "freshnessOperation": "96790df3-522a-47d0-b699-ef81c3380c5e",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
