@@ -1,0 +1,741 @@
+{
+  "release": "R27.16-RSI",
+  "baseCommit": "ff8f721ea8f0240519ec7d0ff683158b0f126ca8",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Public RSI media reference URLs from hyperlink groups 185-208; Polaris and Aquila excluded as previously qualified. Shared links not independently rendered. No redistribution license established."
+  },
+  "metrics": {
+    "sourceTriangles": 11242474,
+    "triangles": 1541522,
+    "sourceGeometryBytes": 248773908,
+    "glbBytes": 38427640,
+    "triangleReductionPercent": 86.28840947286159,
+    "minimumSilhouetteIoU": 0.9708624708624709,
+    "maxBoundsDrift": 0.003952512888317488,
+    "newCatalogEntries": 22,
+    "uniqueGlbDigestsInLot": 22,
+    "cumulativeLocalRenderedReported": 200
+  },
+  "models": [
+    {
+      "id": "fy-rsi-apollo-medivac",
+      "url": "https://robertsspaceindustries.com/media/w29tifhncoqi9r/source/RSI-Apollo-Medivac.ctm",
+      "group": 185,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "747d81369d873959919566fe4a4b42da7ea98d1ee1f1bd6aa5c0f89c3cdd1fb7",
+      "sourceBytes": 3864134,
+      "glbSha256": "006ac48ca6541f5c4e6def39917c42601a3ea4dfe088e5c734bcb40bb621190c",
+      "glbBytes": 1743236,
+      "sourceTriangles": 788860,
+      "triangles": 59828,
+      "sourceGeometryBytes": 19867128,
+      "silhouette": [
+        0.9893617021276596,
+        0.9972209356183418,
+        0.9985714285714286
+      ],
+      "boundsDrift": 0.000297774152351392,
+      "relativeError": 0.000771941093262285,
+      "target": 60000,
+      "reduction": 0.9122552590389512
+    },
+    {
+      "id": "fy-rsi-apollo-triage",
+      "url": "https://robertsspaceindustries.com/media/mwpjvt8oedqexr/source/RSI-Apollo-Triage.ctm",
+      "group": 186,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "b73cbb65b89cbc8e9348ab5cb6290fb6f11f5dd09a42760bc2965cbbd6a91091",
+      "sourceBytes": 3849807,
+      "glbSha256": "6c9cac708ab505b8bd43ae2bb3febc184d11f44e5d4392ab3a643ff8a6cb3478",
+      "glbBytes": 1743748,
+      "sourceTriangles": 786186,
+      "triangles": 59851,
+      "sourceGeometryBytes": 19792560,
+      "silhouette": [
+        0.9918648310387985,
+        0.9979925880172946,
+        0.9980961446930033
+      ],
+      "boundsDrift": 0.0008609276767207524,
+      "relativeError": 0.0007716392865404487,
+      "target": 60000,
+      "reduction": 0.9118988145040359
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-cl",
+      "url": "https://robertsspaceindustries.com/media/891b8unsmtxhlr/source/RSI-Aurora2.ctm",
+      "group": 188,
+      "aliases": [
+        "fy-rsi-aurora-mk-i-es",
+        "fy-rsi-aurora-mk-i-ln",
+        "fy-rsi-aurora-mk-i-mr",
+        "fy-rsi-aurora-mk-i-se"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "7abdb619c5c2f67ea93a55c6118a070c64363ea45e09e9f1ddf4e0b8d4cd0b36",
+      "sourceBytes": 1900067,
+      "glbSha256": "934acb5866be207b2daacfff892d64272360f6e9704626810aa00c43e9986e3a",
+      "glbBytes": 2640088,
+      "sourceTriangles": 346656,
+      "triangles": 59930,
+      "sourceGeometryBytes": 10479384,
+      "silhouette": [
+        0.9814686124623582,
+        0.9907300115874855,
+        0.9920734251147267
+      ],
+      "boundsDrift": 0.0011548288539717094,
+      "relativeError": 0.0020697764120996,
+      "target": 60000,
+      "reduction": 0.7480683979134651
+    },
+    {
+      "id": "fy-rsi-aurora-mk-ii",
+      "url": "https://media.robertsspaceindustries.com/btj5u1v7p3tw5/source.ctm",
+      "group": 190,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "0b3f3448f1ddf83b3ff43290dd66fa5b57ac10b1bb134475fe0dbadd079dc9dc",
+      "sourceBytes": 2507607,
+      "glbSha256": "1e81763e514d206d7558b0577ae30be3c74354d7c7b9954cc1c1767f5347c38c",
+      "glbBytes": 1669944,
+      "sourceTriangles": 603951,
+      "triangles": 59896,
+      "sourceGeometryBytes": 15179844,
+      "silhouette": [
+        0.9863588667366212,
+        0.9950956351152526,
+        0.9941548952752071
+      ],
+      "boundsDrift": 0.00013898221992493366,
+      "relativeError": 0.0005530986818484962,
+      "target": 60000,
+      "reduction": 0.8899893832901049
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-andromeda",
+      "url": "https://robertsspaceindustries.com/media/dwwjcjv8h77str/source/RSI-Constellation-Andromeda_LOD2.ctm",
+      "group": 191,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "7bea232884e7db0bf6c8979fce4c8eaba8168475ac0b9522a4fa07ef1351dd80",
+      "sourceBytes": 4155890,
+      "glbSha256": "5d7a401bfd22a2f5444ba17a95c9ea7260d2ec894914c4709c7ea241ad5be04b",
+      "glbBytes": 1279180,
+      "sourceTriangles": 945271,
+      "triangles": 59814,
+      "sourceGeometryBytes": 17882592,
+      "silhouette": [
+        0.9886665059078852,
+        0.9952130205840115,
+        0.9904407859798194
+      ],
+      "boundsDrift": 0.00006247352854865602,
+      "relativeError": 0.001489525893703103,
+      "target": 60000,
+      "reduction": 0.9284678641664474
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-phoenix",
+      "url": "https://robertsspaceindustries.com/media/sceeoftxajvufr/source/RSI-Constellation-Phoenix_LOD2.ctm",
+      "group": 193,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "400f680775ebb3aab269c54a12f9e55bd882c25731a3d1853822909a6a264cd9",
+      "sourceBytes": 3789630,
+      "glbSha256": "7722798605d7fc1d7d04e02134aed32ab1d00e71ee5289d77cf0505775f1771a",
+      "glbBytes": 1236820,
+      "sourceTriangles": 847036,
+      "triangles": 59050,
+      "sourceGeometryBytes": 15981372,
+      "silhouette": [
+        0.9798674195924381,
+        0.9950118764845606,
+        0.9802561366061899
+      ],
+      "boundsDrift": 0.00003348345063625186,
+      "relativeError": 0.001619153656065464,
+      "target": 60000,
+      "reduction": 0.9226086471174064
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-taurus",
+      "url": "https://robertsspaceindustries.com/media/gofcvcfhbztatr/source/RSI-Constellation-Taurus_LOD2.ctm",
+      "group": 194,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "acaf715e359d91c079e637bae2e06a53beb6c60bad704f022f9cd27ba8ff9ca8",
+      "sourceBytes": 3033740,
+      "glbSha256": "78afd07e54d627225f97851e79252e57486d01b3d6f8f4382921b83f0f788b66",
+      "glbBytes": 1244380,
+      "sourceTriangles": 694927,
+      "triangles": 59915,
+      "sourceGeometryBytes": 13129752,
+      "silhouette": [
+        0.9822046465645081,
+        0.9929142857142857,
+        0.984472049689441
+      ],
+      "boundsDrift": 0.000039130239111143306,
+      "relativeError": 0.0017939722165465355,
+      "target": 60000,
+      "reduction": 0.905224409417634
+    },
+    {
+      "id": "fy-rsi-galaxy",
+      "url": "https://media.robertsspaceindustries.com/vmeefqhbg03j3/source.ctm",
+      "group": 195,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "0122a5b12e904d059c24f2408032929c3304d5c3940c0f8229096800ac39085e",
+      "sourceBytes": 2293975,
+      "glbSha256": "8faf6c6c3c09ea8fe7ecb294536360526305c9acef51c44024945b4f06016984",
+      "glbBytes": 4878100,
+      "sourceTriangles": 958541,
+      "triangles": 239263,
+      "sourceGeometryBytes": 16693860,
+      "silhouette": [
+        0.9967564060979566,
+        0.9995717344753747,
+        0.9993815708101422
+      ],
+      "boundsDrift": 0.00012719264080434067,
+      "relativeError": 0.0002402928366791457,
+      "target": 240000,
+      "reduction": 0.7077907685819816
+    },
+    {
+      "id": "fy-rsi-hermes",
+      "url": "https://media.robertsspaceindustries.com/i680xvxq78pj7/source.ctm",
+      "group": 196,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "136f1ae2b47d0ee879002c9e6dd1068fc1bff06e5d1b4545dd0d930f86cc4093",
+      "sourceBytes": 4313297,
+      "glbSha256": "1f5e20f3d2062fa4502db188f4ceacfb9589fa0176d55b2b78f85fb70ff320b3",
+      "glbBytes": 1756192,
+      "sourceTriangles": 877522,
+      "triangles": 59764,
+      "sourceGeometryBytes": 22056672,
+      "silhouette": [
+        0.9869203329369798,
+        0.9969570787956438,
+        0.9984848484848485
+      ],
+      "boundsDrift": 0.0008377098313737762,
+      "relativeError": 0.0009295862982980907,
+      "target": 60000,
+      "reduction": 0.9203781966744575
+    },
+    {
+      "id": "fy-rsi-lynx",
+      "url": "https://media.robertsspaceindustries.com/k23zfbh7qeb8u/source.ctm",
+      "group": 197,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "835c2e49c387b96396950a338179da90526f9ef23fde1914f2baefe77458d612",
+      "sourceBytes": 595056,
+      "glbSha256": "e4e7bdc0fecf4bdd3ac94ae1106d39089aaf543197c3e1de05143f004c830767",
+      "glbBytes": 1127768,
+      "sourceTriangles": 127308,
+      "triangles": 59999,
+      "sourceGeometryBytes": 2357340,
+      "silhouette": [
+        0.9990250243743907,
+        0.9994177922682813,
+        0.9979975971165399
+      ],
+      "boundsDrift": 0.00023301598531424043,
+      "relativeError": 0.0005031587788835168,
+      "target": 60000,
+      "reduction": 0.5215929819203
+    },
+    {
+      "id": "fy-rsi-mantis",
+      "url": "https://media.robertsspaceindustries.com/czulnarwojmb1/source.ctm",
+      "group": 198,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "da1a4b9385d0f6742544f991877f08e0539f1a97a86f7b3f172decee77dc730c",
+      "sourceBytes": 378190,
+      "glbSha256": "c7884cbc3becb09757dc00d109e25a8fe260389e549d7f4363896ca972a9f508",
+      "glbBytes": 1130828,
+      "sourceTriangles": 88094,
+      "triangles": 59996,
+      "sourceGeometryBytes": 1636452,
+      "silhouette": [
+        0.9997264021887825,
+        1,
+        0.9994186046511628
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00009568945097271353,
+      "target": 60000,
+      "reduction": 0.30897575975341773
+    },
+    {
+      "id": "fy-rsi-meteor",
+      "url": "https://media.robertsspaceindustries.com/0u646xp1k2qvl/source.ctm",
+      "group": 199,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "f45eedffd625540c7630e23c01cde5c461cf5494c727a3c2b1aa452d38f08e48",
+      "sourceBytes": 833515,
+      "glbSha256": "81bc3d739a53f6bb4082fb18e04411c2e5ec8e5f78621261740ad212448ae7da",
+      "glbBytes": 1585472,
+      "sourceTriangles": 156561,
+      "triangles": 59915,
+      "sourceGeometryBytes": 3941124,
+      "silhouette": [
+        0.9975278121137207,
+        0.9989792446410344,
+        0.9994731296101159
+      ],
+      "boundsDrift": 0.0002436460313420426,
+      "relativeError": 0.0003859907737933099,
+      "target": 60000,
+      "reduction": 0.5977107038499676
+    },
+    {
+      "id": "fy-rsi-orion",
+      "url": "https://robertsspaceindustries.com/media/1v8ddmkxqouesr/source/RSI-Orion2.ctm",
+      "group": 200,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "bfb1a9ca9ed4f24f6e6d1b7ba65a8f1bf63fb30dfcf6afea74e4d17b3d6062aa",
+      "sourceBytes": 5422485,
+      "glbSha256": "e52a7b0331ce4955feb0b005762440b42bf1c2c26845c1a5802de96c9e7f5beb",
+      "glbBytes": 3456892,
+      "sourceTriangles": 1105510,
+      "triangles": 177746,
+      "sourceGeometryBytes": 20311500,
+      "silhouette": [
+        0.9778751603249252,
+        0.9746552366753634,
+        0.9708624708624709
+      ],
+      "boundsDrift": 0.003952512888317488,
+      "relativeError": 0.004979387391358614,
+      "target": 120000,
+      "reduction": 0.8298061689190852
+    },
+    {
+      "id": "fy-rsi-perseus",
+      "url": "https://media.robertsspaceindustries.com/8734v3ynju5cc/source.ctm",
+      "group": 201,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "912bab1f4d88a2d13934890fbbf759d870aee09ce30d60b55bff7cc89615f47a",
+      "sourceBytes": 4547072,
+      "glbSha256": "e81a3fc427f8d58fbf069ae9703ab110dfa7edee0049616ad9bd87f2fad26712",
+      "glbBytes": 1725748,
+      "sourceTriangles": 775312,
+      "triangles": 59423,
+      "sourceGeometryBytes": 19675320,
+      "silhouette": [
+        0.9889108910891089,
+        0.9960159362549801,
+        0.9890170236133993
+      ],
+      "boundsDrift": 0.002259714118623091,
+      "relativeError": 0.0014235550770536065,
+      "target": 60000,
+      "reduction": 0.9122886946692608
+    },
+    {
+      "id": "fy-rsi-salvation",
+      "url": "https://media.robertsspaceindustries.com/0qmls99k6e1kl/source.ctm",
+      "group": 203,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "0203c5e638f9afedb0fcd2ece9c8ba15e0eb6d3cac745542bc33ea4bd9880cae",
+      "sourceBytes": 1986204,
+      "glbSha256": "75d3bbb824f5cca5715333d23dfe33a14322edbb9e9c92d30c79ae31f409aecc",
+      "glbBytes": 1553700,
+      "sourceTriangles": 427694,
+      "triangles": 59883,
+      "sourceGeometryBytes": 10558824,
+      "silhouette": [
+        0.9979098931723177,
+        0.9985536592421175,
+        0.997473836160231
+      ],
+      "boundsDrift": 0.0004513851133250952,
+      "relativeError": 0.000690196524374187,
+      "target": 60000,
+      "reduction": 0.852852931349173
+    },
+    {
+      "id": "fy-rsi-scorpius",
+      "url": "https://media.robertsspaceindustries.com/3rh0gzlnyxb3y/source.ctm",
+      "group": 204,
+      "aliases": [
+        "fy-rsi-scorpius-antares"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "6ac5461c9321bddaea48714d88fd9a6330f570b052aa8bc62b6e815a4d10a861",
+      "sourceBytes": 3417750,
+      "glbSha256": "af7ae7f2c62c8001f5fd2e3d2c8a5f08621396c0665ca9c37e8382585e626f15",
+      "glbBytes": 1180644,
+      "sourceTriangles": 796878,
+      "triangles": 59599,
+      "sourceGeometryBytes": 14869260,
+      "silhouette": [
+        0.9794642857142857,
+        0.9938620181684262,
+        0.9930240669689571
+      ],
+      "boundsDrift": 0.0006084299626600191,
+      "relativeError": 0.0010917650070041418,
+      "target": 60000,
+      "reduction": 0.9205983350886325
+    },
+    {
+      "id": "fy-rsi-ursa-medivac",
+      "url": "https://media.robertsspaceindustries.com/01ym5jdsmj116/source.ctm",
+      "group": 205,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "af91756eba80a39c4b6b6ba70d7698a8880ec43aaa738c35fb863c0f7c3e6af4",
+      "sourceBytes": 972973,
+      "glbSha256": "56f6399e71228e591895077cd2ccf98b0b2fad7be2a607003a86c44bea34c837",
+      "glbBytes": 1868544,
+      "sourceTriangles": 182232,
+      "triangles": 59996,
+      "sourceGeometryBytes": 4901088,
+      "silhouette": [
+        0.9985682468978683,
+        0.9986406887177164,
+        0.999437570303712
+      ],
+      "boundsDrift": 0.00028510102252061396,
+      "relativeError": 0.00065733736846596,
+      "target": 60000,
+      "reduction": 0.6187491430474212
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-cl",
+      "url": "https://media.robertsspaceindustries.com/jiqmrhig5saho/source.ctm",
+      "group": 206,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "fb9ef595afaee26b512a639a5c82b3152a3b66e54ae9cbded0af92a8fc21d315",
+      "sourceBytes": 1047854,
+      "glbSha256": "fad4cf797773a4a7218ece3a553acdec3deb011df6515888ead2a81d1342b213",
+      "glbBytes": 1745616,
+      "sourceTriangles": 189658,
+      "triangles": 59886,
+      "sourceGeometryBytes": 5022960,
+      "silhouette": [
+        1,
+        1,
+        1
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00023636824334971607,
+      "target": 60000,
+      "reduction": 0.6524726456113527
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-es",
+      "url": "https://media.robertsspaceindustries.com/3pkp6c6k9ulya/source.ctm",
+      "group": 207,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "b13b752060ac28a34cc867067845a38fdb02229c7d4e78f7bc0bc677d5bc12d9",
+      "sourceBytes": 1009980,
+      "glbSha256": "a6b7216bcb986d6181a5ffcc43de155c3b077a349c1e611ddb2b2d1056d118fe",
+      "glbBytes": 1747300,
+      "sourceTriangles": 188242,
+      "triangles": 59905,
+      "sourceGeometryBytes": 4989672,
+      "silhouette": [
+        1,
+        1,
+        1
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00023238234280142933,
+      "target": 60000,
+      "reduction": 0.6498166612955721
+    },
+    {
+      "id": "fy-rsi-zeus-mk-ii-mr",
+      "url": "https://media.robertsspaceindustries.com/5hkahlymu8xjj/source.ctm",
+      "group": 208,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "reason": null,
+      "sourceSha256": "a579d871375cb61c0ad1e917259de0ab810b4c4f8179b77e7634f06da64b7ac0",
+      "sourceBytes": 1207567,
+      "glbSha256": "46ef4cc7a4374d29eb32dc94ce260720e28ac6d73d8217ba02484f28a12c6451",
+      "glbBytes": 1751108,
+      "sourceTriangles": 247249,
+      "triangles": 59964,
+      "sourceGeometryBytes": 6532884,
+      "silhouette": [
+        0.9978150036416606,
+        0.999826147426982,
+        0.9993136582017845
+      ],
+      "boundsDrift": 0.00010558543758805244,
+      "relativeError": 0.0003742769476957619,
+      "target": 60000,
+      "reduction": 0.7319548303628229
+    },
+    {
+      "id": "fy-rsi-arrastra",
+      "url": "https://media.robertsspaceindustries.com/9eqdurywku3r6/source.ctm",
+      "group": 187,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "0d5d98eaf3a51fb6e652716633b379a95a759535732175235e3bcf37aa3a189e",
+      "sourceBytes": 372052,
+      "glbBytes": 675388,
+      "glbSha256": "bb644933d4210d62a597fa9fa985a92a0fa1276a379b01ad99cfbbc34bdcc6ab",
+      "vertices": 16101,
+      "triangles": 23999,
+      "bounds": {
+        "min": [
+          -31.998485565185547,
+          -9.549099922180176,
+          -59.285400390625
+        ],
+        "max": [
+          32.032630920410156,
+          9.55443000793457,
+          59.27887725830078
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 67280,
+      "sourceVertices": 39657,
+      "sourceGeometryBytes": 1759128,
+      "sourceBounds": {
+        "min": [
+          -32.034000396728516,
+          -9.549099922180176,
+          -59.285400390625
+        ],
+        "max": [
+          32.032630920410156,
+          9.55443000793457,
+          59.290714263916016
+        ]
+      },
+      "sourceDegenerate": 422,
+      "removedCandidateDegenerate": 0,
+      "target": 24000,
+      "bytes": 675388,
+      "silhouette": [
+        0.9988066825775657,
+        0.9983766233766234,
+        0.992
+      ],
+      "boundsDrift": 0.00029951083864096457,
+      "relativeError": 0.0010356530547142029,
+      "removedDegenerate": 422,
+      "reduction": 0.6160665966319676,
+      "attempts": [
+        {
+          "target": 24000,
+          "triangles": 23999,
+          "bytes": 675388,
+          "silhouette": [
+            0.9988066825775657,
+            0.9983766233766234,
+            0.992
+          ],
+          "boundsDrift": 0.00029951083864096457,
+          "relativeError": 0.0010356530547142029,
+          "removedDegenerate": 422,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.6160665966319676
+        }
+      ]
+    },
+    {
+      "id": "fy-rsi-aurora-mk-i-lx",
+      "url": "https://robertsspaceindustries.com/media/0i3lbvne36vx5r/source/RSI_AURORALX.ctm",
+      "group": 189,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "b1a617f3efe23155ca08fbbd10dd64358fc58bf0a45c08e9ff50d356ecc17471",
+      "sourceBytes": 197961,
+      "glbBytes": 686944,
+      "glbSha256": "333dd42dba84f9ba07566d263138a09977c6216e2a1ba4c29794341b0f01b83d",
+      "vertices": 16632,
+      "triangles": 23900,
+      "bounds": {
+        "min": [
+          -412.1905822753906,
+          -173.7325439453125,
+          -816.6494140625
+        ],
+        "max": [
+          412.1697692871094,
+          199.55227661132812,
+          1036.95556640625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 41506,
+      "sourceVertices": 27380,
+      "sourceGeometryBytes": 1155192,
+      "sourceBounds": {
+        "min": [
+          -412.1905822753906,
+          -173.7325439453125,
+          -816.6494140625
+        ],
+        "max": [
+          412.1697692871094,
+          199.55227661132812,
+          1036.95556640625
+        ]
+      },
+      "sourceDegenerate": 3,
+      "removedCandidateDegenerate": 0,
+      "target": 24000,
+      "bytes": 686944,
+      "silhouette": [
+        0.9942495687176538,
+        0.9968561064087061,
+        0.9943851768669287
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.0010062542278319597,
+      "removedDegenerate": 3,
+      "reduction": 0.4053421422586029,
+      "attempts": [
+        {
+          "target": 24000,
+          "triangles": 23900,
+          "bytes": 686944,
+          "silhouette": [
+            0.9942495687176538,
+            0.9968561064087061,
+            0.9943851768669287
+          ],
+          "boundsDrift": 0,
+          "relativeError": 0.0010062542278319597,
+          "removedDegenerate": 3,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.4053421422586029
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "initialRejected": [
+      {
+        "id": "fy-rsi-arrastra",
+        "url": "https://media.robertsspaceindustries.com/9eqdurywku3r6/source.ctm",
+        "group": 187,
+        "aliases": [],
+        "status": "NOT_QUALIFIED",
+        "reason": "LOD quality or delivery budget rejected [{\"target\":60000,\"triangles\":59996,\"bytes\":1580612,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0.000048189398512477055,\"removedDegenerate\":422,\"removedCandidateDegenerate\":0,\"reduction\":0.10147982409466505},{\"target\":120000,\"triangles\":66858,\"bytes\":1754588,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0,\"removedDegenerate\":422,\"removedCandidateDegenerate\":0,\"reduction\":0.0025808241355944617},{\"target\":240000,\"triangles\":66858,\"bytes\":1754588,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0,\"removedDegenerate\":422,\"removedCandidateDegenerate\":0,\"reduction\":0.0025808241355944617}]",
+        "sourceSha256": "0d5d98eaf3a51fb6e652716633b379a95a759535732175235e3bcf37aa3a189e",
+        "sourceBytes": 372052,
+        "glbSha256": null,
+        "glbBytes": null,
+        "sourceTriangles": null,
+        "triangles": null,
+        "sourceGeometryBytes": null,
+        "silhouette": null,
+        "boundsDrift": null,
+        "relativeError": null,
+        "target": null,
+        "reduction": null
+      },
+      {
+        "id": "fy-rsi-aurora-mk-i-lx",
+        "url": "https://robertsspaceindustries.com/media/0i3lbvne36vx5r/source/RSI_AURORALX.ctm",
+        "group": 189,
+        "aliases": [],
+        "status": "NOT_QUALIFIED",
+        "reason": "LOD quality or delivery budget rejected [{\"target\":60000,\"triangles\":41503,\"bytes\":1156060,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0,\"removedDegenerate\":3,\"removedCandidateDegenerate\":0,\"reduction\":-0.0007513902450848597},{\"target\":120000,\"triangles\":41503,\"bytes\":1156060,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0,\"removedDegenerate\":3,\"removedCandidateDegenerate\":0,\"reduction\":-0.0007513902450848597},{\"target\":240000,\"triangles\":41503,\"bytes\":1156060,\"silhouette\":[1,1,1],\"boundsDrift\":0,\"relativeError\":0,\"removedDegenerate\":3,\"removedCandidateDegenerate\":0,\"reduction\":-0.0007513902450848597}]",
+        "sourceSha256": "b1a617f3efe23155ca08fbbd10dd64358fc58bf0a45c08e9ff50d356ecc17471",
+        "sourceBytes": 197961,
+        "glbSha256": null,
+        "glbBytes": null,
+        "sourceTriangles": null,
+        "triangles": null,
+        "sourceGeometryBytes": null,
+        "silhouette": null,
+        "boundsDrift": null,
+        "relativeError": null,
+        "target": null,
+        "reduction": null
+      }
+    ],
+    "baseModuleGitBlob": "3c6560b92ad2710868569d8690ebf13884ea2e53",
+    "temporaryExactChange": {
+      "before": "[60000,120000,240000]",
+      "after": "[24000,30000,45000]"
+    },
+    "sourceFolder": "TEMP/primaris-holoviewer-r2716-rsi",
+    "outputFolder": "TEMP/primaris-holoviewer-r2716-recovery",
+    "thresholdsUnchanged": true,
+    "trackedCodeUnchanged": true,
+    "networkRequestsForRecovery": 0
+  },
+  "tests": {
+    "conversionReceipt": "e735d770-9613-4f25-970f-fcd641eb864d",
+    "integrityAndBrowserReceipt": "7731c6f6-3c59-48e5-971f-cf9111b1ca4a",
+    "recoveryBrowserAndIntegrityReceipt": "b76ba554-86f6-450c-81e4-04dec85d81a8",
+    "readbackReceipt": "4fe20a96-98fa-4576-9c92-66e49e2b224b",
+    "recoveryManifestReadback": "8edb410d-51d2-4609-bf87-3fe40f53c0d0",
+    "browserPass": 32,
+    "browserFail": 0,
+    "sourceOutputPairsVerified": 22,
+    "fullRegression": "Not rerun; no tracked production code changed"
+  },
+  "preflight": {
+    "receipt": "0f0ddd6c-a52f-45c3-b3a6-bf3d06eced4c",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "90df85ef-75c6-4680-b67f-d852c4d5ac12",
+    "localCodeBase": "8c98285f8d42ab70ac621f777c95decea9bbe9f8",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "reconstruction": {
+    "privateFolderRef": "TEMP/primaris-holoviewer-r2716-rsi",
+    "manifest": "manifest.json",
+    "runbook": "FANKIT-3D-RUNBOOK.md",
+    "converter": "holoviewer-lod.mjs",
+    "procedure": "Reuse permitted source bytes; verify source SHA256; qualifyCtmLod; save fresh private GLB and verify digest. For recovered light meshes copy SHA-pinned module into temporary sibling and replace only target array as above; use existing browser smoke pack."
+  },
+  "limitations": [
+    "Local technical QA only. Redistribution rights outside Fankit remain unverified.",
+    "Cumulative local count based on prior reported tests; R27.8 evidence publication unresolved.",
+    "Ursa and Ursa Fortuna have no link in the inventory.",
+    "No physical mobile or comparative visual fidelity certification.",
+    "No deployment."
+  ],
+  "billing": "FREE_ONLY"
+}
