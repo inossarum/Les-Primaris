@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "release": "R17",
+  "sourceCommit": "f36cbb76ff99a7f7eca6cab2be15b407cd121a1a",
+  "deployment": {
+    "id": "ed977848-28ed-4a5d-8597-c9bd3a4cdba7",
+    "canonicalCommit": "f36cbb76ff99a7f7eca6cab2be15b407cd121a1a",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T10:59:50.729431Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "10fa94ac3fa369d97f5851cdd892a4f354dcae4b",
+      "run": 46866231400,
+      "job": 143408227337,
+      "total": 207,
+      "pass": 198,
+      "fail": 9
+    },
+    "green": {
+      "run": 46866512450,
+      "job": 143409216894,
+      "total": 207,
+      "pass": 207,
+      "fail": 0
+    }
+  },
+  "migration": {
+    "blob": "d5cd92d194af46cfb63cb2272e3b8f4af3481325",
+    "applied": true,
+    "table": "recruitment_invites",
+    "trigger": "recruitment_claim",
+    "foreignKeyCheck": [],
+    "invitations": 0,
+    "members": 1,
+    "activeAdmins": 1
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "realCandidateEnrollment": "PENDING second explicitly authorized identity",
+    "browserE2E": "PENDING",
+    "remoteInviteRedemption": "PENDING",
+    "AI": "DEFERRED per user; ROADMAP.md",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 5aeaad22-dffd-4b92-8d06-5d6e98b6bd04; preserve additive table and trigger.",
+  "hpsyn": {
+    "freshnessOperation": "268afc00-797c-4ea9-9140-379b54a82d6f",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "hooks": "PARTIAL"
+  }
+}
