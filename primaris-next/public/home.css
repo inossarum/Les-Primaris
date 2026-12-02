@@ -28,3 +28,5 @@ body[data-route="accueil"] .shell{display:block;max-width:none}body[data-route="
 
 /* R15 — compte serveur isolé du brouillon. */
 .remote-member{border-color:#648da2}.remote-member [data-remote-status]{min-height:1.5em;color:#d4e4ee;overflow-wrap:anywhere}.remote-member button:disabled{opacity:.55}.remote-ship{border-top:1px solid var(--line);padding:.8rem 0}.remote-member .member-banner{margin-top:0}.remote-member .actions{flex-wrap:wrap}.remote-member button{min-height:44px}.remote-member :focus-visible{outline:2px solid #e4c17e;outline-offset:3px}
+
+.community-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.community-meta{font-size:.85rem;color:var(--muted,#a9bdca)}
