@@ -1,3 +1,4 @@
+import {mountGuide} from "./guide-client.mjs";
 import {mountCommunication} from "./communication-client.mjs";
 import {mountCommunity} from "./community-client.mjs";
 import {mountAcademy} from "./academy-client.mjs";
@@ -67,5 +68,5 @@ view.addEventListener("click",ev=>{const b=ev.target.closest("button[data-action
 document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close());menu.addEventListener("click",()=>{const open=sidebar.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();document.querySelector("#main").focus();});
 document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("img[data-ship-image]"))return;const figure=img.closest("figure");if(!figure||img.hidden)return;img.hidden=true;const fallback=document.createElement("div");fallback.className="ship-unavailable";fallback.textContent="Visuel momentanément indisponible";figure.prepend(fallback);const credit=figure.querySelector("figcaption");if(credit)credit.textContent="Source : FleetYards";},true);
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);document.querySelector("#main").focus({preventScroll:true});});render();
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 })();
