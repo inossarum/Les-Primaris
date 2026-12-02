@@ -26,3 +26,8 @@ CREATE TABLE community_reports (
  CHECK((decision IS NULL AND resolved_by IS NULL AND resolved_at IS NULL) OR (decision IS NOT NULL AND resolved_by IS NOT NULL AND resolved_at IS NOT NULL))
 );
 CREATE INDEX community_reports_queue ON community_reports(decision,created_at,id);
+
+INSERT INTO communication_contacts(id,subject) SELECT lower(hex(randomblob(4))||'-'||hex(randomblob(2))||'-4'||substr(hex(randomblob(2)),2)||'-8'||substr(hex(randomblob(2)),2)||'-'||hex(randomblob(6))),subject FROM members;
+CREATE TRIGGER communication_contact_new AFTER INSERT ON members BEGIN
+ INSERT INTO communication_contacts(id,subject) VALUES (lower(hex(randomblob(4))||'-'||hex(randomblob(2))||'-4'||substr(hex(randomblob(2)),2)||'-8'||substr(hex(randomblob(2)),2)||'-'||hex(randomblob(6))),NEW.subject);
+END;

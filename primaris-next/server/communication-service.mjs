@@ -1,0 +1,52 @@
+// Application-level isolation: even moderators only see their own messages.
+const reply=(status,body)=>({status,body});
+const exact=(x,keys)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const idOk=v=>typeof v==="string"&&/^[a-f0-9-]{36}$/.test(v);
+const active="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('member','moderator','administrator'))";
+const mod="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('moderator','administrator'))";
+const name=m=>"CASE WHEN "+m+".status='active' THEN COALESCE(NULLIF("+m+".callsign,''),NULLIF("+m+".rp_name,''),'Membre sans indicatif') ELSE 'Ancien membre' END";
+export const COMMUNICATION_PATHS=["/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/report","/api/communication/reports","/api/communication/resolve"];
+export async function communication(db,actor,path,method,b){
+ if(!actor||actor.status!=="active"||!["member","moderator","administrator"].includes(actor.role))return reply(403,{error:"forbidden"});
+ const subject=actor.subject,now=Math.floor(Date.now()/1000),canModerate=actor.role!=="member";
+ if(["/api/communication","/api/communication/contacts","/api/communication/reports"].includes(path)){
+  if(method!=="GET")return reply(405,{error:"method_not_allowed"});
+  if(path.endsWith("/contacts")){
+   const r=await db.prepare("SELECT c.id,m.callsign,m.rp_name AS rpName FROM communication_contacts c JOIN members m ON m.subject=c.subject WHERE m.subject<>? AND m.status='active' AND m.role IN ('member','moderator','administrator') AND "+active+" ORDER BY m.callsign,c.id LIMIT 101").bind(subject,subject).all();
+   return reply(200,{items:r.results.slice(0,100).map(x=>({...x})),truncated:r.results.length>100});
+  }
+  if(path.endsWith("/reports")){
+   if(!canModerate)return reply(403,{error:"forbidden"});
+   const r=await db.prepare("SELECT r.id,r.entry_id AS entryId,r.reason,r.created_at AS createdAt,r.decision,r.resolved_at AS resolvedAt,e.body,"+name("m")+" AS authorName,e.hidden_at AS hiddenAt FROM community_reports r JOIN community_entries e ON e.id=r.entry_id JOIN members m ON m.subject=e.author WHERE "+mod+" ORDER BY (r.decision IS NOT NULL),r.created_at DESC,r.id LIMIT 101").bind(subject).all();
+   return reply(200,{items:r.results.slice(0,100).map(x=>({...x})),truncated:r.results.length>100});
+  }
+  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE (x.sender=? OR x.recipient=?) AND "+active+" ORDER BY x.created_at DESC,x.id DESC LIMIT 51").bind(subject,subject,subject,subject).all();
+  const n=await db.prepare("SELECT count(*) AS unread FROM communication_messages WHERE recipient=? AND read_at IS NULL AND "+active).bind(subject,subject).first();
+  return reply(200,{items:r.results.slice(0,50).map(x=>({...x,mine:Boolean(x.mine)})),unread:n.unread,truncated:r.results.length>50,canModerate});
+ }
+ if(method!=="PUT")return reply(405,{error:"method_not_allowed"});
+ if(path.endsWith("/send")){
+  if(!exact(b,["to","body"])||!idOk(b.to)||typeof b.body!=="string"||!b.body.trim()||b.body.length>2000)return reply(400,{error:"invalid_message"});
+  const id=crypto.randomUUID();
+  const r=await db.prepare("INSERT INTO communication_messages(id,sender,recipient,body,created_at) SELECT ?,?,m.subject,?,? FROM communication_contacts c JOIN members m ON m.subject=c.subject WHERE c.id=? AND m.subject<>? AND m.status='active' AND m.role IN ('member','moderator','administrator') AND "+active+" AND (SELECT count(*) FROM communication_messages WHERE sender=? AND created_at>=?)<30").bind(id,subject,b.body.trim(),now,b.to,subject,subject,subject,now-86400).run();
+  return r.meta?.changes===1?reply(201,{id}):reply(409,{error:"recipient_or_limit"});
+ }
+ if(path.endsWith("/read")){
+  if(!exact(b,["id"])||!idOk(b.id))return reply(400,{error:"invalid_id"});
+  const r=await db.prepare("UPDATE communication_messages SET read_at=COALESCE(read_at,?) WHERE id=? AND recipient=? AND "+active).bind(now,b.id,subject,subject).run();
+  return r.meta?.changes===1?reply(200,{ok:true}):reply(403,{error:"read_denied"});
+ }
+ if(path.endsWith("/report")){
+  if(!exact(b,["id","reason"])||!idOk(b.id)||!["spam","harassment","inappropriate","other"].includes(b.reason))return reply(400,{error:"invalid_report"});
+  const id=crypto.randomUUID();
+  const r=await db.prepare("INSERT INTO community_reports(id,entry_id,reporter,reason,created_at) SELECT ?,e.id,?,?,? FROM community_entries e WHERE e.id=? AND e.hidden_at IS NULL AND e.author<>? AND (e.parent_id IS NULL OR EXISTS (SELECT 1 FROM community_entries p WHERE p.id=e.parent_id AND p.hidden_at IS NULL)) AND "+active+" AND (SELECT count(*) FROM community_reports WHERE reporter=? AND created_at>=?)<10 ON CONFLICT(entry_id,reporter) DO NOTHING").bind(id,subject,b.reason,now,b.id,subject,subject,subject,now-86400).run();
+  return r.meta?.changes===1?reply(201,{id}):reply(409,{error:"report_conflict"});
+ }
+ if(path.endsWith("/resolve")){
+  if(!canModerate)return reply(403,{error:"forbidden"});
+  if(!exact(b,["id","decision"])||!idOk(b.id)||!["dismissed","upheld"].includes(b.decision))return reply(400,{error:"invalid_decision"});
+  const r=await db.prepare("UPDATE community_reports SET decision=?,resolved_by=?,resolved_at=? WHERE id=? AND decision IS NULL AND reporter<>? AND "+mod).bind(b.decision,subject,now,b.id,subject,subject).run();
+  return r.meta?.changes===1?reply(200,{ok:true}):reply(409,{error:"decision_conflict"});
+ }
+ return reply(404,{error:"not_found"});
+}

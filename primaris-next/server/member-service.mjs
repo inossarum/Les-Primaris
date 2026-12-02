@@ -2,6 +2,7 @@
 // verifyIdentity must be installed by a trusted server adapter; never pass client claims.
 import {authorize} from "./authorization.mjs";
 import {community,COMMUNITY_PATHS} from "./community-service.mjs";
+import {communication,COMMUNICATION_PATHS} from "./communication-service.mjs";
 import {operations} from "./operations-service.mjs";
 import {academy,ACADEMY_PATHS} from "./academy-service.mjs";
 import {recruitment} from "./recruitment-service.mjs";
@@ -19,7 +20,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
  return async function handle(request){
   if(!db?.prepare||typeof verifyIdentity!=="function"||typeof origin!=="string"||!origin.startsWith("https://"))return reply(503,{error:"not_configured"});
   try{
-   if(!request||!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment","/api/operations","/api/operations/create","/api/operations/join","/api/operations/leave","/api/operations/status","/api/operations/roster","/api/operations/crew","/api/operations/my-crew","/api/operations/assign","/api/operations/attendance","/api/operations/history","/api/academy","/api/academy/configure","/api/academy/roster","/api/academy/assess","/api/academy/award","/api/academy/revoke","/api/community","/api/community/directory","/api/community/post","/api/community/comment","/api/community/thread","/api/community/hide"].includes(request.path))return reply(404,{error:"not_found"});
+   if(!request||!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment","/api/operations","/api/operations/create","/api/operations/join","/api/operations/leave","/api/operations/status","/api/operations/roster","/api/operations/crew","/api/operations/my-crew","/api/operations/assign","/api/operations/attendance","/api/operations/history","/api/academy","/api/academy/configure","/api/academy/roster","/api/academy/assess","/api/academy/award","/api/academy/revoke","/api/community","/api/community/directory","/api/community/post","/api/community/comment","/api/community/thread","/api/community/hide","/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/report","/api/communication/reports","/api/communication/resolve"].includes(request.path))return reply(404,{error:"not_found"});
    const method=request.method;
    if(!["GET","PUT","DELETE"].includes(method)||request.path!=="/api/hangar"&&method==="DELETE")return reply(405,{error:"method_not_allowed"});
    if(method!=="GET"&&request.origin!==origin)return reply(403,{error:"origin_denied"});
@@ -29,6 +30,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
    const actor=await db.prepare("SELECT role,status FROM members WHERE subject=?").bind(id).first();
    if(["/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment"].includes(request.path)){if(method!=="PUT")return reply(405,{error:"method_not_allowed"});return await recruitment(db,identity,actor,request.path,request.body);}
    if(!actor)return reply(403,{error:"membership_required"});
+   if(COMMUNICATION_PATHS.includes(request.path))return await communication(db,{...actor,subject:id},request.path,method,request.body);
    if(COMMUNITY_PATHS.includes(request.path))return await community(db,{...actor,subject:id},request.path,method,request.body);
    if(ACADEMY_PATHS.includes(request.path))return await academy(db,{...actor,subject:id},request.path,method,request.body);
    if(request.path==="/api/operations"||request.path.startsWith("/api/operations/"))return await operations(db,{...actor,subject:id},request.path,method,request.body);
