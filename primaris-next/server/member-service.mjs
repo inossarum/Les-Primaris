@@ -28,7 +28,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
    if(request.path==="/api/me"){
     if(method==="GET"){
      const row=await db.prepare("SELECT callsign,rp_name AS rpName,desired_department AS department,bio,role,status,assigned_department AS assignedDepartment,rank_id AS rankId,revision FROM members WHERE subject=? AND "+available).bind(id).first();
-     return row?reply(200,row):reply(403,{error:"forbidden"});
+     return row?reply(200,{...row}):reply(403,{error:"forbidden"});
     }
     const b=request.body;if(!exact(b,["profile","revision"])||!Number.isSafeInteger(b.revision)||b.revision<0)return reply(400,{error:"invalid_payload"});
     const p=cleanProfile(b.profile);if(!p)return reply(400,{error:"invalid_profile"});
@@ -37,7 +37,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
    }
    if(method==="GET"){
     const r=await db.prepare("SELECT h.model_id AS modelId,h.fleet_id AS fleetId FROM member_hangar h JOIN members m ON m.subject=h.subject WHERE h.subject=? AND ((m.role='candidate' AND m.status='pending') OR (m.role IN ('member','moderator','administrator') AND m.status='active')) ORDER BY h.model_id").bind(id).all();
-    return reply(200,{items:r.results??[]});
+    return reply(200,{items:(r.results??[]).map(row=>({modelId:row.modelId,fleetId:row.fleetId}))});
    }
    const b=request.body;
    if(method==="PUT"){
