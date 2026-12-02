@@ -27,7 +27,7 @@
     "metadataReceipt": "b747b679-de90-45dd-8381-6b0b613b2876",
     "integrity": "sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q=="
   },
-  "activation": "DEPLOYED_OWNER_PILOT; authenticated browser E2E pending; no browser auto-sync",
+  "activation": "DEPLOYED_OWNER_PILOT; authenticated profile read confirmed by owner; independent browser replay unavailable; no browser auto-sync",
   "runtime": {
     "id": "db6177f0-2658-4a70-91e1-f1bc05510b53",
     "stage": {
@@ -66,5 +66,34 @@
       "result": "Redirected to Access login HTML; no authenticated API response observed"
     },
     "remaining": "Owner signs in to /api/me and verifies actual 200 administrator response; test authenticated D1 writes and two-user isolation before UI synchronization; no automatic role granting."
+  },
+  "r141": {
+    "commit": "cb8b61724ee95a992ac9b2b438a3078d325d5e0e",
+    "deployment": "eae813ee-f07e-4e92-bc3e-085839faee93",
+    "status": "success",
+    "ci": {
+      "run": 46839841490,
+      "job": 143317346796,
+      "tests": 163,
+      "failures": 0
+    },
+    "userConfirmation": {
+      "date": "2026-12-02",
+      "route": "/api/me",
+      "role": "administrator",
+      "status": "active",
+      "revision": 0,
+      "source": "user-reported authenticated JSON response",
+      "personalFields": "OMITTED"
+    },
+    "independentReadback": {
+      "canonicalCommit": "cb8b61724ee95a992ac9b2b438a3078d325d5e0e",
+      "functions": true,
+      "failOpen": false,
+      "members": 1,
+      "activeAdminRevision0": 1
+    },
+    "browserReplay": "UNAVAILABLE_ORIGINATING_BROWSER_CONTEXT",
+    "remaining": "Wire member interface with explicit sync; verify authenticated write/read and cross-account isolation; no automatic role granting."
   }
 }
