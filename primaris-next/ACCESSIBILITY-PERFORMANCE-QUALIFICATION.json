@@ -105,5 +105,60 @@
     "Measure and reduce eager imports, compare same workload",
     "Authorized real owner session and second account qualification remain pending"
   ],
-  "billing": "FREE_ONLY; no resources created, no Access change, no deployment"
+  "billing": "FREE_ONLY; no resources created, no Access change, no deployment",
+  "demandIsolation": {
+    "release": "R26.2",
+    "date": "2026-12-02",
+    "ownerConstraint": "Conserver les onglets et le cloisonnement des fonctions ; limiter les appels serveur aux données effectivement nécessaires, pas systématiquement.",
+    "testedApplicationCommit": "94d93b3783a07829fc70ff64d20e827aba8b40c2",
+    "testedHeadEquivalence": "R25.4 and R26.1 only added qualification documents; no product delta.",
+    "environment": "Local Chromium, fresh profile, 401 mock private APIs, no external HTTPS, 250 ms idle observation per route, not live production",
+    "routes": [
+      "accueil",
+      "organisation",
+      "carrieres",
+      "flottes",
+      "missions",
+      "hangar",
+      "encyclopedie",
+      "marche",
+      "communaute",
+      "profil",
+      "administration"
+    ],
+    "initialAndIdleApiRequests": 0,
+    "explicitActions": [
+      {
+        "action": "Charger ma boîte",
+        "method": "GET",
+        "path": "/api/communication",
+        "count": 1
+      },
+      {
+        "action": "Charger le fil",
+        "method": "GET",
+        "path": "/api/community",
+        "count": 1
+      }
+    ],
+    "initialJsModules": 22,
+    "initialJsEncodedBytes": 599841,
+    "routeConfig": {
+      "blob": "8ad6f7192a1c5692f31bd305f37cf6775a085a19",
+      "include": [
+        "/api/*"
+      ],
+      "exclude": []
+    },
+    "exitCode": 0,
+    "exceptions": 0,
+    "missing": 0,
+    "bridgeReceipt": "dcabfa3d-396e-4c45-9031-7431d54d6153",
+    "freshnessReceipt": "d7a8cdab-50f5-4bc8-8498-a70ae5b3ab0e",
+    "limitations": [
+      "401 negative path only; successful authenticated request sequences and D1 queries not measured.",
+      "Idle observation is bounded, not a proof of absence of all future polling.",
+      "Static import graph still eager; no performance fix or deployment in this turn."
+    ]
+  }
 }
