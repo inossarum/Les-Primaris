@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-02",
+  "release": "R22",
+  "sourceCommit": "ca4ed8d1b064988cdd056ad1b101908d2c871585",
+  "deployment": {
+    "id": "fdacfcbe-282c-45cf-855f-b6b64cd9dcf9",
+    "canonicalCommit": "ca4ed8d1b064988cdd056ad1b101908d2c871585",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "deployEndedAt": "2026-12-02T13:10:31.590674Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "4a1123c60e3a121168a5525e4a8a8a9a1a7ba1b7",
+      "run": 46887660003,
+      "job": 143482974241,
+      "total": 260,
+      "pass": 250,
+      "fail": 10
+    },
+    "green": {
+      "run": 46888387337,
+      "job": 143485510159,
+      "total": 260,
+      "pass": 260,
+      "fail": 0,
+      "skipped": 0
+    },
+    "preCommitCorrection": "Invalid regular expression flags detected before write; replaced report transport with shared helper and rechecked syntax."
+  },
+  "migration": {
+    "blob": "51737a37d2cf1e981651f041ae7c725a64d80e3b",
+    "applied": true,
+    "tables": [
+      "communication_contacts",
+      "communication_messages",
+      "community_reports"
+    ],
+    "indexes": [
+      "communication_inbox",
+      "communication_outbox",
+      "community_reports_queue"
+    ],
+    "trigger": "communication_contact_new",
+    "foreignKeyCheck": [],
+    "contacts": 1,
+    "messages": 0,
+    "reports": 0,
+    "members": 1
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "browserE2E": "PENDING",
+    "remoteMessagingLifecycle": "PENDING",
+    "multiUserModeration": "PENDING",
+    "encryption": "Application ACL; not end-to-end encryption",
+    "retentionPolicy": "PENDING",
+    "blocking": "PENDING",
+    "pagination": "PENDING",
+    "notifications": "Unread messages only, manual refresh",
+    "AI": "DEFERRED until communication phase delivered",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 54bcee2d-eaed-4257-aa15-662c96405df9; preserve additive tables and trigger.",
+  "hpsyn": {
+    "freshnessOperation": "3ccb4e12-11ef-4aff-bfec-0be21bf1ef9a",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
