@@ -310,5 +310,85 @@
       "Integrate and regression-test dialog accessible name; qualify real sessions before deployment."
     ],
     "billing": "FREE_ONLY; no deployment or new resources."
+  },
+  "mediaGuideDeferredLoading": {
+    "release": "R26.5",
+    "date": "2026-12-02",
+    "status": "PASS_LOCAL",
+    "baseCommit": "915ef017742a03c2e2acae96de1a19623354c203",
+    "scope": "Defer ship-media image index until a ship card is rendered and guide corpus until explicit question submission. Keep catalog and careers imports for existing local state validation; no data or API mutations.",
+    "measurement": {
+      "method": "Same browser-smoke.mjs --demand-only on isolated local Chromium with fresh profile, 401 simulated private endpoints, external HTTPS blocked",
+      "before": {
+        "modules": 10,
+        "encodedBytes": 310562
+      },
+      "after": {
+        "modules": 8,
+        "encodedBytes": 190835
+      },
+      "savedBytes": 119727,
+      "cumulativeBaseline": {
+        "modules": 22,
+        "encodedBytes": 599841
+      },
+      "cumulativeSavedBytes": 409006,
+      "automaticApiCalls": 0,
+      "perExplicitCommunicationOrCommunityLoad": 1
+    },
+    "tests": {
+      "red": {
+        "pass": 26,
+        "fail": 2,
+        "failures": [
+          "home defers ship images index and guide corpus",
+          "guide opens without corpus and searches on submit"
+        ],
+        "exit": 1,
+        "receipt": "554dcf48-a415-4a2f-a739-171bc7fc836a"
+      },
+      "green": {
+        "pass": 28,
+        "fail": 0,
+        "exit": 0,
+        "receipt": "f2d31bd3-17c2-4a21-9be5-be88b269f105"
+      },
+      "fullNative": {
+        "pass": 279,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullBrowser": {
+        "pass": 31,
+        "fail": 0,
+        "exit": 0
+      },
+      "fullReceipt": "71c30b95-b8f1-4bd3-9251-5428b0fe6165"
+    },
+    "preflight": {
+      "synestraMain": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+      "freshnessReceipt": "5a733d7b-bfeb-4929-9855-2c8f4b49104f",
+      "skillsSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+      "nativeEngines": "NOT_ATTESTED"
+    },
+    "cloudflareReadOnly": {
+      "canonicalDeployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+      "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+      "status": "success",
+      "preview": "none"
+    },
+    "limitations": [
+      "Measured local encoded JS bytes, not real Cloudflare billing or production timing.",
+      "Dedicated import failure and rapid navigation tests pending.",
+      "Authenticated owner/second account and D1 production query counts pending.",
+      "Catalog and career data remain eager because existing startup validation depends on them; avoid changing local state semantics without separate tests.",
+      "Accessible dialog name remains pending."
+    ],
+    "next": [
+      "Isolate compact identity/validation dependencies from full ship and career catalogs or retain eager data if migration risk exceeds gains.",
+      "Add failure and rapid navigation tests.",
+      "Integrate accessible dialog name and qualify real authenticated sessions."
+    ],
+    "billing": "FREE_ONLY; no deployment or new resources."
   }
 }

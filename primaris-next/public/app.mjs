@@ -1,7 +1,6 @@
 import {mountGuide} from "./guide-client.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
 import {atlasRoute,atlasNav} from "./atlas-nav.mjs";
-import {renderMedia} from "./ship-media.mjs";
 import {CATALOG_META} from "./catalog.mjs";
 import {FLEETS,sanitizePlan,assignFleet} from "./fleet.mjs";
 import {DEPARTMENTS,RANK_GROUPS,findCareers,departmentFromHash} from "./careers.mjs";
@@ -26,6 +25,25 @@ function cards(content,two=false){return `<div class="cards${two?" two":""}">${c
 function missionCard(m){return card({code:m.category==="Civil"?"CIV":"EX",name:m.name,category:m.category+" / "+m.type,description:m.location+" · "+m.slots+" — "+m.detail,variant:m.category==="Militaire"?"military":"",actions:btn("mission",m.id,"Dossier")+btn("save",m.id,state.saved.includes(m.id)?"Retirer du suivi":"Suivre")});}
 function statusLabel(s){return s.inGame===true?"En jeu":s.inGame===false?"Non disponible en jeu":"Disponibilité non renseignée";}
 function fleetSelect(s){return `<label class="fleet-select">Affectation projetée<select data-fleet-ship="${e(s.id)}"><option value="">Sans affectation</option>${FLEETS.map(f=>'<option value="'+e(f.id)+'"'+(fleetPlan[s.id]===f.id?' selected':'')+'>'+e(f.id+' '+f.name)+'</option>').join("")}</select></label>`;}
+// Load the image index once, only when a ship card is actually rendered.
+let mediaModule=null,mediaLoading=null,mediaFailed=false;
+function renderMedia(ship,detail=false){
+ if(mediaModule)return mediaModule.renderMedia(ship,detail);
+ if(!mediaLoading)mediaLoading=import("./ship-media.mjs").then(m=>{
+  mediaModule=m;
+  for(const figure of document.querySelectorAll("figure[data-media-ship]")){
+   const item=SHIPS.find(s=>s.id===figure.dataset.mediaShip);
+   if(item&&figure.isConnected)figure.outerHTML=m.renderMedia(item,figure.dataset.mediaDetail==="true");
+  }
+ }).catch(()=>{
+  mediaFailed=true;
+  for(const figure of document.querySelectorAll("figure[data-media-ship]")){
+   const label=figure.querySelector(".ship-unavailable");if(label)label.textContent="Visuel momentanément indisponible";
+   figure.removeAttribute("aria-busy");figure.removeAttribute("data-media-ship");figure.removeAttribute("data-media-detail");
+  }
+ });
+ return `<figure class="ship-media${detail?" ship-media-detail":""}"${mediaFailed?"":' data-media-ship="'+e(ship.id)+'" data-media-detail="'+detail+'" aria-busy="true"'}><div class="ship-unavailable">${mediaFailed?"Visuel momentanément indisponible":"Chargement du visuel…"}</div><figcaption class="ship-credit">${e(ship.name)}</figcaption></figure>`;
+}
 function shipCard(s){const stats=[s.maker,s.role,s.crew?"Équipage : "+s.crew:null,s.cargo!==null?"Fret : "+s.cargo+" SCU":null,statusLabel(s)].filter(Boolean).join(" · ");return card({code:s.maker.split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase(),name:s.name,category:s.category,description:stats,media:renderMedia(s),actions:btn("ship",s.id,"Fiche")+btn("hangar",s.id,state.hangar.includes(s.id)?"Retirer du hangar":"Ajouter au hangar")+(current==="hangar"?fleetSelect(s):"")});}
 function fleetPanel(){const plan=sanitizePlan(fleetPlan,state.hangar);return `<section class="fleet-register"><div class="section-head"><div><div class="eyebrow">ORGANISATION HISTORIQUE / SIMULATION LOCALE</div><h2>Flottes Primaris</h2></div><a href="#/hangar">Gérer les affectations ↗</a></div><p>Les affectations ci-dessous sont votre préparation personnelle, pas l'inventaire réel de la corporation.</p><div class="fleet-grid">${FLEETS.map(f=>{const ships=SHIPS.filter(s=>plan[s.id]===f.id);return '<article class="fleet-row"><span class="tag">'+e(f.sector)+'</span><h3>'+e(f.id)+' — '+e(f.name)+'</h3><p>'+ships.length+' modèle(s) affecté(s)'+(ships.length?' · '+e(ships.map(s=>s.name).join(", ")):'')+'</p></article>';}).join("")}</div></section>`;}
 function catalogNotice(){return `<div class="info catalog-source"><strong>${SHIPS.length} modèles référencés</strong> · Instantané du ${e(CATALOG_META.observed.slice(0,10))} · <a href="https://fleetyards.net/" target="_blank" rel="noopener noreferrer">FleetYards</a> · Vérification Carrack : <a href="https://api.star-citizen.wiki/developers" target="_blank" rel="noopener noreferrer">Star Citizen Wiki API</a>. Données communautaires, susceptibles d'évoluer selon la version du jeu.</div>`;}
