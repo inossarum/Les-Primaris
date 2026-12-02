@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createMemberService} from "./server/member-service.mjs";
+const origin="https://example.invalid";
+function setup(){const db=new DatabaseSync(":memory:");for(const name of ["0001_members","0003_operations"])db.exec(readFileSync(new URL("./server/migrations/"+name+".sql",import.meta.url),"utf8"));db.exec("INSERT INTO members(subject,role,status,callsign) VALUES ('owner','administrator','active','Commandement'),('a','member','active','Aquila'),('b','member','active','Boreal'),('c','candidate','pending','Candidat'),('s','member','suspended','Suspendu')");
+const binding={prepare(sql){return {bind(...args){const s=db.prepare(sql);return {first:async()=>s.get(...args)??null,all:async()=>({results:s.all(...args)}),run:async()=>({meta:{changes:Number(s.run(...args).changes)}})}}}}};
+const call=(path,body,subject="owner",method="PUT",from=origin)=>createMemberService({db:binding,origin,verifyIdentity:async()=>subject?{subject}:null})({path,body,method,origin:from});
+const input={title:"Expédition",sector:"Civil",kind:"Exploration",location:"Stanton",description:"Cartographie RP",startsAt:Math.floor(Date.now()/1000)+3600,capacity:1};
+const create=async()=>{const r=await call("/api/operations/create",input);assert.equal(r.status,201);return r.body.id;};
+const join=(id,subject="a")=>call("/api/operations/join",{id},subject);
+const list=(subject="a")=>call("/api/operations",null,subject,"GET");
+return {db,call,input,create,join,list};}
+const check=(name,fn)=>test(name,async()=>{const s=setup();try{await fn(s);}finally{s.db.close();}});
+check("administrator creates civil operation",async s=>{const id=await s.create();const r=await s.list();assert.equal(r.status,200);assert.equal(r.body.items[0].id,id);assert.equal(r.body.items[0].title,"Expédition");assert.equal(r.body.items[0].status,"open");assert.equal(r.body.items[0].participants,0);assert.equal(r.body.items[0].joined,false);});
+check("member cannot create operation",async s=>{assert.equal((await s.call("/api/operations/create",s.input,"a")).status,403);assert.equal(s.db.prepare("SELECT count(*) n FROM operations").get().n,0);});
+check("reject invalid capacity or past date",async s=>{for(const patch of [{capacity:65},{startsAt:1},{sector:"fake"},{creator:"b"}])assert.equal((await s.call("/api/operations/create",{...s.input,...patch})).status,400);});
+check("anonymous and pending and suspended cannot read",async s=>{for(const id of [null,"c","s","unknown"])assert.equal((await s.list(id)).status,id?403:401);});
+check("member joins own identity",async s=>{const id=await s.create();assert.equal((await s.join(id)).status,200);const r=await s.list();assert.equal(r.body.items[0].joined,true);assert.equal(r.body.items[0].participants,1);assert.equal((await s.list("b")).body.items[0].joined,false);});
+check("capacity and duplicate enforced",async s=>{const id=await s.create();assert.equal((await s.join(id)).status,200);assert.equal((await s.join(id)).status,200);assert.equal((await s.join(id,"b")).status,409);assert.equal(s.db.prepare("SELECT count(*) n FROM operation_participants").get().n,1);});
+check("cannot join for someone else",async s=>{const id=await s.create();assert.equal((await s.call("/api/operations/join",{id,subject:"b"},"a")).status,400);assert.equal(s.db.prepare("SELECT count(*) n FROM operation_participants").get().n,0);});
+check("member leaves only own seat, other member can join",async s=>{const id=await s.create();await s.join(id);assert.equal((await s.call("/api/operations/leave",{id},"b")).status,200);assert.equal((await s.join(id,"b")).status,409);assert.equal((await s.call("/api/operations/leave",{id},"a")).status,200);assert.equal((await s.join(id,"b")).status,200);});
+check("closing prevents further registrations and stale state changes",async s=>{const id=await s.create();assert.equal((await s.call("/api/operations/status",{id,status:"closed",revision:0})).status,200);assert.equal((await s.join(id)).status,409);assert.equal((await s.call("/api/operations/status",{id,status:"cancelled",revision:0})).status,409);});
+check("terminal status cannot reopen",async s=>{const id=await s.create();assert.equal((await s.call("/api/operations/status",{id,status:"cancelled",revision:0})).status,200);assert.equal((await s.call("/api/operations/status",{id,status:"open",revision:1})).status,409);});
+check("roster visible only to administrator, no subjects exposed",async s=>{const id=await s.create();await s.join(id);assert.equal((await s.call("/api/operations/roster",{id},"a")).status,403);const r=await s.call("/api/operations/roster",{id});assert.equal(r.status,200);assert.deepEqual(r.body.items,[{callsign:"Aquila",rpName:"",status:"active"}]);});
+check("cross-origin mutation rejected",async s=>{assert.equal((await s.call("/api/operations/create",s.input,"owner","PUT","https://other.invalid")).status,403);});
