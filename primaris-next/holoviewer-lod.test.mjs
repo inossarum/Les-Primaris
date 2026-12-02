@@ -26,3 +26,18 @@ test("offline LOD admits an oversized source while the original browser export r
 });
 test("LOD never accepts a wrong source digest",async()=>{await assert.rejects(async()=>lod.qualifyCtmLod(grid(10,10),"0".repeat(64)),/SHA256/);});
 test("LOD rejects malformed geometry even before decimation",async()=>{const b=grid(10,10);b.writeUInt32LE(100,40);await assert.rejects(async()=>lod.qualifyCtmLod(b,hash(b)),/index/i);});
+
+test("offline LOD accepts a bounded 1077512-triangle source without relaxing strict export",async()=>{
+ const b=grid(735,735),sha=hash(b);
+ await assert.rejects(()=>decodeAuthorizedCtm(b,sha),/Invalid CTM header/);
+ const r=await lod.qualifyCtmLod(b,sha);const d=validateLocalGlb(r.buffer);
+ assert.equal(r.sourceTriangles,1077512);assert.ok(r.triangles<=60000);
+ assert.deepEqual(d.accessors[0].max,[734,734,0]);assert.ok(r.silhouette.every(x=>x>=.97));
+});
+test("offline LOD rejects a source above 1500000 triangles before decoding",async()=>{
+ const tc=1500001,b=Buffer.alloc(44+tc*12+36);
+ b.write("OCTM",0);b.writeUInt32LE(5,4);b.write("RAW",8);b.writeUInt32LE(3,12);b.writeUInt32LE(tc,16);b.write("INDX",36);
+ for(let i=0;i<tc;i++){b.writeUInt32LE(1,44+i*12);b.writeUInt32LE(2,48+i*12);}
+ const p=40+tc*12;b.write("VERT",p);b.writeFloatLE(1,p+16);b.writeFloatLE(1,p+32);
+ await assert.rejects(()=>lod.qualifyCtmLod(b,hash(b)),/Invalid CTM header/);
+});

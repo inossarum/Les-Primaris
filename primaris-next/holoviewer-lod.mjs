@@ -4,7 +4,7 @@ import {meshToGlb} from "./fankit-convert.mjs";
 import {simplifyMesh,silhouetteIoU,meshBounds,readMesh} from "./fankit-lod.mjs";
 import {validateLocalGlb} from "./public/ship-3d-policy.mjs";
 export async function qualifyCtmLod(raw,expected){
- const source=await decodeCtmGeometry(raw,expected),bounds=meshBounds(source.vertices),scale=Math.max(...bounds.max.map((x,i)=>x-bounds.min[i]));
+ const source=await decodeCtmGeometry(raw,expected,{offlineLod:true}),bounds=meshBounds(source.vertices),scale=Math.max(...bounds.max.map((x,i)=>x-bounds.min[i]));
  if(!Number.isFinite(scale)||scale<=0)throw Error("Invalid source extent");
  const sourceTriangles=source.indices.length/3,sourceVertices=source.vertices.length/3,sourceGeometryBytes=source.vertices.byteLength+source.indices.byteLength+(source.normals?.byteLength||0);
  const attempts=[];

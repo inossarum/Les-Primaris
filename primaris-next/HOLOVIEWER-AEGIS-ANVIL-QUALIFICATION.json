@@ -1,0 +1,822 @@
+{
+  "release": "R27.7",
+  "baseCommit": "74a1afe973cbffa4a1b2c4dfbeacda993e06d6ce",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Exact community reference URLs to RSI sources. Shared links are not separately rendered or claimed as separate meshes."
+  },
+  "decoder": {
+    "strictTriangles": 1000000,
+    "offlineLodTriangles": 1500000,
+    "maxInputMiB": 20,
+    "maxDecodedGeometryMiB": 64,
+    "maxDictionaryMiB": 32,
+    "meshoptimizer": "0.25.0",
+    "viewerPolicyUnchanged": true
+  },
+  "metrics": {
+    "sourceTriangles": 6671609,
+    "triangles": 835374,
+    "sourceGeometryBytes": 141206652,
+    "glbBytes": 19595056,
+    "triangleReductionPercent": 87.47867268600423,
+    "geometryByteReductionPercent": 86.12313533217969,
+    "minSilhouetteIoU": 0.9715328467153285,
+    "maxBoundsDrift": 0.002251290458585477,
+    "newCatalogModelsRendered": 13,
+    "totalCatalogModelsRenderedLocally": 50,
+    "releaseAssets": 14,
+    "inventoryReferences": 232,
+    "catalog": 251
+  },
+  "models": [
+    {
+      "id": "fy-aegs-nautilus",
+      "url": "https://media.robertsspaceindustries.com/9gmwaxdtjwsnt/source.ctm",
+      "group": 17,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "fce73ff578552c6c55c24d88511e562f980357be1ee66ea3704873e24c490487",
+      "sourceBytes": 4551522,
+      "previousReason": "Invalid CTM header",
+      "glbBytes": 1347752,
+      "glbSha256": "f48d500d2bcfdf39f1aacdce58573f47d2406e953e708399f4cd0a527c4b6579",
+      "vertices": 52257,
+      "triangles": 59987,
+      "bounds": {
+        "min": [
+          -1472.766357421875,
+          -719.0120849609375,
+          -2519.2001953125
+        ],
+        "max": [
+          1472.7265625,
+          604.6350708007812,
+          2776.86328125
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 1289885,
+      "sourceVertices": 682495,
+      "sourceGeometryBytes": 23668560,
+      "sourceBounds": {
+        "min": [
+          -1475.4166259765625,
+          -719.7693481445312,
+          -2519.2001953125
+        ],
+        "max": [
+          1475.3768310546875,
+          605.392333984375,
+          2776.86328125
+        ]
+      },
+      "sourceDegenerate": 71779,
+      "removedCandidateDegenerate": 10,
+      "target": 60000,
+      "bytes": 1347752,
+      "silhouette": [
+        0.9808027923211169,
+        0.9894759921069941,
+        0.9849029475197699
+      ],
+      "boundsDrift": 0.0005004223545310869,
+      "relativeError": 0.002401666948571801,
+      "removedDegenerate": 71779,
+      "reduction": 0.9430572878113412,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-tiburon",
+      "url": "https://media.robertsspaceindustries.com/h8ltm795547gf/source.ctm",
+      "group": 26,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "7fd86a3e9a66ab0c04b51561f42bc09b74f1aae90d03a7a6e1ef94382e6e83f9",
+      "sourceBytes": 2490230,
+      "glbSha256": "df9c67a65bce02e1890a4847490728f2ae27d92de7c6097423d6d2a97704644a",
+      "glbBytes": 1770280,
+      "vertices": 43829,
+      "triangles": 59784,
+      "bounds": {
+        "min": [
+          -3400.95849609375,
+          -640.9556274414062,
+          -6797.029296875
+        ],
+        "max": [
+          3397.265869140625,
+          1151.77490234375,
+          5287.7587890625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 430111,
+      "sourceVertices": 247837,
+      "sourceGeometryBytes": 11109420,
+      "sourceBounds": {
+        "min": [
+          -3400.95849609375,
+          -640.9556274414062,
+          -6798.36767578125
+        ],
+        "max": [
+          3397.265869140625,
+          1152.6669921875,
+          5289.09716796875
+        ]
+      },
+      "sourceDegenerate": 45,
+      "removedCandidateDegenerate": 2,
+      "target": 60000,
+      "bytes": 1770280,
+      "silhouette": [
+        0.9893122676579925,
+        0.9961004143309773,
+        0.9901199717713479
+      ],
+      "boundsDrift": 0.00011072453351887335,
+      "relativeError": 0.0007720346911810338,
+      "removedDegenerate": 45,
+      "reduction": 0.8406505470132555,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-vanguard-harbinger",
+      "url": "https://media.robertsspaceindustries.com/gnuun3ggh8pe3/source.ctm",
+      "group": 27,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "6733b7e24a15418c831fff8ffdbb712e67181d7a18e88cf5e7744dd7ebc14db5",
+      "sourceBytes": 1029980,
+      "glbSha256": "3ba6d1c1dc4f90a2168522518fc337704a6711979a4703011485e6871515bdb3",
+      "glbBytes": 1197428,
+      "vertices": 39849,
+      "triangles": 59867,
+      "bounds": {
+        "min": [
+          -1897.2083740234375,
+          -616.3309326171875,
+          -1685.5538330078125
+        ],
+        "max": [
+          1897.282958984375,
+          195.6811981201172,
+          2382.226806640625
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 360551,
+      "sourceVertices": 210245,
+      "sourceGeometryBytes": 6849552,
+      "sourceBounds": {
+        "min": [
+          -1897.932861328125,
+          -616.6207275390625,
+          -1685.5538330078125
+        ],
+        "max": [
+          1897.862548828125,
+          195.6811981201172,
+          2382.226806640625
+        ]
+      },
+      "sourceDegenerate": 571,
+      "removedCandidateDegenerate": 2,
+      "target": 60000,
+      "bytes": 1197428,
+      "silhouette": [
+        0.9921951219512195,
+        0.9964973730297724,
+        1
+      ],
+      "boundsDrift": 0.00017810382832003315,
+      "relativeError": 0.0003716879291459918,
+      "removedDegenerate": 571,
+      "reduction": 0.8251815593195,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-vanguard-hoplite",
+      "url": "https://robertsspaceindustries.com/media/8l566ksz0lnh5r/source/AEGIS_VANGUARD_HOPLITE.ctm",
+      "group": 28,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ea4878f284b0a08844fac6f473eb5a35b9848a20340994f583e4f186428ac960",
+      "sourceBytes": 1392496,
+      "glbSha256": "0a8cbdd56300312c75eabd718844ceb0af41ebcd76c47a8bd3989bb27cb1d72c",
+      "glbBytes": 1710856,
+      "vertices": 41321,
+      "triangles": 59848,
+      "bounds": {
+        "min": [
+          -1895.913818359375,
+          -463.4176940917969,
+          -1947.0078125
+        ],
+        "max": [
+          1896.66650390625,
+          463.1328430175781,
+          1946.980224609375
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 416700,
+      "sourceVertices": 232770,
+      "sourceGeometryBytes": 10586880,
+      "sourceBounds": {
+        "min": [
+          -1897.167236328125,
+          -463.4176940917969,
+          -1947.0078125
+        ],
+        "max": [
+          1897.1365966796875,
+          463.4461975097656,
+          1946.980224609375
+        ]
+      },
+      "sourceDegenerate": 1051,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1710856,
+      "silhouette": [
+        0.9933396764985728,
+        0.9971994398879775,
+        0.9968520461699895
+      ],
+      "boundsDrift": 0.0003218854184463417,
+      "relativeError": 0.00043156984611414373,
+      "removedDegenerate": 1051,
+      "reduction": 0.8383984705597872,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-vanguard-sentinel",
+      "url": "https://media.robertsspaceindustries.com/dqv0nm058q9xx/source.ctm",
+      "group": 29,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "891678350b91c428d1ef3c29df56e55615d50d6447671e57595b8ec12e0aeb72",
+      "sourceBytes": 1258309,
+      "glbSha256": "810d1655f3607da8cb753b4d77f181c69457c6ebd1fdc3f7de5a048309b5e224",
+      "glbBytes": 1181848,
+      "vertices": 38692,
+      "triangles": 59726,
+      "bounds": {
+        "min": [
+          -1897.20947265625,
+          -610.8528442382812,
+          -1702.2642822265625
+        ],
+        "max": [
+          1897.21484375,
+          195.26280212402344,
+          2343.213623046875
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 444822,
+      "sourceVertices": 246858,
+      "sourceGeometryBytes": 8300160,
+      "sourceBounds": {
+        "min": [
+          -1897.932861328125,
+          -610.8528442382812,
+          -1702.2642822265625
+        ],
+        "max": [
+          1897.938232421875,
+          195.26280212402344,
+          2343.213623046875
+        ]
+      },
+      "sourceDegenerate": 1344,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1181848,
+      "silhouette": [
+        0.995069033530572,
+        0.9984815618221258,
+        0.996984318455971
+      ],
+      "boundsDrift": 0.00017881414478423792,
+      "relativeError": 0.0004048300033900887,
+      "removedDegenerate": 1344,
+      "reduction": 0.8576114195389004,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-vanguard-warden",
+      "url": "https://robertsspaceindustries.com/media/jgq01rt1qdc35r/source/AEGIS-Vanguard.ctm",
+      "group": 30,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "23ff255349225fd1d0a48d7405fc8f6b7bd4e4fff995ae7321fb191f518209d7",
+      "sourceBytes": 3961632,
+      "glbSha256": "4d36555180cff4174044e7bf34ff78f3aae01e795c36ffb7d42639d8f6913e50",
+      "glbBytes": 1687704,
+      "vertices": 40434,
+      "triangles": 59693,
+      "bounds": {
+        "min": [
+          -1952.81591796875,
+          -397.1012878417969,
+          -1918.8671875
+        ],
+        "max": [
+          1948.0843505859375,
+          465.5077819824219,
+          1918.5302734375
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 836985,
+      "sourceVertices": 466849,
+      "sourceGeometryBytes": 21248196,
+      "sourceBounds": {
+        "min": [
+          -1952.81591796875,
+          -397.2243957519531,
+          -1920.098388671875
+        ],
+        "max": [
+          1952.7628173828125,
+          465.7539978027344,
+          1920.130859375
+        ]
+      },
+      "sourceDegenerate": 1198,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1687704,
+      "silhouette": [
+        0.9845360824742269,
+        0.9913983237759153,
+        0.9886234357224118
+      ],
+      "boundsDrift": 0.0011978933504854475,
+      "relativeError": 0.001952544436790049,
+      "removedDegenerate": 1198,
+      "reduction": 0.9205718923149994,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-vulcan",
+      "url": "https://robertsspaceindustries.com/media/6a5ypzjqsi3str/source/AEGIS_VULCAN.ctm",
+      "group": 31,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "4c4074c7c7b68b3c876cae4d45600d17adec276d62c43521664685284a6dfa2a",
+      "sourceBytes": 4846396,
+      "previousReason": "Invalid CTM header",
+      "glbBytes": 2418704,
+      "glbSha256": "4b88cc137cddb3793dee37b3feae1aff5d11911ca4fe048d4fea978a27e74a63",
+      "vertices": 83482,
+      "triangles": 118007,
+      "bounds": {
+        "min": [
+          -2058.289306640625,
+          -1191.9207763671875,
+          -4861.994140625
+        ],
+        "max": [
+          2058.154052734375,
+          1188.818115234375,
+          4863.57275390625
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 1288107,
+      "sourceVertices": 737508,
+      "sourceGeometryBytes": 24307380,
+      "sourceBounds": {
+        "min": [
+          -2058.289306640625,
+          -1210.8331298828125,
+          -4863.4873046875
+        ],
+        "max": [
+          2058.40283203125,
+          1210.716552734375,
+          4863.57275390625
+        ]
+      },
+      "sourceDegenerate": 9988,
+      "removedCandidateDegenerate": 1,
+      "target": 120000,
+      "bytes": 2418704,
+      "silhouette": [
+        0.9935004642525533,
+        0.9967717904147008,
+        0.9940991345397325
+      ],
+      "boundsDrift": 0.002251290458585477,
+      "relativeError": 0.0011705962242558599,
+      "removedDegenerate": 9988,
+      "reduction": 0.9004950759810395,
+      "rejectedAttempts": [
+        {
+          "target": 60000,
+          "triangles": 67987,
+          "bytes": 1412892,
+          "silhouette": [
+            0.9778740522976945,
+            0.9826259617771159,
+            0.9822974036191975
+          ],
+          "boundsDrift": 0.05332744273774349,
+          "relativeError": 0.004978934768587351,
+          "removedDegenerate": 9988,
+          "removedCandidateDegenerate": 1,
+          "reduction": 0.9418739493931473
+        }
+      ]
+    },
+    {
+      "id": "fy-anvl-ballista",
+      "url": "https://media.robertsspaceindustries.com/uott2v11q7fki/source.ctm",
+      "group": 32,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "d91411b95fbf7f895d1a2d824080bee526ef9939d6cca78611a9088a4c13259a",
+      "sourceBytes": 1474186,
+      "glbSha256": "5ecb576420d96fd4f93d50979d189415d5497d638bd6bdb0e05e329f39938f7f",
+      "glbBytes": 1560532,
+      "vertices": 35028,
+      "triangles": 59907,
+      "bounds": {
+        "min": [
+          -336.90679931640625,
+          -267.9993896484375,
+          -835.955078125
+        ],
+        "max": [
+          336.9035339355469,
+          267.7967529296875,
+          835.9541015625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 326919,
+      "sourceVertices": 172568,
+      "sourceGeometryBytes": 8064660,
+      "sourceBounds": {
+        "min": [
+          -336.90679931640625,
+          -267.9993896484375,
+          -835.955078125
+        ],
+        "max": [
+          336.9035339355469,
+          268.0012512207031,
+          835.9541015625
+        ]
+      },
+      "sourceDegenerate": 137,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1560532,
+      "silhouette": [
+        0.995835261453031,
+        0.9966699314397649,
+        0.997275204359673
+      ],
+      "boundsDrift": 0.0001223142342300245,
+      "relativeError": 0.0008798847557045519,
+      "removedDegenerate": 137,
+      "reduction": 0.806497484084884,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-anvl-asgard",
+      "url": "https://media.robertsspaceindustries.com/ppf2d374vdr7c/source.ctm",
+      "group": 34,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "573012cdd335bbbc20241d94cc5a52841abfc898611ccf2f5120e62524541d99",
+      "sourceBytes": 487355,
+      "glbSha256": "ca85f22e52505d21e6a94ecf71c6f7a491c1b518ab0c6c787abc048f09eb2928",
+      "glbBytes": 1505380,
+      "vertices": 32724,
+      "triangles": 59919,
+      "bounds": {
+        "min": [
+          -1693.7005615234375,
+          -666.5037841796875,
+          -2427.8251953125
+        ],
+        "max": [
+          1693.9288330078125,
+          666.6307373046875,
+          2427.955078125
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 79527,
+      "sourceVertices": 42871,
+      "sourceGeometryBytes": 1983228,
+      "sourceBounds": {
+        "min": [
+          -1693.7005615234375,
+          -666.5037841796875,
+          -2427.8251953125
+        ],
+        "max": [
+          1693.9288330078125,
+          666.6307373046875,
+          2427.955078125
+        ]
+      },
+      "sourceDegenerate": 15,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1505380,
+      "silhouette": [
+        0.997965707643127,
+        0.9996958174904943,
+        0.9995959595959596
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00029254634864628315,
+      "removedDegenerate": 15,
+      "reduction": 0.24094456108929485,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "pisces",
+      "url": "https://media.robertsspaceindustries.com/nmjy8eno0qwfs/source.ctm",
+      "group": 35,
+      "aliases": [
+        "fy-anvl-c8r-pisces"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "a9a2092ff991b7c81be3ff13534006d5702d62325a3c8f73319a6617add3918a",
+      "sourceBytes": 327830,
+      "glbSha256": "692076375dacf132663abcdb6a215c9cf2da72becb006aba75cd047d69dbf99a",
+      "glbBytes": 1208692,
+      "vertices": 40674,
+      "triangles": 59981,
+      "bounds": {
+        "min": [
+          -511.1640625,
+          -150.0312957763672,
+          -618.2188110351562
+        ],
+        "max": [
+          511.1573791503906,
+          150.04489135742188,
+          618.1942138671875
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 111566,
+      "sourceVertices": 69959,
+      "sourceGeometryBytes": 2178300,
+      "sourceBounds": {
+        "min": [
+          -511.1640625,
+          -150.0312957763672,
+          -618.2188110351562
+        ],
+        "max": [
+          511.1573791503906,
+          150.04489135742188,
+          618.1942138671875
+        ]
+      },
+      "sourceDegenerate": 287,
+      "removedCandidateDegenerate": 1,
+      "target": 60000,
+      "bytes": 1208692,
+      "silhouette": [
+        0.998780487804878,
+        0.9997159090909091,
+        1
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00014588837802875787,
+      "removedDegenerate": 287,
+      "reduction": 0.44512142496442175,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-anvl-c8x-pisces-expedition",
+      "url": "https://media.robertsspaceindustries.com/i2k8f4qixapvh/source.ctm",
+      "group": 36,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "a64086ef7d6070e1dd4143f0b7bf4a73c9968a8d107f27f6d97d69a7107d5c91",
+      "sourceBytes": 439336,
+      "glbSha256": "73231363792dac19ab79b2320913f06b6318d7840aee22d0b61e97f9e7bab07e",
+      "glbBytes": 1229780,
+      "vertices": 42461,
+      "triangles": 59951,
+      "bounds": {
+        "min": [
+          -511.16400146484375,
+          -150.0312957763672,
+          -618.2188110351562
+        ],
+        "max": [
+          511.13818359375,
+          150.03038024902344,
+          618.2161254882812
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 150670,
+      "sourceVertices": 95084,
+      "sourceGeometryBytes": 2949048,
+      "sourceBounds": {
+        "min": [
+          -511.16400146484375,
+          -150.0312957763672,
+          -618.2188110351562
+        ],
+        "max": [
+          511.13818359375,
+          150.03038024902344,
+          618.2161254882812
+        ]
+      },
+      "sourceDegenerate": 233,
+      "removedCandidateDegenerate": 2,
+      "target": 60000,
+      "bytes": 1229780,
+      "silhouette": [
+        0.999187982135607,
+        0.9994320602016187,
+        0.9996383363471971
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00021142273908481002,
+      "removedDegenerate": 233,
+      "reduction": 0.5829908499285192,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-anvl-centurion",
+      "url": "https://media.robertsspaceindustries.com/q61pn4wdthpvn/source.ctm",
+      "group": 38,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "0a684541d9e2cc7fdd9f28f45ec4ef5c4af2fa0125d388593697171386bc0de1",
+      "sourceBytes": 2365970,
+      "glbSha256": "95e770be476adbd54519032b9ff2fad49df74d3797e1065f18229715db64d442",
+      "glbBytes": 1241396,
+      "vertices": 43836,
+      "triangles": 59544,
+      "bounds": {
+        "min": [
+          -340.0019226074219,
+          -267.7489013671875,
+          -832.5465087890625
+        ],
+        "max": [
+          334.96728515625,
+          257.19207763671875,
+          832.1264038085938
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 511306,
+      "sourceVertices": 301897,
+      "sourceGeometryBytes": 9758436,
+      "sourceBounds": {
+        "min": [
+          -340.2539367675781,
+          -267.7489013671875,
+          -832.6304931640625
+        ],
+        "max": [
+          335.21929931640625,
+          257.6960754394531,
+          832.1264038085938
+        ]
+      },
+      "sourceDegenerate": 300,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1241396,
+      "silhouette": [
+        0.9875014465918297,
+        0.994751166407465,
+        0.9903961584633854
+      ],
+      "boundsDrift": 0.0003027455862479921,
+      "relativeError": 0.0018592706182971597,
+      "removedDegenerate": 300,
+      "reduction": 0.8727874015877135,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-anvl-crucible",
+      "url": "https://robertsspaceindustries.com/media/4blyneqonxfqbr/source/ANVIL-Crucible.ctm",
+      "group": 39,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "1f953006a6bda8398bac7df64255a1dddaebf6fd0f82a565ed5b6c503698ac3c",
+      "sourceBytes": 1672810,
+      "glbSha256": "2a38f6f46b42ea415fe95069c4a21fb981fa4e77f3ea434501d89a895181e11d",
+      "glbBytes": 1534704,
+      "vertices": 34325,
+      "triangles": 59160,
+      "bounds": {
+        "min": [
+          -35.99641418457031,
+          -13.626888275146484,
+          -44.501949310302734
+        ],
+        "max": [
+          35.99796676635742,
+          13.546412467956543,
+          44.503326416015625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 424460,
+      "sourceVertices": 212888,
+      "sourceGeometryBytes": 10202832,
+      "sourceBounds": {
+        "min": [
+          -35.99641418457031,
+          -13.626888275146484,
+          -44.501949310302734
+        ],
+        "max": [
+          35.99796676635742,
+          13.617533683776855,
+          44.503326416015625
+        ]
+      },
+      "sourceDegenerate": 420,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1534704,
+      "silhouette": [
+        0.9749869723814487,
+        0.9958909226746357,
+        0.9715328467153285
+      ],
+      "boundsDrift": 0.0007990674175203117,
+      "relativeError": 0.0014235485577955842,
+      "removedDegenerate": 420,
+      "reduction": 0.8495805870370109,
+      "rejectedAttempts": []
+    }
+  ],
+  "recovery": {
+    "firstBatch": {
+      "pass": 11,
+      "fail": 2,
+      "receipt": "7fbc2797-e916-4a9f-9f39-67878fd5508d"
+    },
+    "cause": "Nautilus 1289885 and Vulcan 1288107 source triangles exceeded strict 1000000 header cap",
+    "resolution": "Explicit offline-only 1500000 cap; retain all other decoder and browser constraints. Reuse source bytes from first batch; no repeated download.",
+    "recovered": 2
+  },
+  "tests": {
+    "red": "e0bdc3e2-8e32-4fae-9fe2-829ac6969891",
+    "green": "348c8a1d-029f-47cd-b956-aa44636f1497",
+    "focusedPass": 9,
+    "firstBrowser": "efa03542-2692-4262-8c8f-7ee8e354d797",
+    "finalBrowserAndNative": "eebb9ad8-cb6c-49d0-9f75-fd5e8b97e695",
+    "browserPass": 18,
+    "browserFail": 0,
+    "nativePass": 311,
+    "nativeFail": 0,
+    "sourceOutputPairsVerified": 13,
+    "integrityAndDiff": "f0807d1f-696f-4ac2-835e-a1de59c8a515",
+    "manifestReadback": "11810cd2-112f-4872-87ac-c46e304e7fb9",
+    "otherBrowserModes": "Not rerun; offline conversion change only."
+  },
+  "reconstruction": {
+    "sourceFolder": "TEMP/primaris-holoviewer-r277-aegis-anvil",
+    "outputFolder": "TEMP/primaris-holoviewer-r277-recovered",
+    "manifest": "manifest.json",
+    "procedure": "Use FANKIT-3D-RUNBOOK.md with exact CTM source digest, qualifyCtmLod, new output path and GLB digest. Existing browser-smoke.mjs --holoviewer-local-only with original Carrack and private output pack."
+  },
+  "preflight": {
+    "receipt": "09dd392d-13d5-4f42-9891-ea26b4cfe136",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "32507960-f35a-415d-b1de-8a5f5f90597a",
+    "memoryBlob": "1486c68d1c3da1d34ed9d8f9f13dfa94f55cc7f6",
+    "memoryMatchingEntries": 0,
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Private local technical qualification only; redistribution rights remain unverified.",
+    "Projected silhouette metric is not full visual fidelity or surface validation.",
+    "No physical mobile GPU qualification, no live deployment."
+  ],
+  "production": {
+    "deployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "unchanged": true
+  },
+  "billing": "FREE_ONLY"
+}
