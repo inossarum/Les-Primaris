@@ -56,3 +56,6 @@ Phénix et Exercitus issus de HomeBtn.js historique ; 17 emblèmes départementa
 
 ## R11 — dossier personnel
 Brouillon RP local, département souhaité, sauvegarde JSON versionnée et restauration validée. Les grades et permissions réels ne sont pas actifs. Le contrat serveur et la migration candidate sont hors public ; voir MEMBER-ARCHITECTURE.md. 22 contrôles ciblés dans l'hôte. Aucun D1 provisionné ni Functions activées.
+
+## R12 — service membre candidat
+API métier /me et /hangar, révision optimiste, séparation des sujets, tests SQLite natifs. Non déployé, sans nouvelle ressource Cloudflare. Tests `node --test *.test.mjs` avec Node 22+.

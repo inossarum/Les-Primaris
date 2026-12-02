@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createMemberService} from "./server/member-service.mjs";
+const schema=readFileSync(new URL("./server/migrations/0001_members.sql",import.meta.url),"utf8");
+const profile={callsign:"Aquila",rpName:"Pilot",department:"explorationDepartment",bio:"RP"};
+const origin="https://example.invalid";
+function setup(identity="a"){
+ const db=new DatabaseSync(":memory:");db.exec(schema);
+ db.exec("INSERT INTO members(subject,role,status) VALUES ('a','member','active'),('b','member','active'),('c','candidate','pending'),('s','administrator','suspended');");
+ const d1={prepare(sql){return {bind(...args){const s=db.prepare(sql);return {first:async()=>s.get(...args)??null,all:async()=>({results:s.all(...args)}),run:async()=>({meta:{changes:Number(s.run(...args).changes)}})}}}}};
+ const svc=createMemberService({db:d1,origin,verifyIdentity:async()=>identity?{subject:identity}:null});
+ const req=(path,method="GET",body=null,from=origin)=>svc({path,method,origin:from,body});
+ return {db,req};
+}
+test("schema rejects active candidate and orphan model",()=>{const {db}=setup();assert.throws(()=>db.exec("INSERT INTO members(subject,status) VALUES ('z','active')"));assert.throws(()=>db.exec("INSERT INTO member_hangar(subject,model_id) VALUES ('missing','carrack')"));db.close();});
+test("no adapter yields closed service",async()=>assert.equal((await createMemberService({})({path:"/api/me",method:"GET"})).status,503));
+test("anonymous denied",async()=>{const {db,req}=setup(null);assert.equal((await req("/api/me")).status,401);db.close();});
+test("unregistered denied without enrolment",async()=>{const {db,req}=setup("new");assert.equal((await req("/api/me")).status,403);assert.equal(db.prepare("SELECT count(*) n FROM members").get().n,4);db.close();});
+test("suspended denied",async()=>{const {db,req}=setup("s");assert.equal((await req("/api/me")).status,403);db.close();});
+test("returns only own profile",async()=>{const {db,req}=setup();const r=await req("/api/me");assert.equal(r.status,200);assert.equal(r.body.role,"member");assert.equal(r.body.revision,0);assert.equal(Object.hasOwn(r.body,"subject"),false);db.close();});
+test("cross-origin write denied",async()=>{const {db,req}=setup();assert.equal((await req("/api/me","PUT",{profile,revision:0},"https://other.invalid")).status,403);assert.equal(db.prepare("SELECT revision FROM members WHERE subject='a'").get().revision,0);db.close();});
+test("forged role rejected",async()=>{const {db,req}=setup();assert.equal((await req("/api/me","PUT",{profile:{...profile,role:"administrator"},revision:0})).status,400);assert.equal(db.prepare("SELECT role FROM members WHERE subject='a'").get().role,"member");db.close();});
+test("profile saved only for authenticated subject",async()=>{const {db,req}=setup();assert.equal((await req("/api/me","PUT",{profile,revision:0})).status,200);assert.equal(db.prepare("SELECT callsign FROM members WHERE subject='a'").get().callsign,"Aquila");assert.equal(db.prepare("SELECT callsign FROM members WHERE subject='b'").get().callsign,"");db.close();});
+test("stale revision rejected",async()=>{const {db,req}=setup();assert.equal((await req("/api/me","PUT",{profile,revision:0})).status,200);assert.equal((await req("/api/me","PUT",{profile:{...profile,callsign:"stale"},revision:0})).status,409);assert.equal(db.prepare("SELECT callsign FROM members WHERE subject='a'").get().callsign,"Aquila");db.close();});
+test("candidate can edit own profile",async()=>{const {db,req}=setup("c");assert.equal((await req("/api/me","PUT",{profile,revision:0})).status,200);db.close();});
+test("unqualified model denied",async()=>{const {db,req}=setup();assert.equal((await req("/api/hangar","PUT",{modelId:"unknown",fleetId:null})).status,400);db.close();});
+test("unqualified fleet denied",async()=>{const {db,req}=setup();assert.equal((await req("/api/hangar","PUT",{modelId:"carrack",fleetId:"unknown"})).status,400);db.close();});
+test("hangar ownership and deletion isolated",async()=>{const {db,req}=setup();db.exec("INSERT INTO member_hangar(subject,model_id) VALUES ('b','gladius')");assert.equal((await req("/api/hangar","PUT",{modelId:"carrack",fleetId:null})).status,200);assert.deepEqual((await req("/api/hangar")).body.items,[{modelId:"carrack",fleetId:null}]);assert.equal((await req("/api/hangar","DELETE",{modelId:"gladius"})).status,200);assert.equal(db.prepare("SELECT count(*) n FROM member_hangar WHERE subject='b'").get().n,1);assert.equal((await req("/api/hangar","DELETE",{modelId:"carrack"})).status,200);assert.equal((await req("/api/hangar")).body.items.length,0);db.close();});
+test("unexpected actor selector rejected",async()=>{const {db,req}=setup();assert.equal((await req("/api/hangar","PUT",{modelId:"carrack",fleetId:null,subject:"b"})).status,400);db.close();});
+test("unrecognized route denied",async()=>{const {db,req}=setup();assert.equal((await req("/api/admin")).status,404);db.close();});
+test("identity exception fails closed",async()=>{const svc=createMemberService({db:{prepare(){throw Error("must not query")}},origin,verifyIdentity:async()=>{throw Error("unavailable")}});assert.equal((await svc({path:"/api/me",method:"GET"})).status,503);});

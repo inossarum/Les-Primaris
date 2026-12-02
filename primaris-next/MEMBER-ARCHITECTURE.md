@@ -14,3 +14,6 @@ Cloudflare Pages existant, Access conservé, aucun D1 Primaris listé. Inventair
 
 ## Contrats candidats
 server/authorization.mjs (jamais importé par public) attend un acteur construit uniquement par un adaptateur JWT vérifié + lecture D1. Ce module n'est pas une authentification. server/migrations/0001_members.sql reste un brouillon non appliqué. Un administrateur ne change pas sa propre appartenance ; changement d'un tiers journalisé atomiquement lors de l'implémentation. Le grade militaire reste distinct du rôle web. Les affectations souhaitées sont distinctes des affectations officielles.
+
+## R12 — service candidat
+Migration 0001 corrigée avant tout déploiement (contrainte de table déplacée après les colonnes), révision optimiste profil. server/member-service.mjs implémente /api/me et /api/hangar à portée du sujet vérifié, requêtes paramétrées, refus des champs d'autorité, origine exacte et refus par défaut. Le fournisseur d'identité reste obligatoire, non raccordé ; le service ne s'auto-inscrit pas et n'est pas une Pages Function. Aucun D1 provisionné. Tests avec SQLite natif et adaptateur D1 simulant uniquement la couche transport (server.test.mjs). Le wrapper HTTP futur doit borner le corps avant décodage, imposer JSON et utiliser un validateur JWT éprouvé. Aucun compte réel importé.
