@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-02",
+  "release": "R20",
+  "sourceCommit": "d46bb6dc4845a3d45a8f689442bdde9403c99f3f",
+  "deployment": {
+    "id": "8ba6e45c-b646-41d5-abfe-e983d50aa2f8",
+    "canonicalCommit": "d46bb6dc4845a3d45a8f689442bdde9403c99f3f",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T11:42:58.61576Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "8d323468465bb96844f945c0c9983a1ad6e28e7f",
+      "run": 46873286371,
+      "job": 143432816464,
+      "total": 239,
+      "pass": 229,
+      "fail": 10
+    },
+    "green": {
+      "run": 46873678477,
+      "job": 143434176362,
+      "total": 239,
+      "pass": 239,
+      "fail": 0
+    }
+  },
+  "migration": {
+    "blob": "2d2908452f990429771e8e8b403fd5b591458d0f",
+    "applied": true,
+    "tables": [
+      "academy_sessions",
+      "academy_results"
+    ],
+    "index": "academy_results_subject",
+    "foreignKeyCheck": [],
+    "sessions": 0,
+    "qualifications": 0,
+    "members": 1
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "browserE2E": "PENDING",
+    "remoteAcademyLifecycle": "PENDING",
+    "multiUserInstructorAndAdministrator": "PENDING",
+    "courseCatalog": "PENDING",
+    "instructorReassignment": "PENDING",
+    "assessmentCorrection": "PENDING",
+    "AI": "DEFERRED",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 6240fef3-b9a5-4e54-99b4-fcf141250603; preserve additive tables.",
+  "hpsyn": {
+    "freshnessOperation": "4b2b9668-ad80-421d-a89b-a4e1a0c528f7",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
