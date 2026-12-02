@@ -23,13 +23,13 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const origin="http://127.0.0.1:"+server.address().port;
 const profile=await mkdtemp(join(tmpdir(),"primaris-browser-"));
-const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","ignore"]});
-let spawnError;chrome.on("error",e=>spawnError=e);
+const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+let spawnError,chromeExit=null,chromeLog="";chrome.on("error",e=>spawnError=e);chrome.on("exit",(code,signal)=>chromeExit={code,signal});chrome.stderr.setEncoding("utf8");chrome.stderr.on("data",s=>chromeLog=(chromeLog+s).slice(-6000));
 let ws;
 const failures=[],exceptions=[],pending=new Map();let seq=0,passed=0;
 const probe=async(fn,ms=8000)=>{const end=Date.now()+ms;while(Date.now()<end){if(spawnError)throw spawnError;try{const v=await fn();if(v)return v;}catch{}await sleep(100);}throw Error("probe timeout");};
 try{
- const port=await probe(async()=>Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]));
+ const port=await probe(async()=>{if(chromeExit)throw Error("Chrome exited");const m=chromeLog.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);if(m)return Number(m[1]);return Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]);},25000).catch(e=>{throw Error("Chromium startup: "+e.message+" exit="+JSON.stringify(chromeExit)+" stderr="+chromeLog);});
  const target=await probe(async()=>(await (await fetch("http://127.0.0.1:"+port+"/json/list")).json()).find(x=>x.type==="page"));
  ws=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((ok,no)=>{ws.addEventListener("open",ok,{once:true});ws.addEventListener("error",no,{once:true});});
