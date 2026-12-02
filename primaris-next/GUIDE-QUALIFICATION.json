@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-02",
+  "release": "R23",
+  "sourceCommit": "a2649bd4e6f8a3df7e1d8e3de0139e5cdd9273d5",
+  "deployment": {
+    "id": "ea4cd516-e60a-4d0f-bdcc-8a6998e9a83c",
+    "canonicalCommit": "a2649bd4e6f8a3df7e1d8e3de0139e5cdd9273d5",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "aiBindings": null,
+    "deployEndedAt": "2026-12-02T13:26:04.945726Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "33b1970107227a42e9e0bd0a919dc969627a0b1e",
+      "run": 46890567104,
+      "job": 143493210554,
+      "total": 272,
+      "pass": 260,
+      "fail": 12,
+      "reason": "ERR_MODULE_NOT_FOUND"
+    },
+    "green": {
+      "run": 46891114610,
+      "job": 143495168726,
+      "total": 272,
+      "pass": 272,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "corpus": {
+    "procedures": 17,
+    "departments": 18,
+    "jobs": 116,
+    "total": 151,
+    "careerSourceBlob": "99d64e620aa8d612cfdab6492ba775331768e558",
+    "widgetBlob": "76a5e2dc8c43849beb3a156f40da28273576c35f",
+    "appBlob": "dd2631843da25fbfe0a68dbb2d8f655423b90369"
+  },
+  "billing": {
+    "policy": "FREE_ONLY",
+    "cloudInference": "NOT_ENABLED",
+    "cloudflareBillingRead": "403",
+    "spendPoliciesRay": "a63a9ee79e25d20e-FRA",
+    "subscriptionsRay": "a63a9eea7f04d20e-FRA",
+    "newResources": 0,
+    "d1Migration": "NONE"
+  },
+  "limits": {
+    "browserE2E": "PENDING",
+    "nativeModelInference": "PENDING; adapter tested with controlled doubles, not a live model",
+    "model": "Optional Chrome Prompt API, only if available; no implicit download",
+    "output": "Validated corpus ID only; no free-form generation",
+    "fallback": "Local lexical search",
+    "access": "unchanged",
+    "privateData": "No account or private API access by guide",
+    "mobile": "Documentary fallback if model unavailable"
+  },
+  "sources": [
+    "https://developer.chrome.com/docs/ai/prompt-api",
+    "https://developer.chrome.com/docs/ai/get-started",
+    "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  ],
+  "rollback": "Previous canonical deployment fdacfcbe-282c-45cf-855f-b6b64cd9dcf9; no data migration.",
+  "hpsyn": {
+    "freshnessOperation": "82943010-0dea-439c-accc-bfcdcb8cbf49",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
