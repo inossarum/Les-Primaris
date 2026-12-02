@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "release": "R15",
+  "sourceCommit": "2a645f441099944fb53b79c78b51781a8c0f18c7",
+  "deployment": {
+    "id": "9ffceeb2-4cec-4b0a-bd91-1068ee083a07",
+    "canonicalCommit": "2a645f441099944fb53b79c78b51781a8c0f18c7",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T09:38:25.001327Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "7397a8a7167c45374f3a65992cd2ae47d27b3537",
+      "run": 46852503385,
+      "job": 143360548924,
+      "total": 178,
+      "pass": 163,
+      "fail": 15,
+      "reason": "intentional stub before implementation"
+    },
+    "green": {
+      "run": 46852869514,
+      "job": 143361810597,
+      "total": 178,
+      "pass": 178,
+      "fail": 0
+    },
+    "syntax": "node --check public/app.mjs PASS"
+  },
+  "scope": {
+    "remoteProfile": true,
+    "remoteHangar": true,
+    "explicitLoad": true,
+    "localDraftsSeparate": true,
+    "automaticImport": false,
+    "adminThirdPartyMutations": false,
+    "cspConnect": "self"
+  },
+  "limits": {
+    "browserE2E": "PENDING",
+    "authenticatedWriteReadback": "PENDING",
+    "twoUserIsolationLive": "PENDING",
+    "visualQA": "PENDING",
+    "billing": "FREE_ONLY owner confirmed; no plan change"
+  },
+  "rollback": "Previous canonical deployment eae813ee-f07e-4e92-bc3e-085839faee93; no D1 migration or data import in R15",
+  "hpsyn": {
+    "freshnessOperation": "5a4b9771-4852-4787-a554-155edf075301",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "hooks": "PARTIAL"
+  }
+}
