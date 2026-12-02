@@ -1,0 +1,51 @@
+{
+  "release": "R25",
+  "date": "2026-12-02",
+  "base": "f4bcd1bc40b794f6db5e867129c831a4d649a6d2",
+  "testBlob": "6827d67433a8346e4ac706210e980b6d5253788a",
+  "scope": "Synthetic signed JWT -> HTTP handler -> isolated SQLite; all seven checked-in migrations; no live account or remote database",
+  "tests": {
+    "targeted": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0,
+      "bridgeReceipt": "d5935dd3-cb79-4bb4-8e2b-2783ede43b9d"
+    },
+    "regression": {
+      "pass": 279,
+      "fail": 0,
+      "skipped": 0,
+      "exit": 0,
+      "bridgeReceipt": "6d26954f-5de5-45e3-a248-c6e40e329f52",
+      "node": "24.19.0"
+    },
+    "appSyntax": "PASS"
+  },
+  "coverage": [
+    "signed profile separation and untrusted header spoof denial",
+    "invitation email binding, replay denial, candidate restrictions and explicit promotion",
+    "private messaging isolation including administrator, suspension",
+    "operation authorization, capacity, origin and impersonation"
+  ],
+  "remaining": [
+    "real Access login with independent named accounts",
+    "real D1 write/read and cross-account isolation",
+    "browser authenticated journeys",
+    "accessibility and performance"
+  ],
+  "cloudflare": {
+    "productionBranch": "task/primaris-next-cloudflare-20261201",
+    "canonicalDeployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "canonicalCommit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "previewDeploymentSetting": "none",
+    "changed": false
+  },
+  "billing": "FREE_ONLY; no new resource, inference, or deployment",
+  "hpsyn": {
+    "freshnessOperation": "e6c91123-9c64-470f-9a3e-f95ecc251784",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "nativeEngineExecution": "NOT_ATTESTED"
+  }
+}
