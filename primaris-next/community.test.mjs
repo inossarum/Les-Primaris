@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createMemberService} from "./server/member-service.mjs";
+const origin="https://example.invalid";
+function setup(){const db=new DatabaseSync(":memory:");for(const name of ["0001_members","0006_community"])db.exec(readFileSync(new URL("./server/migrations/"+name+".sql",import.meta.url),"utf8"));db.exec("INSERT INTO members(subject,role,status,callsign,bio) VALUES ('owner','administrator','active','Commandement','private'),('a','member','active','Aquila','private'),('b','member','active','Boreal','private'),('mod','moderator','active','Mod','private'),('c','candidate','pending','Candidat','private'),('s','member','suspended','Suspendu','private')");
+const binding={prepare(sql){return {bind(...args){const s=db.prepare(sql);return {first:async()=>s.get(...args)??null,all:async()=>({results:s.all(...args)}),run:async()=>({meta:{changes:Number(s.run(...args).changes)}})}}}}};
+const call=(path,body,subject="a",method="PUT",from=origin)=>createMemberService({db:binding,origin,verifyIdentity:async()=>subject?{subject}:null})({path:"/api/community"+path,body,method,origin:from});
+const feed=(who="a")=>call("",null,who,"GET");
+const post=async(who="a")=>{const r=await call("/post",{body:"Bienvenue à bord"},who);assert.equal(r.status,201);return r.body.id;};
+return {db,call,feed,post};}
+const check=(name,fn)=>test(name,async()=>{const s=setup();try{await fn(s);}finally{s.db.close();}});
+check("active member publishes and feed exposes only RP author",async s=>{const id=await s.post();const r=await s.feed("b");assert.equal(r.status,200);assert.equal(r.body.items[0].id,id);assert.equal(r.body.items[0].body,"Bienvenue à bord");assert.equal(r.body.items[0].authorName,"Aquila");assert.equal(r.body.items[0].mine,false);assert.ok(!Object.hasOwn(r.body.items[0],"subject"));assert.ok(!Object.hasOwn(r.body.items[0],"author"));assert.equal((await s.feed()).body.items[0].mine,true);});
+check("anonymous candidate suspended and unknown denied",async s=>{for(const who of [null,"c","s","unknown"])assert.equal((await s.feed(who)).status,who?403:401);});
+check("forged author and oversized or empty post denied",async s=>{for(const body of [{body:"x",author:"b"},{body:" "},{body:"x".repeat(2001)}])assert.equal((await s.call("/post",body)).status,400);assert.equal(s.db.prepare("SELECT count(*) n FROM community_entries").get().n,0);});
+check("comment on visible post and separate thread",async s=>{const id=await s.post();assert.equal((await s.call("/comment",{id,body:"Reçu"},"b")).status,201);assert.equal((await s.feed()).body.items[0].comments,1);const t=await s.call("/thread",{id});assert.equal(t.body.items[0].body,"Reçu");assert.equal(t.body.items[0].authorName,"Boreal");assert.equal(t.body.items[0].mine,false);});
+check("cannot create comment on comment or unknown post",async s=>{const id=await s.post();const c=await s.call("/comment",{id,body:"Reçu"});assert.equal((await s.call("/comment",{id:c.body.id,body:"Nested"})).status,409);assert.equal((await s.call("/comment",{id:"0".repeat(36),body:"Unknown"})).status,409);});
+check("another ordinary member cannot hide post",async s=>{const id=await s.post();assert.equal((await s.call("/hide",{id},"b")).status,403);assert.equal((await s.feed()).body.items.length,1);});
+check("moderator hides post and its thread disappears",async s=>{const id=await s.post();await s.call("/comment",{id,body:"Reçu"});assert.equal((await s.call("/hide",{id},"mod")).status,200);assert.equal((await s.feed()).body.items.length,0);assert.equal((await s.call("/thread",{id})).status,404);assert.equal((await s.call("/comment",{id,body:"Late"})).status,409);const row=s.db.prepare("SELECT hidden_by FROM community_entries WHERE id=?").get(id);assert.equal(row.hidden_by,"mod");});
+check("author hides own comment without hiding post",async s=>{const id=await s.post();const c=await s.call("/comment",{id,body:"Reçu"},"b");assert.equal((await s.call("/hide",{id:c.body.id},"b")).status,200);assert.equal((await s.feed()).body.items[0].comments,0);assert.deepEqual((await s.call("/thread",{id})).body.items,[]);});
+check("directory contains active RP identities without private fields",async s=>{const r=await s.call("/directory",null,"a","GET");assert.equal(r.status,200);assert.equal(r.body.items.length,4);assert.ok(r.body.items.every(x=>!Object.hasOwn(x,"subject")&&!Object.hasOwn(x,"bio")&&!Object.hasOwn(x,"email")));});
+check("cross-origin write denied",async s=>{assert.equal((await s.call("/post",{body:"x"},"a","PUT","https://other.invalid")).status,403);});
+check("bounded daily publication quota",async s=>{for(let i=0;i<20;i++)await s.post();assert.equal((await s.call("/post",{body:"Limit"})).status,409);assert.equal(s.db.prepare("SELECT count(*) n FROM community_entries").get().n,20);});
