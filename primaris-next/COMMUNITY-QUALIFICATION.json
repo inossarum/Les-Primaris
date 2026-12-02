@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "release": "R21",
+  "sourceCommit": "93540f5090a11a98b5bebfdc31d5af063d15c474",
+  "deployment": {
+    "id": "54bcee2d-eaed-4257-aa15-662c96405df9",
+    "canonicalCommit": "93540f5090a11a98b5bebfdc31d5af063d15c474",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "deployEndedAt": "2026-12-02T12:44:18.092348Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "82e1b3ab88dd866223268fd051ae20b996cbcb0c",
+      "run": 46883466907,
+      "job": 143468338430,
+      "total": 250,
+      "pass": 239,
+      "fail": 11
+    },
+    "green": {
+      "run": 46883831862,
+      "job": 143469616234,
+      "total": 250,
+      "pass": 250,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "migration": {
+    "blob": "094250c36ad17e815e7735cdabb50170e1cb9eb6",
+    "applied": true,
+    "table": "community_entries",
+    "indexes": [
+      "community_author",
+      "community_feed"
+    ],
+    "foreignKeyCheck": [],
+    "entries": 0,
+    "members": 1
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "browserE2E": "PENDING",
+    "remoteCommunityLifecycle": "PENDING",
+    "multiUserModeration": "PENDING",
+    "retentionPolicy": "PENDING",
+    "reports": "PENDING",
+    "notifications": "PENDING",
+    "privateMessages": "PENDING",
+    "AI": "DEFERRED",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 8ba6e45c-b646-41d5-abfe-e983d50aa2f8; preserve additive table and indexes.",
+  "hpsyn": {
+    "freshnessOperation": "6f30e793-d254-4e5d-87d9-4111b5b28c66",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
