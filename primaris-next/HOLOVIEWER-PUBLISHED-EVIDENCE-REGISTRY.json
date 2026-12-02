@@ -9,7 +9,7 @@
     "SOURCE_MISSING": 19,
     "SHARED_REFERENCE_PENDING": 15,
     "PUBLISHED_PROOF_MISSING": 21,
-    "NOT_QUALIFIED": 1
+    "PUBLISHED_REJECTION": 1
   },
   "uniquePublishedDigests": 193,
   "previousAudit": {
@@ -2598,8 +2598,9 @@
       "name": "Starfarer Gemini",
       "maker": "MISC",
       "releaseAuthorized": false,
-      "status": "NOT_QUALIFIED",
-      "evidence": "HOLOVIEWER-HEAVY-QUALIFICATION.json"
+      "status": "PUBLISHED_REJECTION",
+      "evidence": "HOLOVIEWER-HEAVY-QUALIFICATION.json",
+      "rejectionStatus": "NOT_QUALIFIED"
     },
     {
       "id": "fy-misc-starlancer-max",
@@ -2976,5 +2977,10 @@
     "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
     "nativeEngines": "NOT_ATTESTED"
   },
-  "billing": "FREE_ONLY"
+  "billing": "FREE_ONLY",
+  "proofGap": {
+    "localVerifiedMinusPublished": 19,
+    "unresolvedPublishedProofRows": 21,
+    "explanation": "19 local Anvil models lack the individual R27.8 manifest; 2 shared-reference rows also lack a published qualified representative. Local R27.18 audit recorded 17 shared references. These differences are documentation gaps, not newly failed geometry."
+  }
 }
