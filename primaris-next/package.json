@@ -4,9 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test *.test.mjs"
+    "test": "node --test *.test.mjs",
+    "build:ship3d": "esbuild ship-viewer-source.mjs --bundle --minify --format=esm --platform=browser --outfile=public/ship-viewer.bundle.mjs --legal-comments=inline"
   },
   "dependencies": {
     "jose": "6.2.19"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.180.0"
   }
 }

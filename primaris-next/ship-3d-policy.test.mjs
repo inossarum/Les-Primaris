@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateLocalGlb,MAX_GLB_BYTES} from "./public/ship-3d-policy.mjs";
+import {makeGlb} from "./ship-3d-fixture.mjs";
+test("valid original geometry GLB accepted",()=>assert.equal(validateLocalGlb(makeGlb()).asset.version,"2.0"));
+test("external buffer URI rejected",()=>assert.throws(()=>validateLocalGlb(makeGlb({buffers:[{byteLength:72,uri:"https://example.invalid/a.bin"}]})),/externe/i));
+test("external image URI rejected",()=>assert.throws(()=>validateLocalGlb(makeGlb({images:[{uri:"/api/me"}]})),/externe/i));
+test("invalid header and oversized files rejected",()=>{assert.throws(()=>validateLocalGlb(new ArrayBuffer(32)));assert.throws(()=>validateLocalGlb(new ArrayBuffer(MAX_GLB_BYTES+1)));});
+test("unsupported extensions and excessive vertex count rejected",()=>{assert.throws(()=>validateLocalGlb(makeGlb({extensionsUsed:["KHR_draco_mesh_compression"]})));assert.throws(()=>validateLocalGlb(makeGlb({accessors:[{count:100000000,type:"VEC3",componentType:5126}]})));});
+test("cyclic node graph rejected",()=>assert.throws(()=>validateLocalGlb(makeGlb({nodes:[{mesh:0,children:[0]}]}))));

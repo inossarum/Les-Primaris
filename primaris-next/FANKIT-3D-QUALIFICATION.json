@@ -1,0 +1,399 @@
+{
+  "release": "R27.2",
+  "baseCommit": "b1ddb34d2b525678601a505091e59245417d4d3a",
+  "status": "PASS_LOCAL_STAGE",
+  "archive": "Fankit_2025_11_19.zip",
+  "archiveSha256": "ad32115e3501e8db1f04de46a12e7aee51c122be89a367ce922e562924f094c2",
+  "archiveBytes": 532206293,
+  "archiveEntries": 395,
+  "acceptance": "Owner confirmed agreement acceptance; agreement extracted from provided archive, 2026-12-02. Non-commercial fan site only, exact notice, declared/updated URLs, no public standalone asset redistribution.",
+  "agreementReceipt": "9a419be2-c979-449f-8673-7f1c20ed245b",
+  "repoVisibility": "public",
+  "assetPolicy": "No CIG asset binary or agreement uploaded to GitHub. Stage only outside repo.",
+  "conversion": {
+    "entries": [
+      {
+        "id": "fy-aegs-sabre",
+        "name": "Aegis Sabre",
+        "sourceFile": "Aegis Sabre.ctm",
+        "sourceSha256": "10bb9a410f6eb01f47e24c896c8852622afa0b4c7f35b1d179e9fd823b391ac7",
+        "bytes": 15685880,
+        "sha256": "bb20578fbf308639c0a11a245e0fd96cdeb61e73400c59f8458a3c5746b7d6df",
+        "vertices": 342587,
+        "triangles": 621882,
+        "bounds": {
+          "min": [
+            -1169.072021484375,
+            -216.03140258789062,
+            -1194.028564453125
+          ],
+          "max": [
+            1169.107666015625,
+            216.00656127929688,
+            1194.047607421875
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-anvl-f7c-m-super-hornet-mk-i",
+        "name": "Anvil F7C-M Super Hornet",
+        "sourceFile": "Anvil F7C-M Super Hornet.ctm",
+        "sourceSha256": "da66749482da98e77833f982037923d2f311f28a4900b0c13cf4db79b38ebff9",
+        "bytes": 17198144,
+        "sha256": "73a12d00c6838ea1367b1f7b59c88360070be722715049d175da6c643696bc5c",
+        "vertices": 506279,
+        "triangles": 420540,
+        "bounds": {
+          "min": [
+            -1216.7265625,
+            -312.6015625,
+            -1207.671875
+          ],
+          "max": [
+            1216.76513671875,
+            312.61700439453125,
+            1207.6484375
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-xnaa-khartu-al",
+        "name": "Aopoa Khartu-al",
+        "sourceFile": "Aopoa Khartu-al.ctm",
+        "sourceSha256": "062f395ac99cb42cd9ec12e09c4dc135d3336bf37e2f2b4aaa1c7d0e3a7efa53",
+        "bytes": 4248984,
+        "sha256": "b8292a427138a79ed11de16210a6ad6238e3e0da2291199f09d13db45e7947eb",
+        "vertices": 120290,
+        "triangles": 113421,
+        "bounds": {
+          "min": [
+            -939.6796875,
+            -1462.14453125,
+            -537.734375
+          ],
+          "max": [
+            939.6218872070312,
+            1462.1566162109375,
+            537.791748046875
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-argo-mpuv-cargo",
+        "name": "ARGO MPUV Cargo",
+        "sourceFile": "ARGO MPUV Cargo.ctm",
+        "sourceSha256": "1826eb53ba121fbbc9092c33bb758bb03ace9888934f8f5d9043559c4c8342a5",
+        "bytes": 7040204,
+        "sha256": "2f2aa469a39f5fb952d7086864f395b921d0aa481af776f98f48be47b0a778e8",
+        "vertices": 164901,
+        "triangles": 256799,
+        "bounds": {
+          "min": [
+            -425.5264892578125,
+            -214.50155639648438,
+            -460.90716552734375
+          ],
+          "max": [
+            425.5189514160156,
+            214.5104522705078,
+            460.88104248046875
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-banu-defender",
+        "name": "Banu Defender",
+        "sourceFile": "Banu Defender.ctm",
+        "sourceSha256": "9ee63c367f203ae832b06390dc87cab91af6c46f61dc7ac85e4f58e88ad47d62",
+        "bytes": 8182624,
+        "sha256": "5d1fe6053d0fb0410e3f6764a89c8fd593cb406aae8af4f85062e08ebdf194b9",
+        "vertices": 180464,
+        "triangles": 320875,
+        "bounds": {
+          "min": [
+            -670.8043212890625,
+            -262.42669677734375,
+            -1706.6689453125
+          ],
+          "max": [
+            670.7603759765625,
+            262.4044494628906,
+            1706.7047119140625
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-cnou-mustang-alpha",
+        "name": "CNOU Mustang Alpha",
+        "sourceFile": "CNOU Mustang Alpha.ctm",
+        "sourceSha256": "bd68622a2841481593b62028f7e842fb3ef4420b2236fa4d5e9277d6bca36ba2",
+        "bytes": 8069824,
+        "sha256": "b973dce73a4aac816da4d28e56d40c56199477c61d6c58622cc472660d5eddd8",
+        "vertices": 178382,
+        "triangles": 315639,
+        "bounds": {
+          "min": [
+            -902.5996704101562,
+            -273.5013427734375,
+            -1115.0462646484375
+          ],
+          "max": [
+            902.56103515625,
+            273.5209045410156,
+            1115.0174560546875
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-crus-mercury-star-runner",
+        "name": "Crusader Mercury Starrunner",
+        "sourceFile": "Crusader Mercury Starrunner.ctm",
+        "sourceSha256": "e1ae0ca163ed31572a5d73c4c0b6aecf6730fae025404b39e77445762db81fe9",
+        "bytes": 13818380,
+        "sha256": "72de096013cd421386b849c98d002591899173a696d015bcef1a2bc63d7663a5",
+        "vertices": 299633,
+        "triangles": 552166,
+        "bounds": {
+          "min": [
+            -1851.8203125,
+            -632.181884765625,
+            -1790.7625732421875
+          ],
+          "max": [
+            1851.8165283203125,
+            409.08013916015625,
+            2215.140625
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "cutlass",
+        "name": "Drake Cutlass Black",
+        "sourceFile": "Drake Cutlass Black.ctm",
+        "sourceSha256": "b46124a070c8c937782624f71384f537a0e4de443f7f7a5a0ef9c6c3dcc43ca7",
+        "bytes": 6786632,
+        "sha256": "cf5992e653488417c65bba5c67ef142154c0105b06aabb18f41cc2cdac185c6a",
+        "vertices": 149983,
+        "triangles": 265504,
+        "bounds": {
+          "min": [
+            -1307.3184814453125,
+            -511.78558349609375,
+            -1785.9088134765625
+          ],
+          "max": [
+            1307.2374267578125,
+            511.7801513671875,
+            1785.840087890625
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-espr-blade",
+        "name": "Esperia Blade",
+        "sourceFile": "Esperia Blade.ctm",
+        "sourceSha256": "06d1f0902ad2340047c83e16bc4b4ff3d06c8048ff3171d16da431e51e08bbef",
+        "bytes": 10059008,
+        "sha256": "c896035894bce461d5ae87fe306b84ff27d228538f41dab223bb94a67d6fcd90",
+        "vertices": 299294,
+        "triangles": 538870,
+        "bounds": {
+          "min": [
+            -986.91748046875,
+            -251.1282958984375,
+            -998.9691162109375
+          ],
+          "max": [
+            1073.01904296875,
+            352.207275390625,
+            998.9356079101562
+          ]
+        },
+        "normals": false
+      },
+      {
+        "id": "fy-krig-p-52-merlin",
+        "name": "Kruger P-52 Merlin",
+        "sourceFile": "Kruger P-52 Merlin.ctm",
+        "sourceSha256": "91ef6af463fbe9e4090904a5c13be88ebe26d520ec322cefbe5eaf54f65112e1",
+        "bytes": 3685140,
+        "sha256": "3a00b88d26f2d5bc92f5b8e52e624dfa15923bd77d84d2482501ebff2ea4d35a",
+        "vertices": 82010,
+        "triangles": 142993,
+        "bounds": {
+          "min": [
+            -385.7906494140625,
+            -113.90168762207031,
+            -599.0549926757812
+          ],
+          "max": [
+            384.8211364746094,
+            121.47731018066406,
+            597.6973266601562
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-misc-freelancer-max",
+        "name": "MISC Freelancer MAX",
+        "sourceFile": "MISC Freelancer MAX.ctm",
+        "sourceSha256": "bf7de26aa75dcf201e32c92adff1cef746d64bb5ebfdb347145be6e4f2a49db8",
+        "bytes": 7148416,
+        "sha256": "2ba51441edf460120d933f813880b7e64dc508ea8b3e859ce3e8ef34e326fa26",
+        "vertices": 232028,
+        "triangles": 363604,
+        "bounds": {
+          "min": [
+            -1569.5113525390625,
+            -439.8104248046875,
+            -1835.7158203125
+          ],
+          "max": [
+            1569.53125,
+            439.855224609375,
+            1835.7662353515625
+          ]
+        },
+        "normals": false
+      },
+      {
+        "id": "fy-orig-600i-explorer",
+        "name": "Origin 600i Explorer",
+        "sourceFile": "Origin 600i Explorer.ctm",
+        "sourceSha256": "8be4a637f34031c3bfd32ba32c008f18359fa6f049b19c958dfdbea6707e3d4a",
+        "bytes": 8847184,
+        "sha256": "555a7fe9a7bdb331e4a9387be6dbd6c0461ed18e6632ecc318b27192ab264b63",
+        "vertices": 267825,
+        "triangles": 469371,
+        "bounds": {
+          "min": [
+            -2607.4462890625,
+            -830.1761474609375,
+            -4579.48583984375
+          ],
+          "max": [
+            2607.388671875,
+            830.230224609375,
+            4579.53857421875
+          ]
+        },
+        "normals": false
+      },
+      {
+        "id": "fy-rsi-constellation-mk-iv-aquila",
+        "name": "RSI Constellation Aquila",
+        "sourceFile": "RSI Constellation Aquila.ctm",
+        "sourceSha256": "db9fbed2502ae74fadf5762a744e70fdca90345c0cd383e6ee3ce66d267c24c7",
+        "bytes": 12984780,
+        "sha256": "ab43c5baab1fac6a32e51f973e261ba42db17311839bef7ad2cb517134ee8b6e",
+        "vertices": 301241,
+        "triangles": 479501,
+        "bounds": {
+          "min": [
+            -1324.814453125,
+            -372.2695617675781,
+            -2826.852294921875
+          ],
+          "max": [
+            1324.9278564453125,
+            951.5104370117188,
+            3263.30859375
+          ]
+        },
+        "normals": true
+      },
+      {
+        "id": "fy-tmbl-cyclone",
+        "name": "Tumbril Cyclone",
+        "sourceFile": "Tumbril Cyclone.ctm",
+        "sourceSha256": "dfda1284dbbe497d84c8e0c8669797f8c2fa769db7a4ec294ae4c6ba72c89b8e",
+        "bytes": 3659812,
+        "sha256": "a0675d3afc945334ec94ce1c3fa1b836c99afb86005533866a6419eb8ae38eaa",
+        "vertices": 80094,
+        "triangles": 144714,
+        "bounds": {
+          "min": [
+            -187.8406982421875,
+            -0.09440000355243683,
+            -284.4805908203125
+          ],
+          "max": [
+            187.82704162597656,
+            230.85496520996094,
+            283.22845458984375
+          ]
+        },
+        "normals": true
+      }
+    ],
+    "failures": [],
+    "receipt": "b7bf2435-d660-4c71-a396-8d3bec4e6468",
+    "red": "7668a683-6629-40f3-abd0-ea35631affce",
+    "nativePass": 2,
+    "totalBytes": 127415012
+  },
+  "stage": {
+    "receipt": "b14e56f4-80cf-44ba-b77e-b19efc539757",
+    "nativePass": 10,
+    "browserPass": 16,
+    "browserFail": 0,
+    "automaticModelRequests": 0,
+    "automaticApiCalls": 0,
+    "source": "actual official GLB meshes served from isolated private local stage"
+  },
+  "priorPilot": {
+    "receipt": "598e89e7-117a-4a6b-b3c6-85cd22dfc57e",
+    "browserPass": 6,
+    "nativePass": 6,
+    "rendererBundleSha256": "08e1b13806039a56e670f11d162ddc5b3267c5207573a121c6d662af7625af72"
+  },
+  "preflight": {
+    "receipt": "a596f062-5cb8-4379-8e63-6a71d8aec311",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Actual CIG geometry rendered in Chromium; screenshots and visual fidelity review not captured.",
+    "No production deployment, billing change, or server rendering.",
+    "Declared production URL unverified.",
+    "Geometry only; no textures or ship interiors.",
+    "Stage is not the Git source and not publicly distributed."
+  ],
+  "billing": "FREE_ONLY",
+  "reconstruction": {
+    "status": "PASS",
+    "firstFailure": "decoder hash mismatch from text normalization",
+    "correctiveAction": "exact raw bytes; vendored .gitattributes -text; Git object hashes matched both sources",
+    "reconstructionReceipt": "74e756e2-16da-44e8-9131-1945d0d8bece",
+    "glbBytes": 127415012,
+    "stage": "release-stage-v2",
+    "finalSuite": {
+      "native": 293,
+      "catalog": 4,
+      "demand": 28,
+      "resilience": 7,
+      "visual": 38,
+      "browser": 31,
+      "ship3d": 6,
+      "fankit": 16,
+      "total": 423,
+      "failed": 0,
+      "initialModules": 7,
+      "initialJsBytes": 63652
+    },
+    "production": {
+      "deployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+      "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+      "unchanged": true
+    }
+  }
+}

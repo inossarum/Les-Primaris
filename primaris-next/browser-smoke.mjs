@@ -7,7 +7,8 @@ import {spawn} from "node:child_process";
 import assert from "node:assert/strict";
 import {setTimeout as sleep} from "node:timers/promises";
 import {NAV} from "./public/model.mjs";
-const root=resolve("public");
+import {makeGlb} from "./ship-3d-fixture.mjs";
+const root=resolve(process.env.PRIMARIS_STATIC_ROOT||"public");
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".ico":"image/x-icon"};
 const headers=Object.fromEntries((await readFile(join(root,"_headers"),"utf8")).split("\n").filter(l=>/^  [\w-]+:/.test(l)).map(l=>{const i=l.indexOf(":");return [l.slice(2,i),l.slice(i+1).trim()];}));
 const missing=new Set();const requests=[];const faults=new Map();const injected=[];
@@ -45,7 +46,32 @@ try{
  await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--visual-only")){
+ if(process.argv.includes("--fankit-only")){
+ const assets=()=>requests.filter(x=>x.path.endsWith(".glb"));
+ const cases=JSON.parse(await readFile(join(root,"fankit-models","manifest.json"),"utf8")).entries;
+ await check("Fankit assets not requested at home or fleet listing",async()=>{await go("flottes");await ready("flottes");assert.equal(assets().length,0);});
+ for(const item of cases){await check("official model "+item.id,async()=>{
+  await go("flottes");await ready("flottes");await evaluate("(()=>{const q=document.querySelector('#query');q.value="+JSON.stringify(item.query)+";q.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  const sel='button[data-action=ship][data-id="'+item.id+'"]';await probe(()=>evaluate("!!document.querySelector("+JSON.stringify(sel)+")"));
+  const before=assets().length;await evaluate("document.querySelector("+JSON.stringify(sel)+").click()");assert.equal(assets().length,before);
+  await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
+  await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)>0'),30000);
+  assert.equal(assets().length,before+1);assert.equal(assets().at(-1).path,"/fankit-models/"+item.id+".glb");
+  assert.equal(Number(await evaluate('document.querySelector("#detail canvas").dataset.triangles')),item.triangles);
+  assert.ok(await evaluate('document.querySelector("#detail [data-ship3d-panel]").textContent.includes("Cloud Imperium Rights")'));
+  await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));
+ });}
+ await check("no API requests or missing assets",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--ship3d-only")){
+ const viewerRequests=()=>requests.filter(x=>x.path.includes("ship-3d")||x.path.includes("ship-viewer"));
+ await check("no 3D download before explicit use",async()=>{await go("flottes");await ready("flottes");await evaluate('document.querySelector("button[data-action=ship]").click()');assert.ok(await evaluate('document.querySelector("#detail").open'));assert.equal(viewerRequests().length,0);});
+ await check("ship detail exposes local viewer without claiming official model",async()=>{assert.ok(await evaluate('!!document.querySelector("#detail button[data-ship3d-open]")'));await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');await probe(()=>evaluate('!!document.querySelector("#detail input[type=file]")'));assert.ok(await evaluate('document.querySelector("#detail [data-ship3d-panel]").textContent.includes("local")'));assert.equal(requests.filter(x=>x.path.includes("ship-viewer.bundle")).length,0);});
+ const select=async(buffer)=>evaluate("(()=>{const input=document.querySelector('#detail input[type=file]');const dt=new DataTransfer();dt.items.add(new File([new Uint8Array("+JSON.stringify([...new Uint8Array(buffer)])+")],'fixture.glb'));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));})()");
+ await check("invalid file fails without renderer or upload",async()=>{await select(new ArrayBuffer(32));await probe(()=>evaluate('document.querySelector("[data-ship3d-status]")?.textContent.includes("refusé")'));assert.equal(requests.filter(x=>x.path.includes("ship-viewer.bundle")).length,0);});
+ await check("local GLB creates actual WebGL draw and keyboard controls",async()=>{await select(makeGlb());await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)>0'),20000);assert.equal(requests.filter(x=>x.path.includes("ship-viewer.bundle")).length,1);const before=await evaluate('document.querySelector("#detail canvas").dataset.orbit');await evaluate('document.querySelector("[data-ship3d-turn]").click()');assert.notEqual(await evaluate('document.querySelector("#detail canvas").dataset.orbit'),before);});
+ await check("closing dialog removes renderer and no private API called",async()=>{await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);});
+ await check("no exceptions and missing assets",()=>{assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--visual-only")){
  await call("Accessibility.enable");
  for(const [width,height] of [[1440,900],[390,844],[320,740]]){
   await call("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
