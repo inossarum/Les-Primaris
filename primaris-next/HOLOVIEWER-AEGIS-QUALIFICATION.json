@@ -1,0 +1,787 @@
+{
+  "release": "R27.6-AEGIS",
+  "baseCommit": "2b1110675a288dcb26e054f097544e1b9053c474",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Exact public URLs resolved from the source hyperlink references. Shared reference labels are not separately rendered or independently verified geometry."
+  },
+  "converter": {
+    "file": "holoviewer-lod.mjs",
+    "blob": "bb81eab3f0e935fd0f4eb9ab92cadd5332bec4e1",
+    "meshoptimizer": "0.25.0",
+    "policyUnchanged": true
+  },
+  "metrics": {
+    "sourceTriangles": 4971378,
+    "triangles": 1064516,
+    "sourceGeometryBytes": 109334112,
+    "glbBytes": 24259720,
+    "triangleReductionPercent": 78.58710401824203,
+    "geometryByteReductionPercent": 77.81138973351702,
+    "minSilhouetteIoU": 0.9857524487978628,
+    "maxBoundsDrift": 0.0008429840072872192,
+    "newDistinctRendered": 12,
+    "sharedLinkAliasesNotRendered": 2,
+    "totalDistinctLocalRendered": 37,
+    "releaseAssets": 14,
+    "inventoryReferences": 232,
+    "catalog": 251
+  },
+  "models": [
+    {
+      "id": "fy-aegs-avenger-stalker",
+      "url": "https://robertsspaceindustries.com/media/ct7eey0jlo7yzr/source/AEGIS-Avenger.ctm",
+      "group": 7,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "42f3729aa758fda35a160be879d92bf552c56b1cccdc6d804fdf41cfa08d0605",
+      "sourceBytes": 1131989,
+      "glbSha256": "e24d17788f764bbb01de0bb532efe45ea43ca952bf548a32eed1e825f9e050b1",
+      "glbBytes": 1648892,
+      "vertices": 38706,
+      "triangles": 59914,
+      "bounds": {
+        "min": [
+          -69.9749984741211,
+          -24.63983917236328,
+          -95.2515640258789
+        ],
+        "max": [
+          69.96968078613281,
+          24.683626174926758,
+          95.25555419921875
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 232122,
+      "sourceVertices": 131210,
+      "sourceGeometryBytes": 5934504,
+      "sourceBounds": {
+        "min": [
+          -69.9749984741211,
+          -24.684375762939453,
+          -95.2515640258789
+        ],
+        "max": [
+          69.96968078613281,
+          24.683626174926758,
+          95.25555419921875
+        ]
+      },
+      "sourceDegenerate": 266,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1648892,
+      "silhouette": [
+        0.9995460735360872,
+        0.9994972347913524,
+        0.9987649238369699
+      ],
+      "boundsDrift": 0.00023377914164629133,
+      "relativeError": 0.0003971322439610958,
+      "removedDegenerate": 266,
+      "reduction": 0.7221516743438037,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-avenger-titan",
+      "url": "https://robertsspaceindustries.com/media/pr95737pl0obdr/source/AEGIS_AVENGER_TITAN.ctm",
+      "group": 8,
+      "aliases": [
+        "fy-aegs-avenger-titan-renegade"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "04966003e204aa49185079006301d3df1fd13791985dc37a67a734115366418f",
+      "sourceBytes": 1076767,
+      "glbSha256": "eadd82f34291e138fe81521f9a0bb0f23d0ea7d87aedb8bc85b1e81314b0cb24",
+      "glbBytes": 1638516,
+      "vertices": 38375,
+      "triangles": 59712,
+      "bounds": {
+        "min": [
+          -699.74951171875,
+          -269.0089111328125,
+          -975.89892578125
+        ],
+        "max": [
+          699.783203125,
+          270.1955261230469,
+          974.8951416015625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 316241,
+      "sourceVertices": 182992,
+      "sourceGeometryBytes": 8186700,
+      "sourceBounds": {
+        "min": [
+          -699.74951171875,
+          -270.1709899902344,
+          -975.89892578125
+        ],
+        "max": [
+          699.783203125,
+          270.1955261230469,
+          975.9204711914062
+        ]
+      },
+      "sourceDegenerate": 323,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1638516,
+      "silhouette": [
+        0.9857524487978628,
+        0.9982431482782853,
+        0.9932744850777637
+      ],
+      "boundsDrift": 0.0005953823695083173,
+      "relativeError": 0.001006434322334826,
+      "removedDegenerate": 323,
+      "reduction": 0.7998563523764154,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-avenger-warlock",
+      "url": "https://robertsspaceindustries.com/media/a03drsgan2lp7r/source/AEGIS_AVENGER_WARLOCK.ctm",
+      "group": 9,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "48346cb7b59f2c2e40c4444d9c000d41edfba42730b638ad197fd3577c91cd76",
+      "sourceBytes": 874490,
+      "glbSha256": "a76380d7f90db71c99373f0dec14441e083e6e55bf5cb68833715da080582dc7",
+      "glbBytes": 1641516,
+      "vertices": 38401,
+      "triangles": 59910,
+      "bounds": {
+        "min": [
+          -699.74951171875,
+          -269.6168212890625,
+          -975.8989868164062
+        ],
+        "max": [
+          699.782470703125,
+          269.5396423339844,
+          974.88671875
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 261827,
+      "sourceVertices": 147729,
+      "sourceGeometryBytes": 6687420,
+      "sourceBounds": {
+        "min": [
+          -699.74951171875,
+          -270.1711120605469,
+          -975.8989868164062
+        ],
+        "max": [
+          699.782470703125,
+          270.173095703125,
+          975.9160766601562
+        ]
+      },
+      "sourceDegenerate": 3393,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1641516,
+      "silhouette": [
+        0.9879464285714286,
+        0.9987697715289983,
+        0.9953723180479596
+      ],
+      "boundsDrift": 0.0005273849605006958,
+      "relativeError": 0.0008602882735431194,
+      "removedDegenerate": 3393,
+      "reduction": 0.754536727168325,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-eclipse",
+      "url": "https://robertsspaceindustries.com/media/pj30vwd8f32r5r/source/AEGIS_ECLIPSE_ROTATED3.ctm",
+      "group": 10,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "e2e7f03a4c1dac79190138a111105436173f75df726fa103703411806093f92e",
+      "sourceBytes": 873884,
+      "glbSha256": "318368ea16e81632c108741a6a5880aa8304417600c751614c248da18c9aa12e",
+      "glbBytes": 1163760,
+      "vertices": 37081,
+      "triangles": 59829,
+      "bounds": {
+        "min": [
+          -1845.948486328125,
+          -198.45269775390625,
+          -1024.9364013671875
+        ],
+        "max": [
+          1845.7794189453125,
+          198.32920837402344,
+          1024.87158203125
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 320422,
+      "sourceVertices": 174315,
+      "sourceGeometryBytes": 5936844,
+      "sourceBounds": {
+        "min": [
+          -1845.948486328125,
+          -198.45269775390625,
+          -1024.9364013671875
+        ],
+        "max": [
+          1845.916015625,
+          198.4658203125,
+          1024.87158203125
+        ]
+      },
+      "sourceDegenerate": 427,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1163760,
+      "silhouette": [
+        0.9981549815498155,
+        0.9987849331713244,
+        0.9981532779316713
+      ],
+      "boundsDrift": 0.00003700350822850894,
+      "relativeError": 0.00035582264536060393,
+      "removedDegenerate": 427,
+      "reduction": 0.8039766583053218,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "gladius",
+      "url": "https://robertsspaceindustries.com/media/oibvdxxco2narr/source/AEGIS-Gladius2.ctm",
+      "group": 11,
+      "aliases": [
+        "fy-aegs-gladius-pirate-edition"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ef7cde675e1a99c7e3ec23300963d7afb0f3e1471f3709a4a12c99373d311e2d",
+      "sourceBytes": 2198586,
+      "glbSha256": "fc208969730f6cd71bf8e06cc589a71119cfd5d44cc948f3ab0dc23bbe094880",
+      "glbBytes": 1600628,
+      "vertices": 36738,
+      "triangles": 59828,
+      "bounds": {
+        "min": [
+          -847.3472290039062,
+          -280.7256164550781,
+          -987.5572509765625
+        ],
+        "max": [
+          847.6829833984375,
+          280.2870788574219,
+          987.5797729492188
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 417696,
+      "sourceVertices": 221470,
+      "sourceGeometryBytes": 10327632,
+      "sourceBounds": {
+        "min": [
+          -847.7012329101562,
+          -280.7256164550781,
+          -987.5572509765625
+        ],
+        "max": [
+          847.6829833984375,
+          280.7000732421875,
+          987.5797729492188
+        ]
+      },
+      "sourceDegenerate": 1281,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1600628,
+      "silhouette": [
+        0.9909465020576131,
+        0.9964515038864481,
+        0.9976190476190476
+      ],
+      "boundsDrift": 0.00020909657394035255,
+      "relativeError": 0.0004139568191021681,
+      "removedDegenerate": 1281,
+      "reduction": 0.8450150044075931,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-gladius-valiant",
+      "url": "https://robertsspaceindustries.com/media/3hlkgpwpgsnzcr/source/AEGIS_GLADIUS_VALIANT.ctm",
+      "group": 12,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "9c0d2f4f18780fe9f0edcf343b9961908878813e18c169a65b4f993cf9e8b5a9",
+      "sourceBytes": 1183230,
+      "glbSha256": "831090a02217202832624e71b4fc4bd91f57a14e3ae6e3c6e6d1afa4ce945c73",
+      "glbBytes": 1653724,
+      "vertices": 38866,
+      "triangles": 59997,
+      "bounds": {
+        "min": [
+          -867.7109985351562,
+          -256.3284912109375,
+          -1043.79150390625
+        ],
+        "max": [
+          867.708984375,
+          256.2427978515625,
+          1043.8255615234375
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 347146,
+      "sourceVertices": 190924,
+      "sourceGeometryBytes": 8747928,
+      "sourceBounds": {
+        "min": [
+          -867.7109985351562,
+          -256.3284912109375,
+          -1043.79150390625
+        ],
+        "max": [
+          867.708984375,
+          256.3133239746094,
+          1043.8255615234375
+        ]
+      },
+      "sourceDegenerate": 791,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1653724,
+      "silhouette": [
+        0.9944237918215614,
+        0.9996239187664535,
+        0.9967391304347826
+      ],
+      "boundsDrift": 0.00003378307459484138,
+      "relativeError": 0.00034526654053479433,
+      "removedDegenerate": 791,
+      "reduction": 0.8109582063318308,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-redeemer",
+      "url": "https://media.robertsspaceindustries.com/bllb5imymjgi5/source.ctm",
+      "group": 19,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "684497de820cd2c93560981a37d115c6f408905b009d8dc30be95a5aaabed7cc",
+      "sourceBytes": 4120759,
+      "glbSha256": "19325cf649a9144f80b8915531cf4175a8f851a4d94c829f4db4b465dfbc4116",
+      "glbBytes": 1304504,
+      "vertices": 48642,
+      "triangles": 59997,
+      "bounds": {
+        "min": [
+          -1172.349853515625,
+          -382.7992858886719,
+          -2662.410400390625
+        ],
+        "max": [
+          1175.7686767578125,
+          947.8881225585938,
+          2405.204833984375
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 946727,
+      "sourceVertices": 552368,
+      "sourceGeometryBytes": 17989140,
+      "sourceBounds": {
+        "min": [
+          -1172.349853515625,
+          -383.19659423828125,
+          -2663.602294921875
+        ],
+        "max": [
+          1175.7686767578125,
+          948.2854614257812,
+          2405.4697265625
+        ]
+      },
+      "sourceDegenerate": 1974,
+      "removedCandidateDegenerate": 2,
+      "target": 60000,
+      "bytes": 1304504,
+      "silhouette": [
+        0.9892109160143855,
+        0.9942196531791907,
+        0.9898746383799422
+      ],
+      "boundsDrift": 0.00023513071548369476,
+      "relativeError": 0.0014456664212048054,
+      "removedDegenerate": 1974,
+      "reduction": 0.9274838041173731,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-retaliator",
+      "url": "https://robertsspaceindustries.com/media/h3h448c01rik3r/source/AEGIS-Retaliator.ctm",
+      "group": 20,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "fe3accd72aeb173ca42526907181e629bd1892c2cd6c495cb3e3d0ba1248af6d",
+      "sourceBytes": 1895844,
+      "glbSha256": "78e1393974565a98e86076f70025b5f979b67fc48291e1b9402b83a40198e428",
+      "glbBytes": 4126420,
+      "vertices": 117060,
+      "triangles": 226739,
+      "bounds": {
+        "min": [
+          -2123.734130859375,
+          -612.7821655273438,
+          -3483.40625
+        ],
+        "max": [
+          2124.341064453125,
+          611.8633422851562,
+          3483.671142578125
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 608013,
+      "sourceVertices": 246141,
+      "sourceGeometryBytes": 10249848,
+      "sourceBounds": {
+        "min": [
+          -2124.3125,
+          -613.0714111328125,
+          -3483.40625
+        ],
+        "max": [
+          2124.341064453125,
+          613.0202026367188,
+          3483.671142578125
+        ]
+      },
+      "sourceDegenerate": 17,
+      "removedCandidateDegenerate": 0,
+      "target": 240000,
+      "bytes": 4126420,
+      "silhouette": [
+        0.9871794871794872,
+        0.9978218780251694,
+        0.9978525411596277
+      ],
+      "boundsDrift": 0.0001660467203643924,
+      "relativeError": 0.00027295603649690747,
+      "removedDegenerate": 17,
+      "reduction": 0.5974164690051988,
+      "rejectedAttempts": [
+        {
+          "target": 60000,
+          "triangles": 87050,
+          "silhouette": [
+            0.8502024291497976,
+            0.9354606525911708,
+            0.9386590584878745
+          ],
+          "boundsDrift": 0.006596279116740078,
+          "relativeError": 0.0049791778437793255,
+          "reduction": 0.842057365143366
+        },
+        {
+          "target": 120000,
+          "triangles": 119441,
+          "silhouette": [
+            0.9629130141604855,
+            0.991781484167271,
+            0.9914101646385111
+          ],
+          "boundsDrift": 0.0004151430824431691,
+          "relativeError": 0.0010985516710206866,
+          "reduction": 0.7828080962761594
+        }
+      ]
+    },
+    {
+      "id": "fy-aegs-sabre-comet",
+      "url": "https://robertsspaceindustries.com/media/00pzvgs3qq7pnr/source/9-AEGIS-Sabre-Comet.ctm",
+      "group": 22,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "10bb9a410f6eb01f47e24c896c8852622afa0b4c7f35b1d179e9fd823b391ac7",
+      "sourceBytes": 3087370,
+      "glbSha256": "5e396ce6dee880d8bd441379352f18c8d0dd3da64d7b83530d7a27c014cb1608",
+      "glbBytes": 1688412,
+      "vertices": 40524,
+      "triangles": 59571,
+      "bounds": {
+        "min": [
+          -1168.1304931640625,
+          -216.03140258789062,
+          -1193.9429931640625
+        ],
+        "max": [
+          1168.5941162109375,
+          216.00656127929688,
+          1194.047607421875
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 621882,
+      "sourceVertices": 342587,
+      "sourceGeometryBytes": 15684672,
+      "sourceBounds": {
+        "min": [
+          -1169.072021484375,
+          -216.03140258789062,
+          -1194.028564453125
+        ],
+        "max": [
+          1169.107666015625,
+          216.00656127929688,
+          1194.047607421875
+        ]
+      },
+      "sourceDegenerate": 2123,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1688412,
+      "silhouette": [
+        1,
+        0.9958984066887522,
+        0.9971014492753624
+      ],
+      "boundsDrift": 0.00039426226491479885,
+      "relativeError": 0.0008278885507024825,
+      "removedDegenerate": 2123,
+      "reduction": 0.8923527377556891,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-sabre-firebird",
+      "url": "https://media.robertsspaceindustries.com/3alow35h5klq4/source.ctm",
+      "group": 23,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "c1bc910c3901f0c7550c5023dbe35781139fb112aea692db12c6d8ad2afc875b",
+      "sourceBytes": 1480365,
+      "glbSha256": "7891b781ade7acfa3d71982be48475ab9b3636546b0461437d528867096d192e",
+      "glbBytes": 1677860,
+      "vertices": 40230,
+      "triangles": 59280,
+      "bounds": {
+        "min": [
+          -997.2581176757812,
+          -148.2895965576172,
+          -1180.849365234375
+        ],
+        "max": [
+          997.1232299804688,
+          147.26864624023438,
+          1178.823486328125
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 295099,
+      "sourceVertices": 159684,
+      "sourceGeometryBytes": 7373604,
+      "sourceBounds": {
+        "min": [
+          -997.2581176757812,
+          -148.2895965576172,
+          -1180.849365234375
+        ],
+        "max": [
+          997.2891845703125,
+          148.2640838623047,
+          1180.8143310546875
+        ]
+      },
+      "sourceDegenerate": 216,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1677860,
+      "silhouette": [
+        0.998019801980198,
+        0.9985850725150336,
+        0.992503748125937
+      ],
+      "boundsDrift": 0.0008429840072872192,
+      "relativeError": 0.0005032902117818594,
+      "removedDegenerate": 216,
+      "reduction": 0.7724504868989439,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-sabre-peregrine",
+      "url": "https://media.robertsspaceindustries.com/7dvlji7ppe2s4/source.ctm",
+      "group": 24,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "3d875774e1ca255c70a0cd1246afaeaabffb67ec2eab1a560a421b8f9c24666f",
+      "sourceBytes": 787474,
+      "glbSha256": "5023f6e73260214765589da488d0886877398a368ea1e73491da0b39c16e95f5",
+      "glbBytes": 1558072,
+      "vertices": 34886,
+      "triangles": 59986,
+      "bounds": {
+        "min": [
+          -997.294189453125,
+          -148.6551971435547,
+          -1181.03125
+        ],
+        "max": [
+          997.2313842773438,
+          148.31863403320312,
+          1180.9659423828125
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 151695,
+      "sourceVertices": 82486,
+      "sourceGeometryBytes": 3800004,
+      "sourceBounds": {
+        "min": [
+          -997.4611206054688,
+          -148.6551971435547,
+          -1181.03125
+        ],
+        "max": [
+          997.3982543945312,
+          148.6524658203125,
+          1180.9659423828125
+        ]
+      },
+      "sourceDegenerate": 155,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1558072,
+      "silhouette": [
+        1,
+        0.9988847583643122,
+        0.9962006079027356
+      ],
+      "boundsDrift": 0.00014133454018740865,
+      "relativeError": 0.00018310248560737818,
+      "removedDegenerate": 155,
+      "reduction": 0.5899814842300166,
+      "rejectedAttempts": []
+    },
+    {
+      "id": "fy-aegs-sabre-raven",
+      "url": "https://robertsspaceindustries.com/media/t6ohbfjwlj9mfr/source/AEGIS_RAVEN-2.ctm",
+      "group": 25,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "3374c10dcfe0240b2fd68fd0b500db4d5194e0cc9dc490316233e0446e9f82f5",
+      "sourceBytes": 1922797,
+      "glbSha256": "47a5e367852e2b2089ed030005d4212c158dfc5b78b52ea346e3c5ecac12ee34",
+      "glbBytes": 4557416,
+      "vertices": 139962,
+      "triangles": 239753,
+      "bounds": {
+        "min": [
+          -980.4234008789062,
+          -345.672119140625,
+          -1178.8397216796875
+        ],
+        "max": [
+          980.4498901367188,
+          345.6748046875,
+          1178.8323974609375
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 452508,
+      "sourceVertices": 248810,
+      "sourceGeometryBytes": 8415816,
+      "sourceBounds": {
+        "min": [
+          -980.4234008789062,
+          -345.672119140625,
+          -1178.8397216796875
+        ],
+        "max": [
+          980.4498901367188,
+          345.6748046875,
+          1178.8323974609375
+        ]
+      },
+      "sourceDegenerate": 1044,
+      "removedCandidateDegenerate": 4,
+      "target": 240000,
+      "bytes": 4557416,
+      "silhouette": [
+        1,
+        0.9996112730806609,
+        1
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.00008839958172757179,
+      "removedDegenerate": 1044,
+      "reduction": 0.4584700996314558,
+      "rejectedAttempts": [
+        {
+          "target": 60000,
+          "triangles": 58881,
+          "silhouette": [
+            0.9931840311587147,
+            0.9963156874151639,
+            0.9968968192397207
+          ],
+          "boundsDrift": 0.16575815759770737,
+          "relativeError": 0.0006342899287119508,
+          "reduction": 0.8574588607925839
+        },
+        {
+          "target": 120000,
+          "triangles": 118211,
+          "silhouette": [
+            0.9990234375,
+            0.9986402486402487,
+            1
+          ],
+          "boundsDrift": 0.16575815759770737,
+          "relativeError": 0.00021574868878815323,
+          "reduction": 0.7228879528734944
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "privateFolderRef": "TEMP/primaris-holoviewer-r276-aegis",
+    "sourceAndOutput": "<catalogId>.ctm and <catalogId>.glb",
+    "manifest": "manifest.json",
+    "procedure": "Reuse R27.5 FANKIT-3D-RUNBOOK.md. Obtain only permitted source via exact recorded URL, verify source SHA256, call qualifyCtmLod, write to fresh private destination, compare GLB SHA256. Use existing browser-smoke.mjs --holoviewer-local-only with PRIMARIS_LOCAL_HOLOVIEWER_PACK and original Carrack reference. No public binary assets.",
+    "rateLimit": "Sequential 1500 ms delay; stop on HTTP 401/403/429 or 5xx; no retry."
+  },
+  "tests": {
+    "batch": "69da0078-3f86-4a31-948c-004adc57cf1b",
+    "browser": "24567ddb-410d-4a3b-9dbb-1dd82df054e3",
+    "browserPass": 17,
+    "browserFail": 0,
+    "integrityAndNative": "2a545365-382d-4f66-9102-e87679a22b72",
+    "nativePass": 7,
+    "nativeFail": 0,
+    "sourceAndOutputDigestPairsVerified": 12,
+    "manifestReadback": "d74eb895-412d-4641-bdd1-184dcd6cc7ee",
+    "fullRegression": "Not rerun because no production code changed; prior R27.5 baseline 470 PASS."
+  },
+  "preflight": {
+    "receipt": "e0084eac-638b-41bf-8638-89f195c8accd",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "fa89b3df-4b3e-4ea6-b9af-75ef67c73b37",
+    "memory": "404 at attempted manifest path",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Private technical QA only. No rights determination for redistribution outside Fankit.",
+    "No matched visual comparison or physical mobile GPU qualification.",
+    "Shared source links not treated as distinct models.",
+    "No production deployment."
+  ],
+  "production": {
+    "deployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "unchanged": true
+  },
+  "billing": "FREE_ONLY"
+}
