@@ -1,0 +1,452 @@
+{
+  "release": "R27.11-DRAKE",
+  "baseCommit": "afa340ebe0e14691d10435b5817d84b2dae222a6",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Exact public RSI media reference URLs; no redistribution license established. Already qualified Cutlass Black and Kraken excluded."
+  },
+  "metrics": {
+    "sourceTriangles": 10645351,
+    "triangles": 1069698,
+    "sourceGeometryBytes": 256734024,
+    "glbBytes": 29511480,
+    "triangleReductionPercent": 89.95150089461588,
+    "minimumSilhouetteIoU": 0.9781931464174455,
+    "maxBoundsDrift": 0.003232968056099756,
+    "newCatalogEntries": 17,
+    "uniqueGlbDigestsInLot": 17,
+    "cumulativeLocalRenderedReported": 113
+  },
+  "models": [
+    {
+      "id": "fy-drak-buccaneer",
+      "url": "https://robertsspaceindustries.com/media/3ibgatzkhr8lxr/source/DRAKE_Buccaneer-1.ctm",
+      "group": 95,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "3a214eb34d35e8163f279eeb8582c47e296c0720e8bcd412a7c5a21572007fb5",
+      "sourceBytes": 804987,
+      "glbSha256": "316cce6f2084e4897424de6a9d5866a5e54342d1e65c5618614c27d3c5965093",
+      "glbBytes": 1288652,
+      "sourceTriangles": 267284,
+      "triangles": 57616,
+      "sourceGeometryBytes": 5078592,
+      "silhouette": [
+        0.9832775919732442,
+        0.9811061490896599,
+        0.9934867564046895
+      ],
+      "boundsDrift": 0.0004472888490241471,
+      "relativeError": 0.001826315768994391,
+      "target": 60000,
+      "reduction": 0.7462580179703351
+    },
+    {
+      "id": "fy-drak-caterpillar",
+      "url": "https://robertsspaceindustries.com/media/lcpg319apivogr/source/DRAKE-Caterpillar.ctm",
+      "group": 96,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ceb70713dd58caf11e206a9be464e95c7a886c1fc6e496f30ac9bf24e76bc2b4",
+      "sourceBytes": 1439462,
+      "glbSha256": "a5c5537742acc7d53568c790131151484f7446f57bbfe9b99be396149d4cd3ec",
+      "glbBytes": 1897084,
+      "sourceTriangles": 243274,
+      "triangles": 59693,
+      "sourceGeometryBytes": 7090368,
+      "silhouette": [
+        0.9904240766073872,
+        0.9983136593591906,
+        0.9947368421052631
+      ],
+      "boundsDrift": 0.00007825734718535064,
+      "relativeError": 0.0005320376949384809,
+      "target": 60000,
+      "reduction": 0.7324420960943071
+    },
+    {
+      "id": "fy-drak-clipper",
+      "url": "https://media.robertsspaceindustries.com/ehmrf2bwa8343/source.ctm",
+      "group": 97,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "f5674f2d81ceb3dabfc79b1914c856a2db8e74d3d9b94f81faacd2ea762a4278",
+      "sourceBytes": 4333399,
+      "glbSha256": "eb31eea90a963601ba7d5a8f9d4ad74045a298ff917153a78a372a28b792025a",
+      "glbBytes": 1669592,
+      "sourceTriangles": 886795,
+      "triangles": 59439,
+      "sourceGeometryBytes": 22072404,
+      "silhouette": [
+        0.991218441273326,
+        0.9901164842922697,
+        0.9952554744525547
+      ],
+      "boundsDrift": 0.0006726502424486462,
+      "relativeError": 0.0010356593411415815,
+      "target": 60000,
+      "reduction": 0.9243583979343618
+    },
+    {
+      "id": "fy-drak-corsair",
+      "url": "https://media.robertsspaceindustries.com/84zd04oj05btt/source.ctm",
+      "group": 98,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "faf4094073a5495497a8e6e3a6e8c28ac470b2e452e1966cc36d1c2f99e94d9a",
+      "sourceBytes": 2871835,
+      "glbSha256": "1090c848871ef4b96356c16c388f3d0915b86135ce0dec6ea00f003984394b01",
+      "glbBytes": 1216924,
+      "sourceTriangles": 997240,
+      "triangles": 59398,
+      "sourceGeometryBytes": 18739152,
+      "silhouette": [
+        0.9781931464174455,
+        0.9906456764772986,
+        0.9923105089710729
+      ],
+      "boundsDrift": 0.003232968056099756,
+      "relativeError": 0.0018592941341921687,
+      "target": 60000,
+      "reduction": 0.9350598148731597
+    },
+    {
+      "id": "fy-drak-cutlass-blue",
+      "url": "https://media.robertsspaceindustries.com/ww8pshs4npg8i/source.ctm",
+      "group": 100,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "c5ab6b55b1a98107c02bdaabb1261a57bcbb870e77122cd69cb3681790a82614",
+      "sourceBytes": 3050955,
+      "glbSha256": "2806a82565bf7b0483b6a1f32f87b46692639bb4a8946a3712affa447137db48",
+      "glbBytes": 1799480,
+      "sourceTriangles": 599981,
+      "triangles": 59745,
+      "sourceGeometryBytes": 15308364,
+      "silhouette": [
+        0.9939137337920084,
+        0.9949121943213524,
+        0.996822033898305
+      ],
+      "boundsDrift": 0.00039768554730862897,
+      "relativeError": 0.0008631481905467808,
+      "target": 60000,
+      "reduction": 0.8824511881217353
+    },
+    {
+      "id": "fy-drak-cutlass-red",
+      "url": "https://media.robertsspaceindustries.com/f5j9gogwnbh57/source.ctm",
+      "group": 101,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "1c7a6a71f1b55fc41ac7586d7f039cea0e07bfa74d15334fd552ccd6ae9df216",
+      "sourceBytes": 1543212,
+      "glbSha256": "483238dcfa1efdf79d945bfb0db76522fe75e4d24cb00b9e4810867f7088def9",
+      "glbBytes": 1228460,
+      "sourceTriangles": 374336,
+      "triangles": 59843,
+      "sourceGeometryBytes": 7025988,
+      "silhouette": [
+        0.9975,
+        0.9968152866242038,
+        0.9970282317979198
+      ],
+      "boundsDrift": 0.00008388944792618378,
+      "relativeError": 0.0006102402694523335,
+      "target": 60000,
+      "reduction": 0.8251548394332584
+    },
+    {
+      "id": "fy-drak-cutter",
+      "url": "https://media.robertsspaceindustries.com/2pyvf2kk53lyn/source.ctm",
+      "group": 102,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "6f9428ff10e05c0b09abbd181cbe730ae8eeada3ef2a3567b3d08731fc9a04fc",
+      "sourceBytes": 4001595,
+      "glbSha256": "2c7f5f42fc6ccb6573def6c0862288c7ef998cdfe54470e068054eb60079cc43",
+      "glbBytes": 1353520,
+      "sourceTriangles": 825558,
+      "triangles": 59857,
+      "sourceGeometryBytes": 15975396,
+      "silhouette": [
+        0.9835841313269493,
+        0.9889607917776931,
+        0.9916317991631799
+      ],
+      "boundsDrift": 0.0004099446729636533,
+      "relativeError": 0.0023404634557664394,
+      "target": 60000,
+      "reduction": 0.9152747136909783
+    },
+    {
+      "id": "fy-drak-cutter-rambler",
+      "url": "https://media.robertsspaceindustries.com/0eb0gbexdlfnc/source.ctm",
+      "group": 103,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "7d559dbfaede407a99b545e07dba0d2b62ca61c4dbc42fc9f1b5326755e2a300",
+      "sourceBytes": 3954892,
+      "glbSha256": "e8d4ca1ec490f38b6e776874ffb931a18a64af779a78d50721eb210157d83caa",
+      "glbBytes": 1995920,
+      "sourceTriangles": 809069,
+      "triangles": 59901,
+      "sourceGeometryBytes": 21868212,
+      "silhouette": [
+        0.986714466469844,
+        0.9893775624301155,
+        0.9933449074074074
+      ],
+      "boundsDrift": 0.0004247893409646366,
+      "relativeError": 0.002481493167579174,
+      "target": 60000,
+      "reduction": 0.9087296208761833
+    },
+    {
+      "id": "fy-drak-cutter-scout",
+      "url": "https://media.robertsspaceindustries.com/7orvmsokx5aqy/source.ctm",
+      "group": 104,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "462bcf0ba5531e44b6be5a8433ff80e81e090131e0aef946098feb2a852bae78",
+      "sourceBytes": 4563736,
+      "glbSha256": "3e1c63687871e38e1cd4790073ac975a79b424731093a95ea10596173f085e49",
+      "glbBytes": 1987164,
+      "sourceTriangles": 795970,
+      "triangles": 59941,
+      "sourceGeometryBytes": 21174600,
+      "silhouette": [
+        0.9874544718737354,
+        0.9914453751559437,
+        0.9875849837422406
+      ],
+      "boundsDrift": 0.0002651268782588184,
+      "relativeError": 0.0022901268675923347,
+      "target": 60000,
+      "reduction": 0.9061534102179025
+    },
+    {
+      "id": "fy-drak-dragonfly-black",
+      "url": "https://robertsspaceindustries.com/media/l4f6394uo04qor/source/DRAKE-Dragonfly.ctm",
+      "group": 105,
+      "aliases": [
+        "fy-drak-dragonfly-yellowjacket"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "e251cccdabf0b15d7eebb2788a17e7d941f2a6715c1e606b7878ad3229f0f896",
+      "sourceBytes": 2769782,
+      "glbSha256": "d17718210ca17073c79dfc8dbd36aede6ebf18fe977a44e93142d9c7ee2fe27d",
+      "glbBytes": 3852860,
+      "sourceTriangles": 540500,
+      "triangles": 118027,
+      "sourceGeometryBytes": 17007960,
+      "silhouette": [
+        0.9819067501739736,
+        0.997946611909651,
+        0.9932926829268293
+      ],
+      "boundsDrift": 0.00014769427750439446,
+      "relativeError": 0.001145077170804143,
+      "target": 120000,
+      "reduction": 0.7734672471007693
+    },
+    {
+      "id": "fy-drak-golem",
+      "url": "https://media.robertsspaceindustries.com/p7gxg2sgvs9pd/source.ctm",
+      "group": 106,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "7b8e8649d5680b6831e610b2685ebd448d2c3907bef556b151911abbb7343ed7",
+      "sourceBytes": 1262559,
+      "glbSha256": "f559e209ffbccc68e1cc09de2520c619032646b306f504b6da7569edbe51b359",
+      "glbBytes": 1477732,
+      "sourceTriangles": 323291,
+      "triangles": 59161,
+      "sourceGeometryBytes": 7907940,
+      "silhouette": [
+        0.9914197830662134,
+        0.991805314129625,
+        0.9931199521387974
+      ],
+      "boundsDrift": 0.0002028873743170122,
+      "relativeError": 0.00158192019443959,
+      "target": 60000,
+      "reduction": 0.8131331294875783
+    },
+    {
+      "id": "fy-drak-golem-ox",
+      "url": "https://media.robertsspaceindustries.com/s532r4zzmsqms/source.ctm",
+      "group": 107,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "2947a3705a860532816cb2720a320d00adda9f88b686a3816ef5cd9270fa2fdb",
+      "sourceBytes": 4667006,
+      "glbSha256": "f034de36d3b33dd7baa1276695f66b5c9d098ae17e8f35128db706fce5baa03a",
+      "glbBytes": 1624980,
+      "sourceTriangles": 945268,
+      "triangles": 59273,
+      "sourceGeometryBytes": 23960256,
+      "silhouette": [
+        0.9812020776651001,
+        0.9887810140237324,
+        0.98828125
+      ],
+      "boundsDrift": 0.00020362109549417303,
+      "relativeError": 0.002071595285087824,
+      "target": 60000,
+      "reduction": 0.9321801903952946
+    },
+    {
+      "id": "fy-drak-herald",
+      "url": "https://robertsspaceindustries.com/media/3rfns6dn3oc0zr/source/DRAKE_Herald.ctm",
+      "group": 108,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "21e7d88fa11083504dee06d7aff80de033e50681ccebea4136e7ee70b0e813cb",
+      "sourceBytes": 1397120,
+      "glbSha256": "8deb7e6beddd205a2e776fce2ae6020b5d8f65633c9e883c8e22c8c57bb8ba51",
+      "glbBytes": 1785072,
+      "sourceTriangles": 352814,
+      "triangles": 59416,
+      "sourceGeometryBytes": 9276216,
+      "silhouette": [
+        0.993104733507268,
+        0.9975838115372999,
+        0.996249665148674
+      ],
+      "boundsDrift": 0.00038748144691792336,
+      "relativeError": 0.0009134401916526258,
+      "target": 60000,
+      "reduction": 0.8075646362697894
+    },
+    {
+      "id": "fy-drak-ironclad",
+      "url": "https://media.robertsspaceindustries.com/gz94wdswc1gx4/source.ctm",
+      "group": 109,
+      "aliases": [
+        "fy-drak-ironclad-assault"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "42d4b3a51e36030e153ff55ad9af06e9dc7148341d8e67e11fe2c5782caa999d",
+      "sourceBytes": 4702907,
+      "glbSha256": "b44aef9ecba87497548d7ca203d645c7241887d73a6a1179920596b79798cb76",
+      "glbBytes": 1836736,
+      "sourceTriangles": 1034598,
+      "triangles": 59630,
+      "sourceGeometryBytes": 26174280,
+      "silhouette": [
+        0.9808602593126158,
+        0.9924496644295302,
+        0.987292817679558
+      ],
+      "boundsDrift": 0.0018628297035874005,
+      "relativeError": 0.002290125470608473,
+      "target": 60000,
+      "reduction": 0.9298266848218939
+    },
+    {
+      "id": "fy-drak-mule",
+      "url": "https://media.robertsspaceindustries.com/r39oa88712znw/source.ctm",
+      "group": 111,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ac4c582a7cbce42ca4ede2039bc53dae840282c8e123984810da5a7ea29cf867",
+      "sourceBytes": 1222570,
+      "glbSha256": "770990e9865abb11c835474ce20db7c98f06c69934c27dcef5c05b254b77aa27",
+      "glbBytes": 1333536,
+      "sourceTriangles": 401256,
+      "triangles": 59936,
+      "sourceGeometryBytes": 7734804,
+      "silhouette": [
+        0.9969129231424313,
+        0.9958370502527505,
+        0.9981261711430356
+      ],
+      "boundsDrift": 0.0003900496581380748,
+      "relativeError": 0.0017603825544938445,
+      "target": 60000,
+      "reduction": 0.8275927870958333
+    },
+    {
+      "id": "fy-drak-pitbull",
+      "url": "https://media.robertsspaceindustries.com/a7e2klipveiia/source.ctm",
+      "group": 112,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "b4c00e0a26cec63fcfba9f03db9172bf4bde5507c19b39aaadc5a5bcc4e8d3b2",
+      "sourceBytes": 1279808,
+      "glbSha256": "e2b014e165fcaed7b8317dc4cbac79300918da264f8c529a14bf8f29d454c263",
+      "glbBytes": 1581260,
+      "sourceTriangles": 243447,
+      "triangles": 59544,
+      "sourceGeometryBytes": 6041340,
+      "silhouette": [
+        0.9927140255009107,
+        0.9947463016728881,
+        0.99644128113879
+      ],
+      "boundsDrift": 0.0008417608927362745,
+      "relativeError": 0.0016553874593228102,
+      "target": 60000,
+      "reduction": 0.738260054888485
+    },
+    {
+      "id": "fy-drak-vulture",
+      "url": "https://robertsspaceindustries.com/media/8jveur81q9gsyr/source/DRAKE_VULTURE.ctm",
+      "group": 113,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ea540bcf0c1671761440ea75581838859b7955510ed7123422d4b9e51579fcea",
+      "sourceBytes": 3850533,
+      "glbSha256": "3a7b3ca54f91010c5416157e11108cf266c7449d8a0ab41f9ac8b6b9d85f384a",
+      "glbBytes": 1582508,
+      "sourceTriangles": 1004670,
+      "triangles": 59278,
+      "sourceGeometryBytes": 24298152,
+      "silhouette": [
+        0.9828147612156295,
+        0.9937973811164714,
+        0.9941388638412985
+      ],
+      "boundsDrift": 0.00032622489245269395,
+      "relativeError": 0.0015440762508660555,
+      "target": 60000,
+      "reduction": 0.9348712609913709
+    }
+  ],
+  "tests": {
+    "conversionReceipt": "f68dc15c-5d72-4e35-ad3f-82f301a1aa5b",
+    "integrityAndBrowserReceipt": "a02f2600-ed50-48ca-9450-ed180e3cc1fa",
+    "readbackReceipt": "67484593-940e-4555-b6a7-4c13d67769d4",
+    "browserPass": 22,
+    "browserFail": 0,
+    "sourceOutputPairsVerified": 17,
+    "fullRegression": "Not rerun; no production code changed"
+  },
+  "preflight": {
+    "receipt": "e4851218-1e9c-4bba-afae-c0ed3835ee71",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "aba9a5de-6262-4459-b3f6-1ef4bd9a2dbd",
+    "localCodeBase": "8c98285f8d42ab70ac621f777c95decea9bbe9f8",
+    "remoteDelta": "R27.9 and R27.10 evidence only",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "reconstruction": {
+    "privateFolderRef": "TEMP/primaris-holoviewer-r2711-drake",
+    "manifest": "manifest.json",
+    "runbook": "FANKIT-3D-RUNBOOK.md",
+    "converter": "holoviewer-lod.mjs",
+    "procedure": "Reuse permitted source bytes, verify source SHA256, run qualifyCtmLod, write fresh private GLB and verify output digest; run browser-smoke.mjs --holoviewer-local-only."
+  },
+  "limitations": [
+    "Local technical QA only. Redistribution rights outside Fankit remain unverified.",
+    "Cumulative local count based on prior reported tests; R27.8 evidence publication unresolved.",
+    "Shared link aliases not independently rendered. Dragonfly Starkitten Edition and Marauder have no link in the inventory.",
+    "No physical mobile or comparative visual fidelity certification.",
+    "No deployment."
+  ],
+  "billing": "FREE_ONLY"
+}
