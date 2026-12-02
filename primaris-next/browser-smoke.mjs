@@ -10,11 +10,12 @@ import {NAV} from "./public/model.mjs";
 const root=resolve("public");
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".ico":"image/x-icon"};
 const headers=Object.fromEntries((await readFile(join(root,"_headers"),"utf8")).split("\n").filter(l=>/^  [\w-]+:/.test(l)).map(l=>{const i=l.indexOf(":");return [l.slice(2,i),l.slice(i+1).trim()];}));
-const missing=new Set();const requests=[];
+const missing=new Set();const requests=[];const faults=new Map();const injected=[];
 const server=createServer(async(req,res)=>{
  try{
   const path=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
   requests.push({path,method:req.method});
+  const fault=faults.get(path);if(fault){injected.push({path,...fault});if(fault.delay)await sleep(fault.delay);if(fault.status){res.writeHead(fault.status,{"Cache-Control":"no-store"});return res.end("Injected test failure");}}
   if(path.startsWith("/api/")){res.writeHead(401,{"Content-Type":"application/json","Cache-Control":"no-store"});return res.end('{"error":"authentication_required"}');}
   const file=resolve(root,"."+ (path==="/"?"/index.html":path));
   if(!file.startsWith(root+sep)){res.writeHead(403);return res.end();}
@@ -44,7 +45,17 @@ try{
  await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--catalog-only")){
+ if(process.argv.includes("--resilience-only")){
+ const cold=async(id,tag)=>{await call("Page.navigate",{url:origin+"/?qa="+tag+"#/"+id});await probe(()=>evaluate("location.search==="+JSON.stringify("?qa="+tag)+"&&document.body?.dataset.route==="+JSON.stringify(id.split("?")[0])+"&&document.querySelectorAll('#navigation a').length===11"));};
+ await call("Accessibility.enable");
+ await check("cold career deep link has accessible dialog and keyboard recovery",async()=>{await cold("carrieres?secteur=Civil","career");await ready("carrieres");await evaluate('(()=>{const q=document.querySelector("#query");q.value="tresorier";q.dispatchEvent(new Event("input",{bubbles:true}));})()');await probe(()=>evaluate('!!document.querySelector(".career-job button")'));await evaluate('document.querySelector(".career-job button").focus();document.querySelector(".career-job button").click()');const ax=await call("Accessibility.getFullAXTree");const dialog=ax.nodes.find(n=>n.role?.value==="dialog"&&!n.ignored);assert.ok(dialog?.name?.value,"dialog missing accessible name");await call("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});await probe(()=>evaluate('!document.querySelector("#detail").open'));assert.ok(await evaluate('document.activeElement===document.querySelector(".career-job button")'));});
+ await check("slow atlas response cannot overwrite a newer route",async()=>{await cold("accueil","race");const before=requests.length;faults.set("/atlas-data.mjs",{delay:1200});try{await evaluate('location.hash="#/encyclopedie"');await probe(()=>requests.slice(before).some(x=>x.path==="/atlas-data.mjs"));await go("communaute");await ready("communaute");await sleep(1500);assert.equal(await evaluate('document.body.dataset.route'),"communaute");assert.ok(await evaluate('!!document.querySelector("[data-com=load]")&&!document.querySelector(".atlas-map")'));}finally{faults.delete("/atlas-data.mjs");}});
+ await check("failed trade module is isolated and explicitly recoverable",async()=>{faults.set("/trade-data.mjs",{status:503});try{await cold("encyclopedie?mode=trade","failure");await probe(()=>evaluate('!!document.querySelector("#results [role=alert]")'));assert.equal(await evaluate('!!document.querySelector("#trade-form")'),false);assert.ok(await evaluate('!!document.querySelector("#results button[data-action=reload-module]")'),"missing accessible recovery action");}finally{faults.delete("/trade-data.mjs");}});
+ await check("explicit recovery reload restores trade deep link",async()=>{const before=requests.length;await evaluate('document.querySelector("#results button[data-action=reload-module]").click()');await probe(()=>requests.slice(before).some(x=>x.path==="/trade-data.mjs"));await probe(()=>evaluate('!!document.querySelector("#trade-form")'));assert.equal(await evaluate('location.hash'),"#/encyclopedie?mode=trade");});
+ await check("cold celestial deep link renders exact system",async()=>{await cold("encyclopedie?system=STANTON","system");await probe(()=>evaluate('document.querySelector("#results .atlas-system-head h2")?.textContent==="Stanton"'));});
+ await check("failure and recovery generated no automatic API requests",()=>assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0));
+ await check("faults injected and no uncaught exceptions or missing assets",()=>{assert.ok(injected.some(x=>x.path==="/atlas-data.mjs"&&x.delay===1200));assert.ok(injected.some(x=>x.path==="/trade-data.mjs"&&x.status===503));assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--catalog-only")){
  const initial=JSON.parse(await evaluate('JSON.stringify(performance.getEntriesByType("resource").filter(x=>x.name.startsWith(location.origin)&&x.name.endsWith(".mjs")).map(x=>({path:new URL(x.name).pathname,bytes:x.encodedBodySize})))'));
  console.log("CATALOG_INITIAL "+JSON.stringify({modules:initial.length,bytes:initial.reduce((n,x)=>n+x.bytes,0),paths:initial.map(x=>x.path)}));
  await check("home defers full ship and career catalogs",()=>assert.deepEqual(requests.filter(x=>["/catalog.mjs","/careers.mjs"].includes(x.path)).map(x=>x.path),[]));
