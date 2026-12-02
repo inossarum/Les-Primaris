@@ -1,0 +1,187 @@
+{
+  "release": "R27.15-MISC-RECOVERY",
+  "baseCommit": "923e15efb86d3c0b8019ae7784a4f1458703d372",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "models": [
+    {
+      "id": "fy-misc-hull-e",
+      "url": "https://robertsspaceindustries.com/media/st2avbfbqgj5br/source/MISC-HullE.ctm",
+      "sourceSha256": "9fe7dbcc59ddd2b55681a160978118b610aa14ac7126241b23f4d70cc9fe8572",
+      "group": 155,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceBytes": 3491637,
+      "glbBytes": 6924832,
+      "glbSha256": "982b183561201a547c924a22d968c606f0c97ea71458f329061b2378acd6278b",
+      "vertices": 217604,
+      "triangles": 359397,
+      "bounds": {
+        "min": [
+          -5602.712890625,
+          -5761.52734375,
+          -17970.73046875
+        ],
+        "max": [
+          5630.552734375,
+          5458.24609375,
+          19157.8515625
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 1186455,
+      "sourceVertices": 671344,
+      "sourceGeometryBytes": 22293588,
+      "sourceBounds": {
+        "min": [
+          -5618.8251953125,
+          -5774.7099609375,
+          -17970.73046875
+        ],
+        "max": [
+          5632.017578125,
+          5472.8935546875,
+          19157.8515625
+        ]
+      },
+      "sourceDegenerate": 106,
+      "removedCandidateDegenerate": 0,
+      "target": 360000,
+      "bytes": 6924832,
+      "silhouette": [
+        0.9918663761801016,
+        0.9749362786745964,
+        0.9811743612729718
+      ],
+      "boundsDrift": 0.0004339596021722231,
+      "relativeError": 0.0007524797692894936,
+      "removedDegenerate": 106,
+      "reduction": 0.689380103373221,
+      "attempts": [
+        {
+          "target": 360000,
+          "triangles": 359397,
+          "bytes": 6924832,
+          "silhouette": [
+            0.9918663761801016,
+            0.9749362786745964,
+            0.9811743612729718
+          ],
+          "boundsDrift": 0.0004339596021722231,
+          "relativeError": 0.0007524797692894936,
+          "removedDegenerate": 106,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.689380103373221
+        }
+      ]
+    },
+    {
+      "id": "fy-misc-starlancer-tac",
+      "url": "https://media.robertsspaceindustries.com/wdzjq0i1s45md/source.ctm",
+      "sourceSha256": "850ed08f4b93bf6594a77c3fa1ef4ed98cc17684d2f7751513ab0588a55014af",
+      "group": 165,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceBytes": 4094393,
+      "glbBytes": 9464120,
+      "glbSha256": "20e45d74d5d9998795bef8343cb1d08246bb2be6e467010aece5e541a5fe3f16",
+      "vertices": 214390,
+      "triangles": 359814,
+      "bounds": {
+        "min": [
+          -26.223100662231445,
+          -8.095499992370605,
+          -41.76499938964844
+        ],
+        "max": [
+          26.223678588867188,
+          8.095653533935547,
+          41.76567840576172
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 976694,
+      "sourceVertices": 477572,
+      "sourceGeometryBytes": 23182056,
+      "sourceBounds": {
+        "min": [
+          -26.223100662231445,
+          -8.095499992370605,
+          -41.76499938964844
+        ],
+        "max": [
+          26.223678588867188,
+          8.095653533935547,
+          41.76567840576172
+        ]
+      },
+      "sourceDegenerate": 112285,
+      "removedCandidateDegenerate": 12,
+      "target": 360000,
+      "bytes": 9464120,
+      "silhouette": [
+        1,
+        0.9993841100390064,
+        0.9994612068965517
+      ],
+      "boundsDrift": 0,
+      "relativeError": 0.0001258266856893897,
+      "removedDegenerate": 112285,
+      "reduction": 0.591748031322157,
+      "attempts": [
+        {
+          "target": 360000,
+          "triangles": 359814,
+          "bytes": 9464120,
+          "silhouette": [
+            1,
+            0.9993841100390064,
+            0.9994612068965517
+          ],
+          "boundsDrift": 0,
+          "relativeError": 0.0001258266856893897,
+          "removedDegenerate": 112285,
+          "removedCandidateDegenerate": 12,
+          "reduction": 0.591748031322157
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "newCatalogEntries": 2,
+    "cumulativeLocalRenderedReported": 178,
+    "glbBytes": 16388952
+  },
+  "method": {
+    "baseModule": "holoviewer-lod.mjs",
+    "baseModuleGitBlob": "3c6560b92ad2710868569d8690ebf13884ea2e53",
+    "temporaryExactChange": {
+      "before": "[60000,120000,240000]",
+      "after": "[360000,480000,600000]"
+    },
+    "sourceFolder": "TEMP/primaris-holoviewer-r2714-misc",
+    "outputFolder": "TEMP/primaris-holoviewer-r2715-recovery",
+    "thresholdsUnchanged": true,
+    "trackedCodeUnchanged": true,
+    "networkRequestsForRecovery": 0,
+    "reconstruction": "Verify base module Git blob; copy to temporary sibling module, replace only the target array, invoke qualifyCtmLod with verified retained CTM and expected SHA256; write new private GLB, compare digest, run existing browser smoke pack."
+  },
+  "tests": {
+    "browserReceipt": "18f24c4e-f58e-4e0a-8106-3362c32877c4",
+    "browserPass": 7,
+    "browserFail": 0,
+    "integrityReceipt": "e1c26fd9-9b9f-4fa8-b338-6529a72cef4e",
+    "sourceOutputPairsVerified": 2,
+    "manifestReadback": "54f20070-c2c1-4ceb-9bbc-7c3d61778bdb"
+  },
+  "remainingRejected": [
+    "fy-anvl-liberator",
+    "fy-misc-freelancer",
+    "fy-misc-starfarer-gemini"
+  ],
+  "limitations": [
+    "Experimental recovery target list, not a change to the standard converter.",
+    "No redistribution rights established; no production deployment.",
+    "Cumulative local count includes prior reported R27.8 results with unpublished evidence."
+  ],
+  "billing": "FREE_ONLY"
+}
