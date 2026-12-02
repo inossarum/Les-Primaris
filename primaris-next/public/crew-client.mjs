@@ -1,0 +1,14 @@
+import {esc as e} from "./model.mjs";
+import {SHIP_CATALOG} from "./catalog.mjs";
+const positions={pilot:"Pilote",copilot:"Copilote",gunner:"Opérateur de tourelle",engineer:"Ingénieur",medic:"Médecin",cargo:"Fret",scout:"Éclaireur",passenger:"Passager"};
+const presence={unconfirmed:"Non confirmée",present:"Présent",absent:"Absent"};
+const opt=(v,n,s)=>'<option value="'+e(v)+'"'+(v===s?' selected':'')+'>'+e(n)+'</option>';
+const shipName=id=>SHIP_CATALOG.find(x=>x.id===id)?.name||id||"Non attribué";
+const detail=p=>e(p.crew||"Sans équipage")+' · '+e(shipName(p.modelId))+' · '+e(positions[p.position]||"Poste non attribué")+(p.seat?' · Place '+e(p.seat):'')+' · Présence : '+e(presence[p.attendance]||"Non confirmée");
+export function renderCrew(rows,operation){const now=Date.now()/1000;return '<h3>Équipages — '+e(operation.title)+'</h3><p>Places organisationnelles, non certifiées par le modèle du vaisseau. Une présence ne constitue pas une qualification officielle.</p>'+(rows.length?rows.map((p,i)=>{
+ const assign=operation.startsAt>now&&["open","closed"].includes(operation.status)&&p.status==="active";
+ const attendance=operation.startsAt<=now&&operation.status==="closed";
+ return '<article class="remote-ship"><h4>'+e(p.callsign||p.rpName||"Indicatif non renseigné")+'</h4><p>'+detail(p)+'</p>'+(assign?'<form class="member-form" data-crew-form="assign" data-index="'+i+'"><label>Équipage<input name="crew" required maxlength="40" value="'+e(p.crew||"")+'"></label><label>Vaisseau<select name="modelId" required>'+opt("","Choisir un modèle",p.modelId)+SHIP_CATALOG.map(s=>opt(s.id,s.name,p.modelId)).join("")+'</select></label><label>Poste<select name="position">'+Object.entries(positions).map(([v,n])=>opt(v,n,p.position)).join("")+'</select></label><label>Place<input name="seat" type="number" min="1" max="64" required value="'+e(p.seat||1)+'"></label><button type="submit">Attribuer le poste</button></form>':'')+(attendance?'<form class="member-form" data-crew-form="attendance" data-index="'+i+'"><label>Présence constatée<select name="attendance">'+Object.entries(presence).map(([v,n])=>opt(v,n,p.attendance)).join("")+'</select></label><button type="submit">Confirmer la présence</button></form>':'')+'</article>';
+ }).join(""):'<p>Aucun participant inscrit.</p>');}
+export function renderOwnCrew(p){return '<h3>Mon affectation</h3><p>'+(p?detail(p):'Vous n’êtes pas inscrit à cette opération.')+'</p>';}
+export function renderHistory(x){return '<h3>Mon historique personnel</h3>'+(x.truncated?'<p>100 dernières opérations.</p>':'')+(x.items.length?x.items.map(p=>'<article class="remote-ship"><h4>'+e(p.title)+'</h4><p>'+e(p.sector)+' · '+e(p.kind)+' · '+e(new Date(p.startsAt*1000).toLocaleString("fr-FR"))+'</p><p>'+detail(p)+'</p></article>').join(""):'<p>Aucune opération terminée dans votre historique.</p>');}

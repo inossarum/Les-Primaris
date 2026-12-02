@@ -17,7 +17,7 @@ export function createMemberService({db,origin,verifyIdentity}={}){
  return async function handle(request){
   if(!db?.prepare||typeof verifyIdentity!=="function"||typeof origin!=="string"||!origin.startsWith("https://"))return reply(503,{error:"not_configured"});
   try{
-   if(!request||!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment","/api/operations","/api/operations/create","/api/operations/join","/api/operations/leave","/api/operations/status","/api/operations/roster"].includes(request.path))return reply(404,{error:"not_found"});
+   if(!request||!["/api/me","/api/hangar","/api/admin/members","/api/admin/invitations","/api/admin/invitations/revoke","/api/recruitment","/api/operations","/api/operations/create","/api/operations/join","/api/operations/leave","/api/operations/status","/api/operations/roster","/api/operations/crew","/api/operations/my-crew","/api/operations/assign","/api/operations/attendance","/api/operations/history"].includes(request.path))return reply(404,{error:"not_found"});
    const method=request.method;
    if(!["GET","PUT","DELETE"].includes(method)||request.path!=="/api/hangar"&&method==="DELETE")return reply(405,{error:"method_not_allowed"});
    if(method!=="GET"&&request.origin!==origin)return reply(403,{error:"origin_denied"});

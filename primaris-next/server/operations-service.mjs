@@ -1,3 +1,4 @@
+import {crews,CREW_PATHS} from "./crew-service.mjs";
 // Operations are game/RP events. All actor identities originate from the verified server session.
 const reply=(status,body)=>({status,body});
 const exact=(x,keys)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
@@ -8,6 +9,7 @@ const admin="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='act
 export async function operations(db,actor,path,method,b){
  if(!actor||actor.status!=="active"||!["member","moderator","administrator"].includes(actor.role))return reply(403,{error:"forbidden"});
  const subject=actor.subject,now=Math.floor(Date.now()/1000),canManage=actor.role==="administrator";
+ if(CREW_PATHS.includes(path))return crews(db,actor,path,method,b);
  if(path==="/api/operations"){
   if(method!=="GET")return reply(405,{error:"method_not_allowed"});
   const r=await db.prepare("SELECT o.id,o.title,o.sector,o.kind,o.location,o.description,o.starts_at AS startsAt,o.capacity,o.status,o.revision,(SELECT count(*) FROM operation_participants p WHERE p.operation_id=o.id) AS participants, EXISTS (SELECT 1 FROM operation_participants p WHERE p.operation_id=o.id AND p.subject=?) AS joined FROM operations o WHERE "+active+" ORDER BY CASE WHEN o.starts_at>=? THEN 0 ELSE 1 END,CASE WHEN o.starts_at>=? THEN o.starts_at ELSE -o.starts_at END LIMIT 101").bind(subject,subject,now,now).all();
