@@ -36,8 +36,10 @@ export function createHttpHandler({enabled=false,db,issuer,audience,origin,resol
   try{
    const url=new URL(request.url);
    if(url.origin!==origin)return denied(403,"origin_denied");
-   if(!["/api/me","/api/hangar"].includes(url.pathname)||url.search)return denied(404,"not_found");
    const method=request.method;
+   // ChatGPT appends this inert attribution to outbound links. Only accept it on reads.
+   const attributionOnly=method==="GET"&&url.search==="?utm_source=chatgpt.com";
+   if(!["/api/me","/api/hangar"].includes(url.pathname)||(url.search&&!attributionOnly))return denied(404,"not_found");
    if(!["GET","PUT","DELETE"].includes(method)||url.pathname==="/api/me"&&method==="DELETE")return denied(405,"method_not_allowed");
    if(method!=="GET"&&request.headers.get("origin")!==origin)return denied(403,"origin_denied");
    const identity=await verify(request.headers.get("cf-access-jwt-assertion"));
