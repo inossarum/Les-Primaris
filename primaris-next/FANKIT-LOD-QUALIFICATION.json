@@ -1,0 +1,396 @@
+{
+  "release": "R27.3",
+  "baseCommit": "1ebe2a1dd9f155aa4a011178bf60154429baa2ed",
+  "status": "PASS_LOCAL_GEOMETRY_AND_BROWSER",
+  "archiveSha256": "ad32115e3501e8db1f04de46a12e7aee51c122be89a367ce922e562924f094c2",
+  "algorithm": {
+    "package": "meshoptimizer",
+    "version": "0.25.0",
+    "license": "MIT",
+    "integrity": "sha512-ewwuAo3ujPZ7T3Y2oTkEoLlXvNOqnr0cjyAxfv5djXJqwD9QlxDDO0qGtsqB4Z9QUVvhruKXg9q/xfK9I5S1xQ==",
+    "offlineOnly": true
+  },
+  "policy": {
+    "targetTriangles": 60000,
+    "fallbackTargetTriangles": 120000,
+    "maxRelativeError": 0.00501,
+    "minSilhouetteIoU": 0.97,
+    "maxBoundsDrift": 0.01,
+    "maxBytesRatio": 0.8,
+    "viewResolution": 128
+  },
+  "metrics": {
+    "sourceBytes": 127415012,
+    "lodBytes": 31994384,
+    "sourceTriangles": 5005879,
+    "lodTriangles": 985565,
+    "savingPercent": 74.88962760526209,
+    "minimumSilhouetteIoU": 0.9708454810495627,
+    "maxBoundsDrift": 0.0013189256933125808,
+    "under60000": 12,
+    "sourceDegenerate": 20916
+  },
+  "models": [
+    {
+      "id": "fy-aegs-sabre",
+      "sourceBytes": 15685880,
+      "sourceTriangles": 621882,
+      "sourceGlbSha256": "bb20578fbf308639c0a11a245e0fd96cdeb61e73400c59f8458a3c5746b7d6df",
+      "candidateBytes": 1688412,
+      "candidateTriangles": 59571,
+      "candidateVertices": 40524,
+      "candidateSha256": "5e396ce6dee880d8bd441379352f18c8d0dd3da64d7b83530d7a27c014cb1608",
+      "relativeError": 0.0008278885507024825,
+      "silhouette": [
+        1,
+        0.9958984066887522,
+        0.9971014492753624
+      ],
+      "boundsDrift": 0.00039426226491479885,
+      "sourceDegenerate": 2123,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-anvl-f7c-m-super-hornet-mk-i",
+      "sourceBytes": 17198144,
+      "sourceTriangles": 420540,
+      "sourceGlbSha256": "73a12d00c6838ea1367b1f7b59c88360070be722715049d175da6c643696bc5c",
+      "candidateBytes": 8744840,
+      "candidateTriangles": 148103,
+      "candidateVertices": 290276,
+      "candidateSha256": "ef3f536f2d72dda63298ea2fb0d7edb7f79f666f0e77e32f61908e2503f130d3",
+      "relativeError": 0.0049738651141524315,
+      "silhouette": [
+        0.9708454810495627,
+        0.9889750918742344,
+        0.984779299847793
+      ],
+      "boundsDrift": 0.0013189256933125808,
+      "sourceDegenerate": 2303,
+      "removedCandidateDegenerate": 5,
+      "budget60000": false,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-xnaa-khartu-al",
+      "sourceBytes": 4248984,
+      "sourceTriangles": 113421,
+      "sourceGlbSha256": "b8292a427138a79ed11de16210a6ad6238e3e0da2291199f09d13db45e7947eb",
+      "candidateBytes": 2646160,
+      "candidateTriangles": 59999,
+      "candidateVertices": 80217,
+      "candidateSha256": "41e0929d530b0f7b13397d7f1f47dcfe86c91817a73ea404d3f75a4dba5918b3",
+      "relativeError": 0.0005457140505313873,
+      "silhouette": [
+        0.9970466627288836,
+        0.9986135181975736,
+        0.9982527664531159
+      ],
+      "boundsDrift": 0,
+      "sourceDegenerate": 2460,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-argo-mpuv-cargo",
+      "sourceBytes": 7040204,
+      "sourceTriangles": 256799,
+      "sourceGlbSha256": "2f2aa469a39f5fb952d7086864f395b921d0aa481af776f98f48be47b0a778e8",
+      "candidateBytes": 1916892,
+      "candidateTriangles": 59973,
+      "candidateVertices": 49843,
+      "candidateSha256": "c86254ee74ab456d448290fd97211a9ce39ee065e301ba544a6a3360b4cece52",
+      "relativeError": 0.001118769170716405,
+      "silhouette": [
+        0.9960735689191982,
+        0.9983866236432971,
+        0.9966725820763088
+      ],
+      "boundsDrift": 0.00032128620689792165,
+      "sourceDegenerate": 84,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-banu-defender",
+      "sourceBytes": 8182624,
+      "sourceTriangles": 320875,
+      "sourceGlbSha256": "5d1fe6053d0fb0410e3f6764a89c8fd593cb406aae8af4f85062e08ebdf194b9",
+      "candidateBytes": 3189072,
+      "candidateTriangles": 119678,
+      "candidateVertices": 72998,
+      "candidateSha256": "0ef5f2ceaaefd9ca4fd3c97b624251ed0de8b5a3440525092843d2738b8256d8",
+      "relativeError": 0.00035266982740722597,
+      "silhouette": [
+        0.9987998799879988,
+        0.9989169675090253,
+        0.9989583333333333
+      ],
+      "boundsDrift": 0,
+      "sourceDegenerate": 599,
+      "removedCandidateDegenerate": 0,
+      "budget60000": false,
+      "accepted": true,
+      "target": 120000
+    },
+    {
+      "id": "fy-cnou-mustang-alpha",
+      "sourceBytes": 8069824,
+      "sourceTriangles": 315639,
+      "sourceGlbSha256": "b973dce73a4aac816da4d28e56d40c56199477c61d6c58622cc472660d5eddd8",
+      "candidateBytes": 1669592,
+      "candidateTriangles": 59877,
+      "candidateVertices": 39587,
+      "candidateSha256": "f0772e9d8233969fa26cdd36398ed1e8ca217b3ac30770e25c3d108c019b7783",
+      "relativeError": 0.00042285589734092355,
+      "silhouette": [
+        0.9969897652016857,
+        0.9995995995995997,
+        0.9984639016897081
+      ],
+      "boundsDrift": 0.00004192968053196175,
+      "sourceDegenerate": 1146,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-crus-mercury-star-runner",
+      "sourceBytes": 13818380,
+      "sourceTriangles": 552166,
+      "sourceGlbSha256": "72de096013cd421386b849c98d002591899173a696d015bcef1a2bc63d7663a5",
+      "candidateBytes": 1613708,
+      "candidateTriangles": 59839,
+      "candidateVertices": 37278,
+      "candidateSha256": "c91375cb589a30dc639843a7a4ab1aedc97a9d994f02ad2152c9450e65ea0594",
+      "relativeError": 0.0005593679379671812,
+      "silhouette": [
+        0.997827267789245,
+        0.9996436631428911,
+        0.996661101836394
+      ],
+      "boundsDrift": 0.00011116406911565052,
+      "sourceDegenerate": 6211,
+      "removedCandidateDegenerate": 1,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "cutlass",
+      "sourceBytes": 6786632,
+      "sourceTriangles": 265504,
+      "sourceGlbSha256": "cf5992e653488417c65bba5c67ef142154c0105b06aabb18f41cc2cdac185c6a",
+      "candidateBytes": 1676252,
+      "candidateTriangles": 59808,
+      "candidateVertices": 39899,
+      "candidateSha256": "03a79ee7a78a9d41ac562772c9838ce899d0c3a858f91e7d9d33b917755bcd88",
+      "relativeError": 0.0005178679130040109,
+      "silhouette": [
+        0.996816976127321,
+        0.9988354683081018,
+        0.9992844364937388
+      ],
+      "boundsDrift": 0.00020276989902209407,
+      "sourceDegenerate": 699,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-espr-blade",
+      "sourceBytes": 10059008,
+      "sourceTriangles": 538870,
+      "sourceGlbSha256": "c896035894bce461d5ae87fe306b84ff27d228538f41dab223bb94a67d6fcd90",
+      "candidateBytes": 1163168,
+      "candidateTriangles": 59276,
+      "candidateVertices": 37585,
+      "candidateSha256": "affc73f931f69b31344d122ffe127c648a68f264d5de22376d5bbdb46c9d5ef7",
+      "relativeError": 0.0007324204780161381,
+      "silhouette": [
+        0.9973172367538564,
+        0.992,
+        0.9974785678265254
+      ],
+      "boundsDrift": 0.00030659259259259257,
+      "sourceDegenerate": 1352,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-krig-p-52-merlin",
+      "sourceBytes": 3685140,
+      "sourceTriangles": 142993,
+      "sourceGlbSha256": "3a00b88d26f2d5bc92f5b8e52e624dfa15923bd77d84d2482501ebff2ea4d35a",
+      "candidateBytes": 1635060,
+      "candidateTriangles": 59829,
+      "candidateVertices": 38172,
+      "candidateSha256": "18497475d55f3222f2cb4ac806dc9d88b9eaa594ce7a514e28ed149f4d2f9641",
+      "relativeError": 0.00041395967127755284,
+      "silhouette": [
+        0.9948152948801037,
+        0.9988098780124963,
+        0.9994686503719448
+      ],
+      "boundsDrift": 0.00018365337096501916,
+      "sourceDegenerate": 11,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-misc-freelancer-max",
+      "sourceBytes": 7148416,
+      "sourceTriangles": 363604,
+      "sourceGlbSha256": "2ba51441edf460120d933f813880b7e64dc508ea8b3e859ce3e8ef34e326fa26",
+      "candidateBytes": 1265960,
+      "candidateTriangles": 59812,
+      "candidateVertices": 45615,
+      "candidateSha256": "f16813a8b2319f402a27aa76f6e03be67b25f621443a5037bbae3fe09baaf4f8",
+      "relativeError": 0.0006683847168460488,
+      "silhouette": [
+        0.9905498281786942,
+        0.994524959742351,
+        0.9965437788018433
+      ],
+      "boundsDrift": 0.0004062602311065137,
+      "sourceDegenerate": 130,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-orig-600i-explorer",
+      "sourceBytes": 8847184,
+      "sourceTriangles": 469371,
+      "sourceGlbSha256": "555a7fe9a7bdb331e4a9387be6dbd6c0461ed18e6632ecc318b27192ab264b63",
+      "candidateBytes": 1244724,
+      "candidateTriangles": 59966,
+      "candidateVertices": 43692,
+      "candidateSha256": "f8c8cc7ebface8ce047684c768bd1906241e7b88206bd5abda3b3f92ed2df66c",
+      "relativeError": 0.0003452645323704928,
+      "silhouette": [
+        0.999721293199554,
+        0.9984022368683843,
+        0.9980563654033042
+      ],
+      "boundsDrift": 0.00010006566909493401,
+      "sourceDegenerate": 3726,
+      "removedCandidateDegenerate": 3,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-aquila",
+      "sourceBytes": 12984780,
+      "sourceTriangles": 479501,
+      "sourceGlbSha256": "ab43c5baab1fac6a32e51f973e261ba42db17311839bef7ad2cb517134ee8b6e",
+      "candidateBytes": 1941064,
+      "candidateTriangles": 59946,
+      "candidateVertices": 50864,
+      "candidateSha256": "767670b3d4bf090d7699366be11d8ac17bd65cbd9dcde2ca22e61b892664cdb0",
+      "relativeError": 0.0010641325497999787,
+      "silhouette": [
+        0.983614575690878,
+        0.9948801489411218,
+        0.9937007874015747
+      ],
+      "boundsDrift": 0.0001228688419409204,
+      "sourceDegenerate": 58,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    },
+    {
+      "id": "fy-tmbl-cyclone",
+      "sourceBytes": 3659812,
+      "sourceTriangles": 144714,
+      "sourceGlbSha256": "a0675d3afc945334ec94ce1c3fa1b836c99afb86005533866a6419eb8ae38eaa",
+      "candidateBytes": 1599480,
+      "candidateTriangles": 59888,
+      "candidateVertices": 36660,
+      "candidateSha256": "4064b5a1549d84d09d58109accb5c5463031349dc84e0b6d9bd762e41d39d5ca",
+      "relativeError": 0.0015048710629343987,
+      "silhouette": [
+        0.9977839335180055,
+        0.9978140671209978,
+        0.9959778783308195
+      ],
+      "boundsDrift": 0,
+      "sourceDegenerate": 14,
+      "removedCandidateDegenerate": 0,
+      "budget60000": true,
+      "accepted": true,
+      "target": 60000
+    }
+  ],
+  "failures": [],
+  "recovery": {
+    "initial": "13 accepted, Defender rejected at 7.153% bounds drift",
+    "initialReceipt": "f75ce531-8871-4f0a-9a30-2c4dd5333968",
+    "diagnosticReceipt": "bb8067cf-219a-46fb-ac3f-3bbb529c794b",
+    "correction": "Fallback target 120000 triangles without relaxing geometry acceptance; original files retained.",
+    "resultReceipt": "a34e9613-2331-40f2-883d-df42a5993960"
+  },
+  "tests": {
+    "unitRed": "dadb695c-3c6f-4fd3-9aaf-98278db634e2",
+    "unitGreen": "e4fdf690-3e01-4a7f-aca0-df7a307b9161",
+    "browserRed": "ef72f788-054c-4054-bb54-787cf8535a84",
+    "browserGreen": "24918200-9fb0-48f2-b7ca-ed8e315f1430",
+    "finalReceipt": "ffc3868f-bce3-48f2-b946-da79df49a1b5",
+    "native": 297,
+    "catalog": 4,
+    "demand": 28,
+    "resilience": 7,
+    "visual": 38,
+    "browser": 31,
+    "ship3d": 6,
+    "fankit": 16,
+    "lod": 15,
+    "total": 442,
+    "fail": 0,
+    "initialModules": 7,
+    "initialJsBytes": 63652
+  },
+  "stage": {
+    "directoryRef": "TEMP/primaris-fankit-r272/release-stage-r273",
+    "fullAndLodBytes": 159409396,
+    "files": 28,
+    "modelBinariesInGit": false,
+    "select": "<=600px or saveData; explicit full selection; desktop full by default; no preloading"
+  },
+  "preflight": {
+    "receipt": "e3e968a3-9e7b-4b01-86eb-361849bfe096",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Orthographic occupancy at 128px is not a full surface-distance, topology, or visual quality certification.",
+    "No matched screenshot review or physical mobile GPU/touch measurement.",
+    "Super Hornet 148103 and Defender 119678 triangles exceed advisory 60000 target.",
+    "Fleet scene and real member authentication not implemented in this increment.",
+    "Production deployment unchanged; fansite URL declaration still unverified."
+  ],
+  "production": {
+    "deployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "unchanged": true
+  },
+  "billing": "FREE_ONLY"
+}

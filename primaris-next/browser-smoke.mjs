@@ -46,7 +46,16 @@ try{
  await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--fankit-only")){
+ if(process.argv.includes("--fankit-lod-only")){
+ const assets=()=>requests.filter(x=>x.path.endsWith(".glb"));
+ const cases=JSON.parse(await readFile(join(root,"fankit-models","manifest.json"),"utf8")).entries;
+ await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ const open=async item=>{await go("flottes");await ready("flottes");await evaluate("(()=>{const q=document.querySelector('#query');q.value="+JSON.stringify(item.query)+";q.dispatchEvent(new Event('input',{bubbles:true}));})()");const sel='button[data-action=ship][data-id="'+item.id+'"]';await probe(()=>evaluate("!!document.querySelector("+JSON.stringify(sel)+")"));const before=assets().length;await evaluate("document.querySelector("+JSON.stringify(sel)+").click()");assert.equal(assets().length,before);await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)>0'),30000);return before;};
+ const cutlass=cases.find(x=>x.id==="cutlass");
+ await check("mobile loads lightweight mesh only, then full on explicit selection",async()=>{const before=await open(cutlass);assert.equal(assets().at(-1).path,"/fankit-models/cutlass-lod.glb");assert.equal(assets().length,before+1);assert.equal(Number(await evaluate('document.querySelector("#detail canvas").dataset.triangles')),cutlass.lod.triangles);await evaluate('document.querySelector("[data-ship3d-full]").click()');await probe(()=>evaluate('Number(document.querySelector("#detail canvas")?.dataset.triangles)==='+cutlass.triangles),30000);assert.equal(assets().at(-1).path,"/fankit-models/cutlass.glb");await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));});
+ if(cases.every(x=>x.lod)){for(const item of cases.filter(x=>x.id!=="cutlass")){await check("mobile LOD "+item.id,async()=>{const before=await open(item);assert.equal(assets().length,before+1);assert.equal(assets().at(-1).path,"/fankit-models/"+item.id+"-lod.glb");assert.equal(Number(await evaluate('document.querySelector("#detail canvas").dataset.triangles')),item.lod.triangles);await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));});}}
+ await check("no private API requests or missing resources",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--fankit-only")){
  const assets=()=>requests.filter(x=>x.path.endsWith(".glb"));
  const cases=JSON.parse(await readFile(join(root,"fankit-models","manifest.json"),"utf8")).entries;
  await check("Fankit assets not requested at home or fleet listing",async()=>{await go("flottes");await ready("flottes");assert.equal(assets().length,0);});

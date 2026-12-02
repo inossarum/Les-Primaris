@@ -16,3 +16,11 @@ Decoder: js-openctm, Juan Mellado, OpenCTM / js-lzma licenses retained in `vendo
 ## Current qualification
 
 14/14 converted (127415012 bytes), 16/16 Chromium official model checks. Stage held on paired PC outside repository. No production deployment. No real device screenshot/visual art review, GPU performance benchmark, mobile touch qualification or fleet-scale scene completed. The per-model geometry remains relatively heavy (up to 17.2 MB); a separate LOD qualification is recommended before multi-ship scenes.
+
+## R27.3 — Mobile level of detail
+
+After importing the full models, run `node generate-fankit-lod.mjs FULL_GLB_DIR NEW_LOD_DIR` with the pinned npm dependencies. The generator verifies source hashes, keeps original positions and available normals, removes zero-area triangles, tries 60,000 triangles, and retries with a 120,000 target if the geometric quality gate fails. It refuses to certify a candidate if projected silhouette IoU on any of three axes is below 0.97, dimension bounds drift exceeds 1%, relative simplifier error exceeds 0.00501, or bytes exceed 80% of source. Targets are advisory, not unconditional geometry limits. The output folder must be new.
+
+Run `node stage-fankit-models.mjs FULL_GLB_DIR NEW_STATIC_STAGE_DIR LOD_GLB_DIR`. The stage verifies all 28 GLBs and references the original hashes. Set `PRIMARIS_STATIC_ROOT` to the new stage and run `node browser-smoke.mjs --fankit-only` and `node browser-smoke.mjs --fankit-lod-only`. The default lightweight variant is selected for widths up to 600px or the browser Save-Data flag; desktop starts full unless data saving is enabled. Both variants are available via explicit controls. No model preload, API change, new service, or redistribution in public Git.
+
+Verified: 14/14 LOD variants, 127415012 -> 31994384 bytes, 442/442 local checks. See `FANKIT-LOD-QUALIFICATION.json`. The orthographic occupancy metric does not establish full visual fidelity or performance on physical mobile hardware. Retain the previous full-only stage for rollback. Deployment remains gated by the declared fansite URL and authorized existing Pages delivery path.
