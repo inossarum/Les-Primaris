@@ -1,0 +1,109 @@
+{
+  "release": "R26.1",
+  "date": "2026-12-02",
+  "status": "PARTIAL",
+  "testedApplicationCommit": "94d93b3783a07829fc70ff64d20e827aba8b40c2",
+  "branchHeadBeforeEvidence": "2bd3df915c68193581239d69b49a34fc39afd8bf",
+  "sourceEquivalence": "Only LIVE-ACCESS-QUALIFICATION.json added between tested application commit and branch head.",
+  "environment": "Windows Chrome headless, local isolated HTTP server, new browser profile, external HTTPS blocked, private API simulated 401; no live user session.",
+  "coldLoad": {
+    "viewport": [
+      764,
+      429
+    ],
+    "samples": 1,
+    "domContentLoadedMs": 1544,
+    "loadMs": 1554,
+    "firstContentfulPaintMs": 1920,
+    "resourceCount": 29,
+    "resourceTransferBytes": 898592,
+    "documentTransferBytes": 10812,
+    "jsEncodedBytes": 599841,
+    "topEncodedBytes": {
+      "atlas-data.mjs": 146242,
+      "ship-media.mjs": 109409,
+      "brand/phoenix.webp": 104644,
+      "catalog.mjs": 81896,
+      "careers.mjs": 65132
+    },
+    "limitations": "No real network performance, LCP, CLS, INP, contrast or CPU profiling. No before/after optimization.",
+    "receipt": "cf287b87-dae3-4956-8222-de62821a0424"
+  },
+  "accessibility": {
+    "routes": 11,
+    "viewportWidths": [
+      1440,
+      390,
+      320
+    ],
+    "routeViewportPairs": 33,
+    "unnamedControls": 0,
+    "horizontalOverflow": 0,
+    "checkedRoles": [
+      "button",
+      "link",
+      "textbox",
+      "combobox",
+      "checkbox",
+      "radio",
+      "spinbutton",
+      "searchbox"
+    ],
+    "extendedSuite": {
+      "pass": 39,
+      "fail": 4,
+      "exitCode": 1,
+      "receipt": "91791438-2975-4ffb-a386-14cccccc7fcf",
+      "failures": [
+        "keyboard modal probe timeout",
+        "mobile menu did not close",
+        "hangar reload probe timeout",
+        "notice CDP timeout"
+      ],
+      "interpretation": "Unresolved extended harness failures; possible sequence dependence, not dismissed or attributed conclusively to application."
+    },
+    "focusedModal": {
+      "baselineName": "",
+      "candidateName": "Détails du dossier",
+      "focusRestoredBoth": true,
+      "activation": "programmatic focus and click, not physical keyboard",
+      "candidateMethod": "temporary HTTP response transform of index.html only",
+      "exitCode": 0,
+      "receipt": "1f3bb0b6-9bc6-42f2-847b-df9ca76c5310",
+      "candidatePatch": {
+        "path": "primaris-next/public/index.html",
+        "find": "<dialog id=\"detail\">",
+        "replace": "<dialog id=\"detail\" aria-label=\"Détails du dossier\">"
+      },
+      "productModified": false
+    }
+  },
+  "live": {
+    "ownerTabReload": "LOCAL_SCOPE_DENIED",
+    "receipt": "3976522c-257e-4f79-92ac-e77ac240e03b",
+    "deployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "commit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "status": "success",
+    "preview": "none",
+    "changed": false
+  },
+  "hpsyn": {
+    "main": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "freshnessOperation": "64d132d3-b700-4dff-ba31-e31c6f93b72b",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "memoryManifest": "1486c68d1c3da1d34ed9d8f9f13dfa94f55cc7f6",
+    "memoryEntries": 181,
+    "memoryLookup": "NO_MATCH_IN_MANIFEST",
+    "hostManifest": "285dde9687130b6298bb977329c49f0d1f2b37e6",
+    "nativeEngineExecution": "NOT_ATTESTED; independently trusted host manifest SHA256 pin not established"
+  },
+  "next": [
+    "Recover HPSYN native source verification gate",
+    "Apply and regression-test named modal on isolated branch, including actual keyboard activation and escape",
+    "Isolate remaining extended failures; test original smoke independently",
+    "Measure and reduce eager imports, compare same workload",
+    "Authorized real owner session and second account qualification remain pending"
+  ],
+  "billing": "FREE_ONLY; no resources created, no Access change, no deployment"
+}
