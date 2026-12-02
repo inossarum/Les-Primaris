@@ -1,0 +1,31 @@
+name: Primaris native checks
+on:
+  push:
+    branches:
+      - task/primaris-next-cloudflare-20261201
+    paths:
+      - 'primaris-next/**'
+      - '.github/workflows/primaris-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: primaris-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: primaris-next
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --version
+      - run: node --test *.test.mjs
+      - run: node --check public/app.mjs
