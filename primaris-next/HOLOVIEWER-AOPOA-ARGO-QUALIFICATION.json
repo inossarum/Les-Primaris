@@ -1,0 +1,851 @@
+{
+  "release": "R27.9-AOPOA-ARGO",
+  "baseCommit": "8c98285f8d42ab70ac621f777c95decea9bbe9f8",
+  "status": "PASS_LOCAL_GEOMETRY_AND_WEBGL_RIGHTS_PENDING",
+  "source": {
+    "url": "https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/",
+    "date": "2026-05-24",
+    "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+    "note": "Public RSI media links from community index; not a redistribution license."
+  },
+  "metrics": {
+    "sourceTriangles": 6174631,
+    "triangles": 718574,
+    "sourceGeometryBytes": 138790752,
+    "glbBytes": 19012012,
+    "triangleReductionPercent": 88.36247866471697,
+    "minimumSilhouetteIoU": 0.9737885842386619,
+    "maxBoundsDrift": 0.0013236733489978135,
+    "newModels": 11,
+    "cumulativeLocalRenderedReported": 80
+  },
+  "models": [
+    {
+      "id": "fy-xnaa-nox",
+      "url": "https://robertsspaceindustries.com/media/nwmuqf5rvz9elr/source/Xian_nox2.ctm",
+      "group": 63,
+      "aliases": [
+        "fy-xnaa-nox-kue"
+      ],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "c0b94f94da7d5c40c42a47b204c9cfcb9a9563c8e53b86b05e07109eca396ef1",
+      "sourceBytes": 466680,
+      "glbSha256": "f5a634ce9a16b70a9380304b98478efc01e113c506becbc06c1b29a7dc200819",
+      "glbBytes": 1166224,
+      "vertices": 37119,
+      "triangles": 59997,
+      "bounds": {
+        "min": [
+          -65.8583984375,
+          -78.21007537841797,
+          -214.3114013671875
+        ],
+        "max": [
+          65.87950897216797,
+          73.52490997314453,
+          301.76739501953125
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 145962,
+      "sourceVertices": 82715,
+      "sourceGeometryBytes": 2744124,
+      "sourceBounds": {
+        "min": [
+          -65.8583984375,
+          -78.2415771484375,
+          -214.40589904785156
+        ],
+        "max": [
+          65.87950897216797,
+          73.52490997314453,
+          301.76739501953125
+        ]
+      },
+      "sourceDegenerate": 71,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1166224,
+      "silhouette": [
+        0.9987379049221708,
+        0.9991266375545852,
+        0.9995819397993311
+      ],
+      "boundsDrift": 0.00018307355640085962,
+      "relativeError": 0.00025894437567330897,
+      "removedDegenerate": 71,
+      "reduction": 0.5750104587110495,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59997,
+          "bytes": 1166224,
+          "silhouette": [
+            0.9987379049221708,
+            0.9991266375545852,
+            0.9995819397993311
+          ],
+          "boundsDrift": 0.00018307355640085962,
+          "relativeError": 0.00025894437567330897,
+          "removedDegenerate": 71,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.5750104587110495
+        }
+      ]
+    },
+    {
+      "id": "fy-xnaa-san-tok-yai",
+      "url": "https://media.robertsspaceindustries.com/x363ia21xbtwy/source.ctm",
+      "group": 64,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "65faeb2d9dc9f4a0f189d78679275b5c77942420dc26bf150be6529e7190c79b",
+      "sourceBytes": 2545873,
+      "glbSha256": "e6a92cc0c2d0a2c21230d5c5d8f39c45ec9cb2741fbade0da7e06f35f4018c04",
+      "glbBytes": 1144128,
+      "vertices": 35673,
+      "triangles": 59601,
+      "bounds": {
+        "min": [
+          -11.497900009155273,
+          -7.718193054199219,
+          -12.326294898986816
+        ],
+        "max": [
+          11.498043060302734,
+          14.580833435058594,
+          8.840832710266113
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 633531,
+      "sourceVertices": 317939,
+      "sourceGeometryBytes": 11417640,
+      "sourceBounds": {
+        "min": [
+          -11.497900009155273,
+          -7.718193054199219,
+          -12.327402114868164
+        ],
+        "max": [
+          11.498043060302734,
+          14.586368560791016,
+          8.840832710266113
+        ]
+      },
+      "sourceDegenerate": 15779,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1144128,
+      "silhouette": [
+        0.9940033581194531,
+        0.9947243471379583,
+        0.9943027000247708
+      ],
+      "boundsDrift": 0.0002407000972172929,
+      "relativeError": 0.0008278006571345031,
+      "removedDegenerate": 15779,
+      "reduction": 0.8997929519585484,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59601,
+          "bytes": 1144128,
+          "silhouette": [
+            0.9940033581194531,
+            0.9947243471379583,
+            0.9943027000247708
+          ],
+          "boundsDrift": 0.0002407000972172929,
+          "relativeError": 0.0008278006571345031,
+          "removedDegenerate": 15779,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.8997929519585484
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-mole",
+      "url": "https://media.robertsspaceindustries.com/h73lukwu3912e/source.ctm",
+      "group": 65,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "128065e71c8b62c7bc1c1f44718549333fde06b0a42fe229ad1d04f1be5af67b",
+      "sourceBytes": 3479648,
+      "glbSha256": "24a7b192d16b32b5dcda81a6d1c8bcf8761028bd9cd147e207946b7adebe7e88",
+      "glbBytes": 1230316,
+      "vertices": 42538,
+      "triangles": 59919,
+      "bounds": {
+        "min": [
+          -1286.16162109375,
+          -666.5955200195312,
+          -2110.83349609375
+        ],
+        "max": [
+          1286.0235595703125,
+          666.0484619140625,
+          2112.4736328125
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 897072,
+      "sourceVertices": 486571,
+      "sourceGeometryBytes": 16603716,
+      "sourceBounds": {
+        "min": [
+          -1286.3453369140625,
+          -666.5955200195312,
+          -2112.486572265625
+        ],
+        "max": [
+          1286.390869140625,
+          666.5994873046875,
+          2112.4736328125
+        ]
+      },
+      "sourceDegenerate": 1845,
+      "removedCandidateDegenerate": 1,
+      "target": 60000,
+      "bytes": 1230316,
+      "silhouette": [
+        0.9871029836381136,
+        0.9919168591224018,
+        0.9920678336980306
+      ],
+      "boundsDrift": 0.0003912643176823561,
+      "relativeError": 0.0018569410312920809,
+      "removedDegenerate": 1845,
+      "reduction": 0.925901165739043,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59919,
+          "bytes": 1230316,
+          "silhouette": [
+            0.9871029836381136,
+            0.9919168591224018,
+            0.9920678336980306
+          ],
+          "boundsDrift": 0.0003912643176823561,
+          "relativeError": 0.0018569410312920809,
+          "removedDegenerate": 1845,
+          "removedCandidateDegenerate": 1,
+          "reduction": 0.925901165739043
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-atls",
+      "url": "https://media.robertsspaceindustries.com/e1ob5s8fr9ahb/source.ctm",
+      "group": 66,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "5135b40f599d32c0ce070eaa934375eb755cca428569bec6f934e0002d80a339",
+      "sourceBytes": 1109781,
+      "glbSha256": "d5448af407de789de58f6ba2219c4ecd31e65e9491f95d4b315c4f9661c9dfc8",
+      "glbBytes": 1487672,
+      "vertices": 31950,
+      "triangles": 59991,
+      "bounds": {
+        "min": [
+          -88.07080078125,
+          -142.89100646972656,
+          -101.49620056152344
+        ],
+        "max": [
+          88.061767578125,
+          142.87130737304688,
+          101.46456909179688
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 246658,
+      "sourceVertices": 126267,
+      "sourceGeometryBytes": 5990304,
+      "sourceBounds": {
+        "min": [
+          -88.07080078125,
+          -142.89100646972656,
+          -101.49620056152344
+        ],
+        "max": [
+          88.061767578125,
+          142.8934326171875,
+          101.4866943359375
+        ]
+      },
+      "sourceDegenerate": 130,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1487672,
+      "silhouette": [
+        0.9971762807583703,
+        0.9969052224371373,
+        0.9982513115163627
+      ],
+      "boundsDrift": 0.00007741934519358547,
+      "relativeError": 0.0006216285401023924,
+      "removedDegenerate": 130,
+      "reduction": 0.7516533384616206,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59991,
+          "bytes": 1487672,
+          "silhouette": [
+            0.9971762807583703,
+            0.9969052224371373,
+            0.9982513115163627
+          ],
+          "boundsDrift": 0.00007741934519358547,
+          "relativeError": 0.0006216285401023924,
+          "removedDegenerate": 130,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.7516533384616206
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-atls-geo",
+      "url": "https://media.robertsspaceindustries.com/ho14c755erc24/source.ctm",
+      "group": 67,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "5cc05482f2cf944b370f1387fcf037c6d78ba57c415c72e9f9c8b35ad70e02f3",
+      "sourceBytes": 1653354,
+      "glbSha256": "59bdbd52fcd6fe79d714d0f5b8163efaf8e2c3d7301a22c34c2f89c702fc21bd",
+      "glbBytes": 1523600,
+      "vertices": 33483,
+      "triangles": 59919,
+      "bounds": {
+        "min": [
+          -87.86107635498047,
+          -145.2548065185547,
+          -131.3709716796875
+        ],
+        "max": [
+          88.06776428222656,
+          145.262939453125,
+          131.46495056152344
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 360768,
+      "sourceVertices": 187403,
+      "sourceGeometryBytes": 8826888,
+      "sourceBounds": {
+        "min": [
+          -88.0708999633789,
+          -145.2548065185547,
+          -131.45489501953125
+        ],
+        "max": [
+          88.06776428222656,
+          145.262939453125,
+          131.46495056152344
+        ]
+      },
+      "sourceDegenerate": 441,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1523600,
+      "silhouette": [
+        0.9970093457943925,
+        0.9964912280701754,
+        0.9963461538461539
+      ],
+      "boundsDrift": 0.0007222402462770435,
+      "relativeError": 0.0008969391346909106,
+      "removedDegenerate": 441,
+      "reduction": 0.8273910352096912,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59919,
+          "bytes": 1523600,
+          "silhouette": [
+            0.9970093457943925,
+            0.9964912280701754,
+            0.9963461538461539
+          ],
+          "boundsDrift": 0.0007222402462770435,
+          "relativeError": 0.0008969391346909106,
+          "removedDegenerate": 441,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.8273910352096912
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-csv-sm",
+      "url": "https://media.robertsspaceindustries.com/9elvwjdpctgyk/source.ctm",
+      "group": 68,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "853b9c954f434144209c8818197b08d32707a6f95b274d3dc0a7f13a0339f74b",
+      "sourceBytes": 1630424,
+      "glbSha256": "14f80640c8c7053e90d6a1f976bf79ce9a147560d9bbc078d916676098f7b8c9",
+      "glbBytes": 1541232,
+      "vertices": 34186,
+      "triangles": 59982,
+      "bounds": {
+        "min": [
+          -207.74510192871094,
+          -138.22039794921875,
+          -291.5178527832031
+        ],
+        "max": [
+          205.889892578125,
+          151.77102661132812,
+          315.9025573730469
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 341773,
+      "sourceVertices": 178697,
+      "sourceGeometryBytes": 8390004,
+      "sourceBounds": {
+        "min": [
+          -207.74510192871094,
+          -138.22039794921875,
+          -291.5643005371094
+        ],
+        "max": [
+          206.0292510986328,
+          152.00328063964844,
+          315.9025573730469
+        ]
+      },
+      "sourceDegenerate": 749,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1541232,
+      "silhouette": [
+        0.9983684366656779,
+        0.9979749398810277,
+        0.9972132904608789
+      ],
+      "boundsDrift": 0.00038233201580630536,
+      "relativeError": 0.0008095462690107524,
+      "removedDegenerate": 749,
+      "reduction": 0.8163013986644106,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59982,
+          "bytes": 1541232,
+          "silhouette": [
+            0.9983684366656779,
+            0.9979749398810277,
+            0.9972132904608789
+          ],
+          "boundsDrift": 0.00038233201580630536,
+          "relativeError": 0.0008095462690107524,
+          "removedDegenerate": 749,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.8163013986644106
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-moth",
+      "url": "https://media.robertsspaceindustries.com/0xo3ldzsn3t6t/source.ctm",
+      "group": 69,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "541ba9b19b6fe6f6e1440117224e28fb1fa0a1f4d7064fba7fd73ba92be29e4a",
+      "sourceBytes": 4909866,
+      "glbSha256": "de8ec6344e1025599545db9459b0ce0ca3244c1946310ce57095608149a624e3",
+      "glbBytes": 1713608,
+      "vertices": 41375,
+      "triangles": 59969,
+      "bounds": {
+        "min": [
+          -1286.345458984375,
+          -665.9392700195312,
+          -2238.920654296875
+        ],
+        "max": [
+          1286.034912109375,
+          666.0560913085938,
+          2236.881591796875
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 1114231,
+      "sourceVertices": 589474,
+      "sourceGeometryBytes": 27518148,
+      "sourceBounds": {
+        "min": [
+          -1286.345458984375,
+          -666.5944213867188,
+          -2239.08447265625
+        ],
+        "max": [
+          1286.3624267578125,
+          666.5474853515625,
+          2239.010986328125
+        ]
+      },
+      "sourceDegenerate": 5530,
+      "removedCandidateDegenerate": 1,
+      "target": 60000,
+      "bytes": 1713608,
+      "silhouette": [
+        0.9773599386032233,
+        0.9931209268645909,
+        0.9955357142857143
+      ],
+      "boundsDrift": 0.0004755134299287455,
+      "relativeError": 0.002158849034458399,
+      "removedDegenerate": 5530,
+      "reduction": 0.937728076758654,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59969,
+          "bytes": 1713608,
+          "silhouette": [
+            0.9773599386032233,
+            0.9931209268645909,
+            0.9955357142857143
+          ],
+          "boundsDrift": 0.0004755134299287455,
+          "relativeError": 0.002158849034458399,
+          "removedDegenerate": 5530,
+          "removedCandidateDegenerate": 1,
+          "reduction": 0.937728076758654
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-mpuv-personnel",
+      "url": "https://robertsspaceindustries.com/media/koz4glzea88jer/source/ARGO-Personnel.ctm",
+      "group": 71,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ae5cf8a3df906874274e485dab868fb5ce596ba98102dd1975875988c07a3923",
+      "sourceBytes": 1605206,
+      "glbSha256": "777267fd92796e4599dd4c2853efb4bdbed8191d9f037fa952945352ed17bf10",
+      "glbBytes": 1923728,
+      "vertices": 50146,
+      "triangles": 59937,
+      "bounds": {
+        "min": [
+          -425.5264892578125,
+          -214.66494750976562,
+          -473.829833984375
+        ],
+        "max": [
+          425.55902099609375,
+          213.9886474609375,
+          473.83056640625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 287110,
+      "sourceVertices": 183567,
+      "sourceGeometryBytes": 7850928,
+      "sourceBounds": {
+        "min": [
+          -425.5264892578125,
+          -214.66494750976562,
+          -473.829833984375
+        ],
+        "max": [
+          425.55902099609375,
+          214.63381958007812,
+          473.83056640625
+        ]
+      },
+      "sourceDegenerate": 70,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1923728,
+      "silhouette": [
+        0.9946164199192463,
+        0.9967692091585897,
+        0.9983054437619149
+      ],
+      "boundsDrift": 0.0006808051902081014,
+      "relativeError": 0.0013785187620669603,
+      "removedDegenerate": 70,
+      "reduction": 0.7549680751116301,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59937,
+          "bytes": 1923728,
+          "silhouette": [
+            0.9946164199192463,
+            0.9967692091585897,
+            0.9983054437619149
+          ],
+          "boundsDrift": 0.0006808051902081014,
+          "relativeError": 0.0013785187620669603,
+          "removedDegenerate": 70,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.7549680751116301
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-mpuv-tractor",
+      "url": "https://media.robertsspaceindustries.com/hq27gpdxae51s/source.ctm",
+      "group": 72,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "575b556ba47003bd96b1247014faf8e6a9cb69bb2364f260ba1fba9d226b04e4",
+      "sourceBytes": 1171341,
+      "glbSha256": "91942b3142df87636f7bbefff7c9aa7550c16898b76768fd7ab5724147277c59",
+      "glbBytes": 1975800,
+      "vertices": 52292,
+      "triangles": 59984,
+      "bounds": {
+        "min": [
+          -387.7806091308594,
+          -206.55079650878906,
+          -460.0110778808594
+        ],
+        "max": [
+          387.77618408203125,
+          206.4354705810547,
+          460.20953369140625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 229166,
+      "sourceVertices": 148227,
+      "sourceGeometryBytes": 6307440,
+      "sourceBounds": {
+        "min": [
+          -387.7806091308594,
+          -206.55079650878906,
+          -460.2138977050781
+        ],
+        "max": [
+          387.77618408203125,
+          206.5706787109375,
+          460.20953369140625
+        ]
+      },
+      "sourceDegenerate": 463,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1975800,
+      "silhouette": [
+        0.9958620689655172,
+        0.9980449657869013,
+        0.996328029375765
+      ],
+      "boundsDrift": 0.00022035491198983039,
+      "relativeError": 0.0006103155319578946,
+      "removedDegenerate": 463,
+      "reduction": 0.6867508846695332,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59984,
+          "bytes": 1975800,
+          "silhouette": [
+            0.9958620689655172,
+            0.9980449657869013,
+            0.996328029375765
+          ],
+          "boundsDrift": 0.00022035491198983039,
+          "relativeError": 0.0006103155319578946,
+          "removedDegenerate": 463,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.6867508846695332
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-raft",
+      "url": "https://media.robertsspaceindustries.com/63n6mkbmv7vhv/source.ctm",
+      "group": 73,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "edf032bc7b1de1f30ccf0200acc3422d74ac4169bf1aff65383171e414370882",
+      "sourceBytes": 4358484,
+      "glbSha256": "fbbe3ecf548ca90c2a096c19c5e051f7cd26b368c62bb3b88f1f2100bfd00ca7",
+      "glbBytes": 1362980,
+      "vertices": 54123,
+      "triangles": 59389,
+      "bounds": {
+        "min": [
+          -1179.6258544921875,
+          -519.2218627929688,
+          -1942.697509765625
+        ],
+        "max": [
+          1182.88427734375,
+          654.3421020507812,
+          2096.693603515625
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 883118,
+      "sourceVertices": 577554,
+      "sourceGeometryBytes": 17528064,
+      "sourceBounds": {
+        "min": [
+          -1180.3388671875,
+          -524.5696411132812,
+          -1942.697509765625
+        ],
+        "max": [
+          1182.88427734375,
+          654.8768920898438,
+          2097.40673828125
+        ]
+      },
+      "sourceDegenerate": 1943,
+      "removedCandidateDegenerate": 0,
+      "target": 60000,
+      "bytes": 1362980,
+      "silhouette": [
+        0.9778424350940018,
+        0.9737885842386619,
+        0.9832383506537044
+      ],
+      "boundsDrift": 0.0013236733489978135,
+      "relativeError": 0.0031644131522625685,
+      "removedDegenerate": 1943,
+      "reduction": 0.9222401287443953,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 59389,
+          "bytes": 1362980,
+          "silhouette": [
+            0.9778424350940018,
+            0.9737885842386619,
+            0.9832383506537044
+          ],
+          "boundsDrift": 0.0013236733489978135,
+          "relativeError": 0.0031644131522625685,
+          "removedDegenerate": 1943,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.9222401287443953
+        }
+      ]
+    },
+    {
+      "id": "fy-argo-srv",
+      "url": "https://media.robertsspaceindustries.com/s476on9y6k89x/source.ctm",
+      "group": 74,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "da7b81a9ff2a8d70a2de301ac6a8066c4d0d00f905a681400d8662b7be2f27b3",
+      "sourceBytes": 3401518,
+      "glbSha256": "a389369b1afa0d2066d61438bf40ed52cab39b74d7177927a1dc76cf70f7fc62",
+      "glbBytes": 3942724,
+      "vertices": 104296,
+      "triangles": 119886,
+      "bounds": {
+        "min": [
+          -961.5919189453125,
+          -499.5426330566406,
+          -1262.1405029296875
+        ],
+        "max": [
+          961.6287231445312,
+          190.46078491210938,
+          1497.316650390625
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 1035242,
+      "sourceVertices": 549608,
+      "sourceGeometryBytes": 25613496,
+      "sourceBounds": {
+        "min": [
+          -961.5919189453125,
+          -500.2878112792969,
+          -1262.388916015625
+        ],
+        "max": [
+          961.6287231445312,
+          190.46078491210938,
+          1497.316650390625
+        ]
+      },
+      "sourceDegenerate": 190191,
+      "removedCandidateDegenerate": 0,
+      "target": 120000,
+      "bytes": 3942724,
+      "silhouette": [
+        0.9993759750390016,
+        0.9967670580228007,
+        0.9977944419938244
+      ],
+      "boundsDrift": 0.00027002091517561334,
+      "relativeError": 0.0009611514979042113,
+      "removedDegenerate": 190191,
+      "reduction": 0.8460684945155476,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 66402,
+          "bytes": 2506532,
+          "silhouette": [
+            0.9716157205240175,
+            0.9643645002545392,
+            0.9708994708994709
+          ],
+          "boundsDrift": 0.01949512745942631,
+          "relativeError": 0.004979377146810293,
+          "removedDegenerate": 190191,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.9021401842216307
+        },
+        {
+          "target": 120000,
+          "triangles": 119886,
+          "bytes": 3942724,
+          "silhouette": [
+            0.9993759750390016,
+            0.9967670580228007,
+            0.9977944419938244
+          ],
+          "boundsDrift": 0.00027002091517561334,
+          "relativeError": 0.0009611514979042113,
+          "removedDegenerate": 190191,
+          "removedCandidateDegenerate": 0,
+          "reduction": 0.8460684945155476
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "conversionReceipt": "67dac680-1c61-475d-9e3f-3177367e2824",
+    "integrityAndBrowserReceipt": "96368230-534f-467c-8712-6828b1727917",
+    "manifestReadback": "edf3b0b8-f5bf-44af-b51d-49fbb4bbe1d3",
+    "browserPass": 16,
+    "browserFail": 0,
+    "sourceOutputPairsVerified": 11,
+    "fullRegression": "Not rerun; no production code changed"
+  },
+  "preflight": {
+    "receipt": "4d9221b9-bcd6-45ae-b025-2233beae3b6c",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "bf306439-ddd9-49ce-8248-2eec1fa4eef9",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "reconstruction": {
+    "privateFolderRef": "TEMP/primaris-holoviewer-r279-aopoa-argo",
+    "manifest": "manifest.json",
+    "runbook": "FANKIT-3D-RUNBOOK.md",
+    "converter": "holoviewer-lod.mjs",
+    "procedure": "Reuse permitted source bytes, verify source SHA256, run qualifyCtmLod, write fresh private GLB and verify output digest, then run browser-smoke.mjs --holoviewer-local-only."
+  },
+  "limitations": [
+    "Local technical QA only. Redistribution rights outside Fankit remain unverified.",
+    "R27.8 prior evidence publication remains unresolved; cumulative count is based on reported local tests.",
+    "No physical mobile or comparative visual fidelity certification.",
+    "No deployment."
+  ],
+  "billing": "FREE_ONLY"
+}
