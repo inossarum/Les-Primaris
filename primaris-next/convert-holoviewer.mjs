@@ -9,12 +9,13 @@ import {validateLocalGlb,MAX_GLB_BYTES} from "./public/ship-3d-policy.mjs";
 import {SHIP_CATALOG} from "./public/catalog.mjs";
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 export async function decodeCtmGeometry(raw,expected,{offlineLod=false}={}){
- const triangleLimit=offlineLod===true?1500000:1000000;
+ const heavy=offlineLod==="heavy";
+ const triangleLimit=heavy?2100000:offlineLod===true?1500000:1000000,vertexLimit=heavy?1100000:1000000;
  if(!Buffer.isBuffer(raw)||raw.length<36||raw.length>MAX_GLB_BYTES)throw Error("Invalid CTM size");
  if(!/^[a-f0-9]{64}$/.test(expected)||hash(raw)!==expected)throw Error("Source SHA256 mismatch");
  const vc=raw.readUInt32LE(12),tc=raw.readUInt32LE(16),uv=raw.readUInt32LE(20),attr=raw.readUInt32LE(24),flags=raw.readUInt32LE(28),comment=raw.readUInt32LE(32);
  const method=raw.readUInt32LE(8),start=36+comment;
- if(raw.toString("ascii",0,4)!=="OCTM"||raw.readUInt32LE(4)!==5||![0x00574152,0x0031474d,0x0032474d].includes(method)||vc<3||vc>1000000||tc<1||tc>triangleLimit||uv>2||attr>2||flags>1||comment>65536||start+4>raw.length||(vc*(3+(flags?3:0)+2*uv+4*attr)+3*tc)*4>64*1024*1024)throw Error("Invalid CTM header");
+ if(raw.toString("ascii",0,4)!=="OCTM"||raw.readUInt32LE(4)!==5||![0x00574152,0x0031474d,0x0032474d].includes(method)||vc<3||vc>vertexLimit||tc<1||tc>triangleLimit||uv>2||attr>2||flags>1||comment>65536||start+4>raw.length||(vc*(3+(flags?3:0)+2*uv+4*attr)+3*tc)*4>64*1024*1024)throw Error("Invalid CTM header");
  const context=vm.createContext({input:raw.toString("latin1")},{codeGeneration:{strings:false,wasm:false}});
  for(const [file,expected] of [["lzma.js","33db535edfd85fea714d3320ad8876d8e82400aa"],["ctm.js","fa6527f2aaa70c150d54677429707dec42dda5f0"]]){
   const b=await fs.readFile(new URL("./vendor/openctm/"+file,import.meta.url));

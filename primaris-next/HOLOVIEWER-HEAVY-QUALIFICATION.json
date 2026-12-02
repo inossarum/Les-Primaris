@@ -1,0 +1,254 @@
+{
+  "release": "R27.18",
+  "baseCommit": "6a64bec17bce47fcedc32390376545521ff9965f",
+  "status": "PARTIAL_LOCAL_QUALIFICATION_RIGHTS_PENDING",
+  "profile": {
+    "explicit": "qualifyCtmLod(raw,expected,{heavy:true})",
+    "maxSourceVertices": 1100000,
+    "maxSourceTriangles": 2100000,
+    "decodedBytes": 67108864,
+    "maxInputBytes": 20971520,
+    "maxDictionaryBytes": 33554432,
+    "decodeTimeoutMs": 15000,
+    "advisoryTargets": [
+      60000,
+      120000,
+      240000,
+      360000,
+      480000,
+      600000
+    ],
+    "strictAndNormalOfflineAndBrowserLimitsUnchanged": true
+  },
+  "models": [
+    {
+      "id": "fy-anvl-liberator",
+      "url": "https://media.robertsspaceindustries.com/p05ngl04o8ezx/source.ctm",
+      "group": 55,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "2fce1f569a2d60d538ad2aa5e678ebeecff05a30402a7530b9a5586dfd2ac4ce",
+      "sourceBytes": 5241761,
+      "previousReason": "Invalid CTM header",
+      "glbBytes": 1275652,
+      "glbSha256": "125eda5208304427d0d7022855f53cdd5a82aa206749e6dfea0e97bbcf09714f",
+      "vertices": 41262,
+      "triangles": 64973,
+      "bounds": {
+        "min": [
+          -3341.463134765625,
+          -1257.219482421875,
+          -5911.7138671875
+        ],
+        "max": [
+          3343.72314453125,
+          1258.7269287109375,
+          5913.6162109375
+        ]
+      },
+      "normals": false,
+      "sourceTriangles": 2069798,
+      "sourceVertices": 1057185,
+      "sourceGeometryBytes": 37523796,
+      "sourceBounds": {
+        "min": [
+          -3342.78271484375,
+          -1257.4833984375,
+          -5913.033203125
+        ],
+        "max": [
+          3345.306640625,
+          1262.4217529296875,
+          5916.51904296875
+        ]
+      },
+      "sourceDegenerate": 20761,
+      "removedCandidateDegenerate": 24,
+      "target": 60000,
+      "bytes": 1275652,
+      "silhouette": [
+        0.9700078926598263,
+        0.988399392349123,
+        0.975517890772128
+      ],
+      "boundsDrift": 0.0003123384674149499,
+      "relativeError": 0.004979081451892853,
+      "removedDegenerate": 20761,
+      "reduction": 0.9660041857172446,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 64973,
+          "bytes": 1275652,
+          "silhouette": [
+            0.9700078926598263,
+            0.988399392349123,
+            0.975517890772128
+          ],
+          "boundsDrift": 0.0003123384674149499,
+          "relativeError": 0.004979081451892853,
+          "removedDegenerate": 20761,
+          "removedCandidateDegenerate": 24,
+          "reduction": 0.9660041857172446
+        }
+      ]
+    },
+    {
+      "id": "fy-misc-freelancer",
+      "url": "https://robertsspaceindustries.com/media/h31sdu0iioxgjr/source/MISC-Freelancer.ctm",
+      "group": 147,
+      "aliases": [],
+      "status": "LOCAL_CONVERSION_PASS_RIGHTS_PENDING",
+      "sourceSha256": "ab489e4a2b901f69547b940c1cc8c50851b1dff5d826959f10f50b2a3b692d4f",
+      "sourceBytes": 7157838,
+      "previousReason": "Invalid CTM header",
+      "glbBytes": 3532364,
+      "glbSha256": "4a5d7d49e082f3edd1f4f8361155a6504968f23aa774c2d230394f2750867963",
+      "vertices": 87344,
+      "triangles": 119594,
+      "bounds": {
+        "min": [
+          -1243.8780517578125,
+          -405.140625,
+          -1607.3870849609375
+        ],
+        "max": [
+          1244.5904541015625,
+          404.1557922363281,
+          1608.30615234375
+        ]
+      },
+      "normals": true,
+      "sourceTriangles": 1606338,
+      "sourceVertices": 840220,
+      "sourceGeometryBytes": 39441336,
+      "sourceBounds": {
+        "min": [
+          -1244.6171875,
+          -405.140625,
+          -1608.421875
+        ],
+        "max": [
+          1244.5904541015625,
+          405.1166687011719,
+          1608.4539794921875
+        ]
+      },
+      "sourceDegenerate": 68163,
+      "removedCandidateDegenerate": 8,
+      "target": 120000,
+      "bytes": 3532364,
+      "silhouette": [
+        0.9870550161812298,
+        0.9936427209154481,
+        0.996962794229309
+      ],
+      "boundsDrift": 0.00032167546584599264,
+      "relativeError": 0.0010638278909027576,
+      "removedDegenerate": 68163,
+      "reduction": 0.9104400520306919,
+      "attempts": [
+        {
+          "target": 60000,
+          "triangles": 68308,
+          "bytes": 2100816,
+          "silhouette": [
+            0.938205265986029,
+            0.9601349926175913,
+            0.9701097237987136
+          ],
+          "boundsDrift": 0.014720836202905917,
+          "relativeError": 0.004979079123586416,
+          "removedDegenerate": 68163,
+          "removedCandidateDegenerate": 10,
+          "reduction": 0.9467356785277253
+        },
+        {
+          "target": 120000,
+          "triangles": 119594,
+          "bytes": 3532364,
+          "silhouette": [
+            0.9870550161812298,
+            0.9936427209154481,
+            0.996962794229309
+          ],
+          "boundsDrift": 0.00032167546584599264,
+          "relativeError": 0.0010638278909027576,
+          "removedDegenerate": 68163,
+          "removedCandidateDegenerate": 8,
+          "reduction": 0.9104400520306919
+        }
+      ]
+    },
+    {
+      "id": "fy-misc-starfarer-gemini",
+      "url": "https://robertsspaceindustries.com/media/czc4kuisdi8p4r/source/MISC-StarFarer.ctm",
+      "group": 163,
+      "aliases": [],
+      "status": "NOT_QUALIFIED",
+      "sourceSha256": "6e227821fa27568693b8d592dfe68ef27cb5dce6eb98c15ff1a1fa7ee4f7354d",
+      "sourceBytes": 5201613,
+      "reason": "Invalid CTM header",
+      "recoveryFailure": "LOD quality or delivery budget rejected [{\"target\":60000,\"triangles\":142929,\"bytes\":3260816,\"silhouette\":[0.9676240208877285,0.9596638655462185,0.9520078354554359],\"boundsDrift\":0.016044924943142913,\"relativeError\":0.0049792747013270855,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":0,\"reduction\":0.8770032885465758},{\"target\":120000,\"triangles\":142985,\"bytes\":3261980,\"silhouette\":[0.9693326363477958,0.9577329490874159,0.951984321411073],\"boundsDrift\":0.015997787684260644,\"relativeError\":0.004981271456927061,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":0,\"reduction\":0.8769593829192324},{\"target\":240000,\"triangles\":239374,\"bytes\":5145188,\"silhouette\":[0.9961498074903745,0.9963837994214079,0.9916543937162494],\"boundsDrift\":0.012092618588373643,\"relativeError\":0.0007117008208297193,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":0,\"reduction\":0.8059255095014192},{\"target\":360000,\"triangles\":359639,\"bytes\":7833372,\"silhouette\":[0.9992995972684293,0.9997588618278274,0.9970443349753695],\"boundsDrift\":0.012092618588373643,\"relativeError\":0.00026604410959407687,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":4,\"reduction\":0.7045282544027839},{\"target\":480000,\"triangles\":479791,\"bytes\":10641948,\"silhouette\":[0.9996497986342147,0.9997588618278274,0.9995073891625615],\"boundsDrift\":0.012092618588373643,\"relativeError\":0.00017543330613989383,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":42,\"reduction\":0.5985898598822061},{\"target\":600000,\"triangles\":598987,\"bytes\":13276260,\"silhouette\":[0.9998248993171074,1,1],\"boundsDrift\":0.012092618588373643,\"relativeError\":0.00012012527440674603,\"removedDegenerate\":114948,\"removedCandidateDegenerate\":54,\"reduction\":0.49922463567382014}]"
+    }
+  ],
+  "diagnostic": {
+    "model": "fy-misc-starfarer-gemini",
+    "receipt": "50607cd7-bcc1-40f0-bf26-fe18c5996da2",
+    "sourceDegenerate": 114948,
+    "rawMaxY": 1406.1734619140625,
+    "nondegenerateMaxY": 1294.5946044921875,
+    "candidateMaxY": 1294.5946044921875,
+    "decision": "Preserve raw bounds gate, do not admit Gemini; discrepancy caused by degenerate source triangles."
+  },
+  "catalogAudit": {
+    "catalogCount": 251,
+    "localIntegrityVerified": 214,
+    "uniqueGlbDigests": 212,
+    "sharedReferencePending": 17,
+    "notListedInSource": 13,
+    "noLinkInSource": 6,
+    "rejected": 1,
+    "bytes": 435594492,
+    "deduplicatedBytes": 432266100,
+    "duplicatePairs": [
+      [
+        "fy-aegs-sabre",
+        "fy-aegs-sabre-comet"
+      ],
+      [
+        "fy-cnou-mustang-gamma",
+        "fy-cnou-mustang-omega"
+      ]
+    ],
+    "receipt": "f4538b09-2027-436f-8345-eace35f82f4e",
+    "localAuditRef": "TEMP/primaris-holoviewer-r2718-heavy/catalog-audit.json",
+    "localAuditScope": "All 214 GLBs reread, SHA256, byte length, existing GLB policy checked. Prior render evidence not rerun for all entries. No release admission."
+  },
+  "tests": {
+    "headerAndSourceDigests": "44697de5-a6be-479b-a8e9-ecb7132bce97",
+    "red": "047f259f-b453-4c2b-9099-6f33270d80fd",
+    "green": "1f54cd43-8914-4c0f-af5a-ebc06dfe0dfa",
+    "focusedPass": 12,
+    "nativePass": 314,
+    "browserPass": 7,
+    "fail": 0,
+    "heavyAndRegression": "675a5407-aaf9-4f25-9dc2-89fcff3d62f3",
+    "manifestReadback": "73aba87f-c305-4d2e-a5f4-bf43b92a2792"
+  },
+  "preflight": {
+    "receipt": "f7889281-8983-46cd-9e64-5ce81e5ff566",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "worktreeReceipt": "321390af-5cc7-452f-89c0-5ec76337c2a4",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Only two recovered models pass original raw bounds gate; Gemini remains rejected.",
+    "Shared-reference variants are not independently validated meshes.",
+    "No complete all-catalog WebGL replay, no physical mobile or comparative visual fidelity certification.",
+    "R27.8 publication remains unresolved; its local files were included in integrity audit.",
+    "Redistribution rights outside Fankit remain unverified.",
+    "No deployment."
+  ],
+  "billing": "FREE_ONLY"
+}
