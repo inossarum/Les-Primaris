@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-02",
+  "sourceCommit": "2582be795bbee4bc7b1fe55e44aae613c24b4124",
+  "migrationBlob": "8c40957d56a151ffcc9dd222fb4fdf5e91c1f278",
+  "ownerQuotaConfirmation": "User confirmed sufficient quotas; FREE_ONLY remains; billing API scope unavailable, no paid plan upgrade authorized.",
+  "database": {
+    "name": "primaris-members-preview",
+    "uuid": "22de38b5-cfd6-47db-ad59-70136d6a4404",
+    "fileSizeBytes": 32768,
+    "tables": [
+      "members",
+      "member_hangar",
+      "membership_audit"
+    ],
+    "counts": {
+      "members": 0,
+      "hangars": 0,
+      "audits": 0
+    },
+    "foreignKeyCheck": "empty result",
+    "negativeTests": [
+      {
+        "test": "candidate active",
+        "result": "SQLITE_CONSTRAINT_CHECK",
+        "ray": "a638b67d2fd9b716-FRA"
+      },
+      {
+        "test": "orphan hangar",
+        "result": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "ray": "a638b680cc98b716-FRA"
+      }
+    ]
+  },
+  "pages": {
+    "project": "les-primaris-preview",
+    "binding": "PRIMARIS_DB",
+    "productionFailOpen": false,
+    "previewFailOpen": false,
+    "previewBinding": null,
+    "canonicalCommit": "10d2cbd7b76e3c57a566e7782ad8a9c8168e1191",
+    "functions": false
+  },
+  "ci": {
+    "run": 46834295269,
+    "job": 143298781046,
+    "tests": 141,
+    "failed": 0,
+    "sourceCommit": "2582be795bbee4bc7b1fe55e44aae613c24b4124"
+  },
+  "identity": {
+    "status": "PENDING",
+    "reason": "No Access application matching exact Pages domain in authorized list; no new policy or identity grant created."
+  },
+  "next": "Qualify correct audience and identity provider, implement bounded request adapter with verified identity, enroll owner through explicit owner-only procedure, verify two-user E2E before client synchronization."
+}
