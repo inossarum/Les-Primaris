@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "release": "R19",
+  "sourceCommit": "5af0dc19321e70ee74865c9d0e5eecdb0c27de0e",
+  "deployment": {
+    "id": "6240fef3-b9a5-4e54-99b4-fcf141250603",
+    "canonicalCommit": "5af0dc19321e70ee74865c9d0e5eecdb0c27de0e",
+    "status": "success",
+    "functions": true,
+    "failOpen": false,
+    "verifiedAt": "2026-12-02T11:30:36.282375Z"
+  },
+  "tests": {
+    "red": {
+      "commit": "9f985c62eff28b2d294b984e6f63e7919581b4c5",
+      "run": 46871359531,
+      "job": 143426081072,
+      "total": 229,
+      "pass": 219,
+      "fail": 10
+    },
+    "green": {
+      "run": 46871652272,
+      "job": 143427094295,
+      "total": 229,
+      "pass": 229,
+      "fail": 0
+    }
+  },
+  "migration": {
+    "blob": "46f48ae08663cd302b119fc32833265e226dea80",
+    "applied": true,
+    "table": "operation_crew",
+    "foreignKeyCheck": [],
+    "crewRows": 0,
+    "members": 1,
+    "operations": 0
+  },
+  "limits": {
+    "access": "owner-only unchanged",
+    "browserE2E": "PENDING",
+    "remoteCrewLifecycle": "PENDING",
+    "liveConcurrentAssignments": "PENDING",
+    "physicalSeatVerification": "PENDING",
+    "officialTrainingQualifications": "PENDING",
+    "AI": "DEFERRED",
+    "FREE_ONLY": true
+  },
+  "rollback": "Previous canonical deployment 7c0c3998-9b81-4b56-a6a9-ab842df1a444; preserve additive table.",
+  "hpsyn": {
+    "freshnessOperation": "a413635e-bc57-420d-ad0c-d57c67028609",
+    "overall": "UNKNOWN",
+    "toolboxRevision": 28,
+    "skillSnapshot": "a2d091230e10b2212e91d155260dd506849d3da1",
+    "visualEngines": "Brief and advisory optimization only; native rendering not verified",
+    "hooks": "PARTIAL"
+  }
+}
