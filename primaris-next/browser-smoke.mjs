@@ -1,0 +1,64 @@
+// Isolated browser smoke: static assets from the exact checkout; all private APIs deny access.
+import {createServer} from "node:http";
+import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join,resolve,extname,sep} from "node:path";
+import {spawn} from "node:child_process";
+import assert from "node:assert/strict";
+import {setTimeout as sleep} from "node:timers/promises";
+import {NAV} from "./public/model.mjs";
+const root=resolve("public");
+const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".ico":"image/x-icon"};
+const headers=Object.fromEntries((await readFile(join(root,"_headers"),"utf8")).split("\n").filter(l=>/^  [\w-]+:/.test(l)).map(l=>{const i=l.indexOf(":");return [l.slice(2,i),l.slice(i+1).trim()];}));
+const missing=new Set();
+const server=createServer(async(req,res)=>{
+ try{
+  const path=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+  if(path.startsWith("/api/")){res.writeHead(401,{"Content-Type":"application/json","Cache-Control":"no-store"});return res.end('{"error":"authentication_required"}');}
+  const file=resolve(root,"."+ (path==="/"?"/index.html":path));
+  if(!file.startsWith(root+sep)){res.writeHead(403);return res.end();}
+  const b=await readFile(file);res.writeHead(200,{...headers,"Content-Type":mime[extname(file)]||"application/octet-stream"});res.end(b);
+ }catch{missing.add(req.url);res.writeHead(404);res.end("Not found");}
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const origin="http://127.0.0.1:"+server.address().port;
+const profile=await mkdtemp(join(tmpdir(),"primaris-browser-"));
+const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","ignore"]});
+let spawnError;chrome.on("error",e=>spawnError=e);
+let ws;
+const failures=[],exceptions=[],pending=new Map();let seq=0,passed=0;
+const probe=async(fn,ms=8000)=>{const end=Date.now()+ms;while(Date.now()<end){if(spawnError)throw spawnError;try{const v=await fn();if(v)return v;}catch{}await sleep(100);}throw Error("probe timeout");};
+try{
+ const port=await probe(async()=>Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]));
+ const target=await probe(async()=>(await (await fetch("http://127.0.0.1:"+port+"/json/list")).json()).find(x=>x.type==="page"));
+ ws=new WebSocket(target.webSocketDebuggerUrl);
+ await new Promise((ok,no)=>{ws.addEventListener("open",ok,{once:true});ws.addEventListener("error",no,{once:true});});
+ ws.addEventListener("message",ev=>{const p=JSON.parse(ev.data);if(p.id){const f=pending.get(p.id);if(f){pending.delete(p.id);p.error?f.reject(Error(p.error.message)):f.resolve(p.result);}}else if(p.method==="Runtime.exceptionThrown")exceptions.push(p.params.exceptionDetails.exception?.description||p.params.exceptionDetails.text);});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method));},10000);pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)},reject:e=>{clearTimeout(t);reject(e)}});ws.send(JSON.stringify({id,method,params}));});
+ const evaluate=async(expression)=>{const r=await call("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ const check=async(name,fn)=>{try{await fn();passed++;console.log("BROWSER_PASS "+name);}catch(e){failures.push({name,error:e.message});console.log("BROWSER_FAIL "+name+" "+e.message);}};
+ const go=async(id)=>{await evaluate("location.hash="+JSON.stringify("#/"+id));await probe(()=>evaluate("document.body.dataset.route==="+JSON.stringify(id.split("?")[0])));await sleep(160);};
+ await call("Runtime.enable");await call("Page.enable");await call("Network.enable");
+ await call("Network.setBlockedURLs",{urls:["https://*"]});
+ await call("Page.navigate",{url:origin+"/"});
+ await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await call("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+  for(const [id] of NAV){
+   await go(id);
+   const v=await evaluate('JSON.stringify({route:document.body.dataset.route,title:document.title,h1:document.querySelector("#view h1")?.textContent?.trim(),nav:document.querySelectorAll("#navigation [aria-current=page]").length,guide:!!document.querySelector("#primaris-guide"),width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,duplicates:[...document.querySelectorAll("[id]")].map(x=>x.id).filter((x,i,a)=>a.indexOf(x)!==i),broken:[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.src.startsWith(location.origin)&&!x.src.endsWith("/")).map(x=>new URL(x.src).pathname)})');
+   const m=JSON.parse(v);console.log("BROWSER_METRIC "+width+" "+id+" "+JSON.stringify(m));
+   await check(width+" "+id,()=>{assert.equal(m.route,id);assert.ok(m.h1);assert.equal(m.nav,1);assert.ok(m.guide);assert.ok(m.scroll<=m.width+2,"horizontal overflow "+m.scroll+"/"+m.width);assert.deepEqual(m.duplicates,[]);assert.deepEqual(m.broken,[]);});
+  }
+ }
+ await check("mobile menu opens and navigation closes it",async()=>{await evaluate('document.querySelector("#menuToggle").click()');assert.equal(await evaluate('document.querySelector("#menuToggle").getAttribute("aria-expanded")'),"true");await evaluate('document.querySelector("#navigation a[href=\\"#/carrieres\\"]").click()');await probe(()=>evaluate('document.body.dataset.route==="carrieres"'));assert.equal(await evaluate('document.querySelector("#menuToggle").getAttribute("aria-expanded")'),"false");});
+ await check("career search and detail dialog",async()=>{await go("carrieres");await evaluate('(()=>{const x=document.querySelector("#query");x.value="tresorier";x.dispatchEvent(new Event("input",{bubbles:true}));})()');await probe(()=>evaluate('document.querySelectorAll(".career-job").length>0'));await evaluate('document.querySelector(".career-job button").click()');assert.equal(await evaluate('document.querySelector("#detail").open'),true);await evaluate('document.querySelector("#closeDialog").click()');assert.equal(await evaluate('document.querySelector("#detail").open'),false);});
+ await check("skip link preserves current route",async()=>{await go("carrieres");await evaluate('document.querySelector(".skip").click()');await sleep(200);assert.equal(await evaluate('document.body.dataset.route'),"carrieres");assert.equal(await evaluate('document.activeElement.id'),"main");});
+ await check("guide search with source and navigation",async()=>{await evaluate('document.querySelector("#primaris-guide summary").click()');await sleep(120);await evaluate('document.querySelector("[data-guide-examples] button").click();document.querySelector("#primaris-guide form").requestSubmit()');await probe(()=>evaluate('document.querySelector("[data-guide-output] a")!==null'));assert.equal(await evaluate('document.querySelector("[data-guide-output] a").getAttribute("href")'),"#/profil");await evaluate('document.querySelector("[data-guide-output] a").click()');await probe(()=>evaluate('document.body.dataset.route==="profil"'));assert.equal(await evaluate('document.querySelector("#primaris-guide").open'),false);});
+ await check("hangar add via catalog and persist on reload",async()=>{await go("flottes");await evaluate('document.querySelector("button[data-action=hangar]").click()');await go("hangar");assert.ok(await evaluate('document.querySelectorAll("#view button[data-action=hangar]").length>0'));await call("Page.reload");await probe(()=>evaluate('document.body.dataset.route==="hangar"&&document.querySelector("#view button[data-action=hangar]")!==null'));});
+ await check("notice distinguishes local examples from real member data",async()=>{assert.ok(await evaluate('!/aucune connexion à vos comptes réels/.test(document.querySelector(".notice").textContent)'));});
+ await check("no unhandled script exceptions",()=>assert.deepEqual(exceptions,[]));
+ await check("no missing local HTTP resources",()=>assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]));
+ console.log("BROWSER_SUMMARY "+JSON.stringify({passed,failed:failures.length,failures,exceptions,missing:[...missing]}));
+ if(failures.length)process.exitCode=1;
+}finally{ws?.close();chrome.kill();server.close();await sleep(300);await rm(profile,{recursive:true,force:true,maxRetries:3}).catch(()=>{});}
