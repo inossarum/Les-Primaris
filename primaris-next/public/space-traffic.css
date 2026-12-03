@@ -1,0 +1,30 @@
+/* R27.25 — decorative traffic. One isolated layer, no canvas or scroll hijacking. */
+main{isolation:isolate}
+.space-traffic{pointer-events:none;overflow:hidden;position:absolute;inset:0;z-index:-1;isolation:isolate;--traffic-opacity:.24;opacity:var(--traffic-opacity)}
+main>.space-traffic{position:fixed;inset:82px 0 0 0}
+.public-hero>.space-traffic{--traffic-opacity:.86}
+.space-traffic[data-route="flottes"],.space-traffic[data-route="encyclopedie"]{--traffic-opacity:.36}
+.space-traffic[data-route="profil"],.space-traffic[data-route="administration"]{--traffic-opacity:.12}
+.space-traffic[hidden],.space-traffic img[hidden],.traffic-toggle[hidden]{display:none!important}
+.space-traffic-ship{position:absolute;left:calc(-1 * var(--ship-width) - 30px);top:var(--lane-top);width:var(--ship-width);aspect-ratio:2.1/1;--ship-width:clamp(92px,12vw,210px);--lane-top:22%;--flight-time:48s;--flight-delay:-24s;--flight-rise:-14px;animation:primaris-transit var(--flight-time) linear var(--flight-delay) infinite;opacity:.85}
+.space-traffic-ship[data-lane="1"]{--lane-top:43%;--ship-width:clamp(76px,9vw,160px);--flight-time:38s;--flight-delay:-12s;--flight-rise:24px;animation-direction:reverse;opacity:.68}
+.space-traffic-ship[data-lane="2"]{--lane-top:12%;--ship-width:clamp(52px,6vw,108px);--flight-time:26s;--flight-delay:-19s;--flight-rise:8px;opacity:.52}
+.space-traffic-ship[data-lane="3"]{--lane-top:69%;--ship-width:clamp(110px,15vw,260px);--flight-time:66s;--flight-delay:-44s;--flight-rise:-26px;animation-direction:reverse;opacity:.57}
+.space-traffic-ship img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.79) saturate(.62) drop-shadow(0 1px 5px #93b7d255)}
+.space-traffic-ship[data-lane="1"] img,.space-traffic-ship[data-lane="3"] img{transform:scaleX(-1)}
+.space-traffic-ship[data-image="ready"] .space-traffic-silhouette{visibility:hidden}
+.space-traffic-silhouette{position:absolute;inset:21% 5%;background:linear-gradient(170deg,#7f9aaa,#263c50 45%,#102334 70%,#638eaa);clip-path:polygon(0 35%,22% 35%,31% 15%,65% 15%,100% 50%,65% 85%,31% 85%,22% 65%,0 65%)}
+.space-traffic-ship[data-shape="fighter"] .space-traffic-silhouette{clip-path:polygon(0 8%,35% 28%,65% 35%,100% 50%,65% 65%,35% 72%,0 92%,16% 50%)}
+.space-traffic-ship[data-shape="industrial"] .space-traffic-silhouette{clip-path:polygon(0 25%,23% 25%,23% 0,48% 0,48% 28%,83% 28%,100% 50%,83% 72%,48% 72%,48% 100%,23% 100%,23% 75%,0 75%)}
+.space-traffic-ship[data-shape="freighter"] .space-traffic-silhouette{clip-path:polygon(0 16%,56% 16%,56% 29%,85% 29%,100% 50%,85% 71%,56% 71%,56% 84%,0 84%,13% 50%)}
+@keyframes primaris-transit{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(calc(100vw + var(--ship-width) + 60px),var(--flight-rise),0)}}
+.traffic-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-inline-start:.6rem;padding:.35rem .65rem;background:#111e2a;color:var(--accent);border:1px solid #547085;border-radius:var(--radius);font:inherit;white-space:normal;text-align:left}
+.traffic-toggle[aria-pressed="true"]{color:var(--muted)}
+@media(max-width:720px){
+ main>.space-traffic{inset:64px 0 0 0}
+ .public-hero>.space-traffic{--traffic-opacity:.65}
+ .space-traffic-ship{--ship-width:clamp(62px,22vw,120px)}
+ .space-traffic-ship[data-lane="1"]{--ship-width:clamp(52px,17vw,90px)}
+ .traffic-toggle{margin-inline-start:0;margin-top:.35rem;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.space-traffic{display:none!important}.space-traffic-ship{animation:none!important}}
