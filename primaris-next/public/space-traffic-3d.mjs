@@ -1,8 +1,7 @@
 // Optional real geometry. The release manifest is the only admission authority.
-import {SHIP_MODELS} from "./ship-3d-index.mjs";
 export const TRAFFIC_MAX_BYTES=4*1024*1024;
 export const TRAFFIC_MAX_TRIANGLES=120000;
-export function selectTrafficModel(ships,index=SHIP_MODELS){
+export function selectTrafficModel(ships,index=Object.freeze({})){
  for(const ship of ships){
   const id=ship?.id;if(typeof id!=="string"||!/^[a-z0-9-]+$/.test(id)||!Object.hasOwn(index,id))continue;
   const item=index[id]?.lod;
@@ -21,7 +20,7 @@ async function loadTrafficModel(candidate,stage,signal,isLive){
  if(!isLive())return;
  return renderTrafficGlb(stage,bytes,isLive,TRAFFIC_MAX_TRIANGLES);
 }
-export function createTraffic3d({button,load=loadTrafficModel,index=SHIP_MODELS}){
+export function createTraffic3d({button,load=loadTrafficModel,index=Object.freeze({})}){
  let opted=false,entry=null,closed=false;
  function stop(){
   const old=entry;entry=null;if(!old)return;
@@ -30,8 +29,9 @@ export function createTraffic3d({button,load=loadTrafficModel,index=SHIP_MODELS}
  function sync({ships=[],elements=[],enabled=false,compact=false,saveData=false,dialogOpen=false}={}){
   if(closed)return;
   const candidate=!compact&&!saveData?selectTrafficModel(ships,index):null;
-  button.hidden=!candidate;button.disabled=!enabled||dialogOpen;
-  button.setAttribute("aria-pressed",String(opted));
+  button.hidden=compact||saveData||(!candidate&&Object.keys(index).length>0);button.disabled=!enabled||dialogOpen||!candidate;
+  button.textContent=candidate?"Trafic 3D (optionnel)":"Trafic 3D : aucun modèle admis";
+  button.setAttribute("aria-pressed",String(opted&&!!candidate));
   const stage=candidate?elements[ships.findIndex(s=>s.id===candidate.id)]:null;
   if(!opted||!enabled||dialogOpen||!stage){stop();return;}
   if(entry?.id===candidate.id&&entry.stage===stage)return;
