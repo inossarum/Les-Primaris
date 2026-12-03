@@ -43,9 +43,9 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 @keyframes primaris-cinematic-transit{
  0%{transform:translate3d(0,0,0) scale(calc(var(--depth-scale) * .86)) rotate(0deg);opacity:0}
  12%{opacity:.78}
- 50%{transform:translate3d(calc((100vw + var(--ship-width) + 60px) / 2),calc(var(--flight-rise) * .42),0) scale(var(--depth-scale)) rotate(var(--bank));opacity:.9}
+ 50%{transform:translate3d(calc(var(--flight-distance, calc(100vw + var(--ship-width) + 60px)) / 2),calc(var(--flight-rise) * .42),0) scale(var(--depth-scale)) rotate(var(--bank));opacity:.9}
  88%{opacity:.72}
- 100%{transform:translate3d(calc(100vw + var(--ship-width) + 60px),var(--flight-rise),0) scale(calc(var(--depth-scale) * 1.08)) rotate(0deg);opacity:0}
+ 100%{transform:translate3d(var(--flight-distance, calc(100vw + var(--ship-width) + 60px)),var(--flight-rise),0) scale(calc(var(--depth-scale) * 1.08)) rotate(0deg);opacity:0}
 }
 .page-title[data-scene]{--scene-accent:#83b9cc;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:1rem;padding:clamp(1rem,2.4vw,2rem);border:1px solid var(--line);border-left:3px solid var(--scene-accent);background:linear-gradient(105deg,#142333 0%,#101b28 65%,#132331 100%);overflow:hidden}
 .page-title[data-scene]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--scene-accent) 15%,transparent),transparent 65%),repeating-linear-gradient(120deg,transparent 0 42px,#91b4ca0a 43px 44px);opacity:.85}
@@ -76,3 +76,15 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 .space-traffic-ship[data-model3d="ready"] img{visibility:hidden}
 .traffic-glb-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 .space-traffic-ship[data-model3d="ready"] .traffic-glb-canvas{visibility:visible}
+
+/* R27.29: pair choreography with a common travel distance and fixed, non-mirrored spacing. */
+@media(min-width:721px){
+ .space-traffic-ship[data-formation]:not([data-formation="solo"]){--flight-distance:calc(100vw + 660px);--flight-time:56s;--flight-delay:-23s;--lane-top:20%;--flight-rise:-18px;--bank:-2deg;left:-420px;animation-direction:normal}
+ .space-traffic-ship[data-formation="convoy"]{--flight-time:72s;--flight-delay:-39s;--lane-top:59%;--flight-rise:16px;--bank:2deg}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-direction="left"]{animation-direction:reverse}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="large"]{--ship-width:clamp(130px,15vw,230px)}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="medium"]{--ship-width:clamp(95px,10vw,155px)}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="small"]{--ship-width:clamp(45px,5.5vw,86px)}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"]{left:-600px;top:calc(var(--lane-top) + 10%)}
+ .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"][data-direction="left"]{left:-220px}
+}

@@ -83,6 +83,23 @@ export function routeShortcuts(route,nav){const scene=routeScene(route);return s
 const flightDepth=Object.freeze({explorer:"far",freighter:"mid",fighter:"near",industrial:"mid"});
 export function flightProfile(ship,lane){return {depth:Object.hasOwn(flightDepth,ship?.shape)?flightDepth[ship.shape]:"far",direction:lane%2===1?"left":"right"};}
 
+// R27.29: decorative formations, not live fleet telemetry or official game tactics.
+// Pair only the existing exact catalog entries; a missing image never gains a substitute.
+const FORMATIONS=Object.freeze({
+ accueil:[["escort","lead","right"],["convoy","wing","left"],["escort","wing","right"],["convoy","lead","left"]],
+ flottes:[["escort","lead","right"],["convoy","lead","left"],["escort","wing","right"],["convoy","wing","left"]],
+ missions:[["escort","wing","right"],null,["escort","lead","right"]],
+ organisation:[["convoy","lead","right"],null,["convoy","wing","right"]],
+ hangar:[["convoy","wing","left"],["convoy","lead","left"]],
+ marche:[["convoy","wing","right"],["convoy","lead","right"]]
+});
+export function formationFor(route,ship,lane,compact=false){
+ const pair=!compact&&Object.hasOwn(FORMATIONS,route)?FORMATIONS[route][lane]:null;
+ const length=ship?.length;
+ const hull=Number.isFinite(length)&&length>=80?"large":Number.isFinite(length)&&length>=40?"medium":"small";
+ return pair?{kind:pair[0],slot:pair[1],direction:pair[2],hull}:{kind:"solo",slot:"single",direction:lane%2===1?"left":"right",hull};
+}
+
 export function trafficPlan(route,compact=false){
  const ids=Object.hasOwn(profiles,route)?profiles[route]:[];
  return ids.slice(0,compact?2:4).map(i=>TRAFFIC_SHIPS[i]);
@@ -138,7 +155,7 @@ export function mountSpaceTraffic(doc=document,win=window){
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
   if(!enabled){sync3d(plan,[],false);return;}
-  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;entry.el.dataset.direction=flight.direction;if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;const formation=formationFor(route,item,i,compact.matches);entry.el.dataset.direction=formation.direction;entry.el.dataset.formation=formation.kind;entry.el.dataset.slot=formation.slot;entry.el.dataset.hull=formation.hull;if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
   sync3d(plan,active,enabled);
  }

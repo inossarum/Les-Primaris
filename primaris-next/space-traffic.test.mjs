@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {NAV} from "./public/model-core.mjs";
 import {SHIP_CATALOG} from "./public/catalog.mjs";
 import {safeImage} from "./public/ship-media.mjs";
-import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic,routeScene,routeShortcuts,flightProfile} from "./public/space-traffic.mjs";
+import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic,routeScene,routeShortcuts,flightProfile,formationFor} from "./public/space-traffic.mjs";
 test("six unique source references match the existing allowlisted catalog",()=>{
  assert.equal(TRAFFIC_SHIPS.length,6);assert.equal(new Set(TRAFFIC_SHIPS.map(s=>s.slug)).size,6);
  for(const ship of TRAFFIC_SHIPS){assert.equal(ship.url,safeImage(ship.slug));assert.match(ship.url,/^https:\/\/(?:api\.)?fleetyards\.net\//);assert.ok(Object.isFrozen(ship));const model=SHIP_CATALOG.find(x=>x.id===ship.id);assert.ok(model?.inGame&&!model.ground&&model.status==="flight-ready");assert.equal(ship.slug,model.slug);assert.equal(ship.name,model.name);assert.equal(ship.maker,model.maker);assert.equal(ship.length,model.length);}
@@ -71,4 +71,28 @@ test("flight depth and direction derive from the ship and lane",()=>{
  const m=mock();assert.equal(m.layer().children[2].dataset.depth,"near");
  assert.equal(m.layer().children[1].dataset.direction,"left");
  m.route("flottes");assert.equal(m.layer().children[0].dataset.depth,"mid");
+});
+
+test("formations are bounded pairs of exact catalog ships with coherent direction",()=>{
+ for(const [route] of NAV){
+  const plan=trafficPlan(route),groups=new Map();
+  for(let i=0;i<plan.length;i++){
+   const f=formationFor(route,plan[i],i);
+   assert.ok(["large","medium","small"].includes(f.hull));
+   if(f.kind!=="solo"){if(!groups.has(f.kind))groups.set(f.kind,[]);groups.get(f.kind).push(f);}
+   assert.equal(formationFor(route,plan[i],i,true).kind,"solo");
+  }
+  for(const pair of groups.values()){assert.equal(pair.length,2,route);assert.equal(new Set(pair.map(x=>x.direction)).size,1);assert.deepEqual(pair.map(x=>x.slot).sort(),["lead","wing"]);}
+ }
+ assert.equal(formationFor("__proto__",TRAFFIC_SHIPS[0],0).kind,"solo");
+ assert.equal(formationFor("accueil",TRAFFIC_SHIPS[0],0).hull,"large");
+ assert.equal(formationFor("accueil",TRAFFIC_SHIPS[2],2).hull,"small");
+});
+test("formation data is reset on mobile and route changes without additional image requests",()=>{
+ const m=mock();m.idle();assert.equal(m.layer().children[0].dataset.formation,"escort");assert.equal(m.layer().children[2].dataset.slot,"wing");
+ assert.equal(m.layer().children[0].dataset.direction,m.layer().children[2].dataset.direction);
+ assert.equal(m.layer().children[3].dataset.slot,"lead");
+ m.narrow.set(true);assert.equal(m.layer().children.length,2);assert.ok(m.layer().children.every(x=>x.dataset.formation==="solo"));assert.equal(m.srcs.length,4);
+ m.narrow.set(false);m.route("profil");assert.equal(m.layer().children[0].dataset.formation,"solo");assert.equal(m.srcs.length,4);
+ m.controller.destroy();
 });
