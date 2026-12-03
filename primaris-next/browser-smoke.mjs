@@ -110,6 +110,13 @@ try{
   const entry=seen.get(ship.id);console.log("TRAFFIC_LIVE "+JSON.stringify({id:ship.id,state:entry?.state||"missing",width:entry?.width||0,height:entry?.height||0,visible:entry?.visible||false}));
   assert.ok(entry,"not visited");assert.equal(entry.slug,ship.slug);assert.equal(entry.src,ship.url);assert.equal(entry.state,"ready");assert.ok(entry.width>0&&entry.height>0&&entry.visible,"source image did not decode");
  });
+ for(const [route,name] of [["accueil","Seraphim Station"],["organisation","Everus Harbor"],["carrieres","Port Tressler"],["marche","Baijini Point"]])await check("live station "+name,async()=>{
+  await go(route);await ready(route);
+  const readStation=()=>evaluate('(()=>{const i=document.querySelector("#view img[data-station-image]");const c=document.querySelector("#view .station-credit");return i?{state:i.dataset.stationState,width:i.naturalWidth,height:i.naturalHeight,opacity:getComputedStyle(i).opacity,credit:c?.textContent}:null;})()');
+  try{await probe(async()=>{const v=await readStation();return v?.state==="ready"||v?.state==="unavailable"},18000);}catch{}
+  const v=await readStation();console.log("STATION_LIVE "+JSON.stringify({name,...v}));
+  assert.equal(v?.state,"ready");assert.ok(v.width>0&&v.height>0);assert.equal(v.opacity,"1");assert.ok(v.credit.includes(name));
+ });
  await check("no fictional silhouette or automatic model transfer",async()=>{
   assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),0);
   assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
@@ -205,7 +212,7 @@ try{
   for(const [id,name] of Object.entries({"accueil":"Seraphim Station","organisation":"Everus Harbor","carrieres":"Port Tressler","flottes":"Seraphim Station","missions":"Everus Harbor","hangar":"Port Tressler","marche":"Baijini Point","communaute":"Baijini Point"})){
    await go(id);await ready(id);
    const v=await evaluate('(()=>{const e=document.querySelector("#view img[data-station-image]");const c=document.querySelector("#view .station-credit");return {count:document.querySelectorAll("#view img[data-station-image]").length,source:e?.getAttribute("src"),referrer:e?.referrerPolicy,credit:c?.textContent,pointer:e?getComputedStyle(e).pointerEvents:null}})()');
-   assert.equal(v.count,1);assert.ok(v.credit.includes(name));assert.equal(v.referrer,"no-referrer");assert.equal(v.pointer,"none");assert.ok(v.source.startsWith("https://media.starcitizen.tools/")||v.source.startsWith("https://cdn.star-citizen.wiki/"));
+   assert.equal(v.count,1);assert.ok(v.credit.includes(name));await probe(()=>evaluate('document.querySelector("#view img[data-station-image]")?.dataset.stationState==="unavailable"'));assert.equal(await evaluate('getComputedStyle(document.querySelector("#view img[data-station-image]")).opacity'),"0");assert.equal(v.referrer,"no-referrer");assert.equal(v.pointer,"none");assert.ok(v.source.startsWith("https://media.starcitizen.tools/")||v.source.startsWith("https://cdn.star-citizen.wiki/"));
   }
   await go("profil");await ready("profil");assert.equal(await evaluate('document.querySelectorAll("#view img[data-station-image]").length'),0);
  });
