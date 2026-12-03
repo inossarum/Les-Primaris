@@ -144,13 +144,16 @@ try{
    await call("Page.reload",{ignoreCache:true});await probe(()=>evaluate('document.body.dataset.route==="accueil"&&document.querySelectorAll("#navigation a").length===11'));
    await open(cases[1][0]);
    await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
-   await probe(()=>evaluate('document.querySelector("#detail [data-ship3d-panel]")?.textContent==="Visionneuse indisponible."'));
-   assert.ok(await evaluate('!document.querySelector("#detail button[data-ship3d-open]").disabled&&!!document.querySelector("#detail figure")'));
+   await probe(()=>evaluate('!!document.querySelector("#detail [data-ship3d-panel] [role=alert]")'));
+   assert.ok(await evaluate('document.querySelector("#detail button[data-ship3d-open]").disabled&&!!document.querySelector("#detail figure")&&!document.querySelector("#detail [data-ship3d-panel]").hasAttribute("aria-busy")'));
+   assert.ok(await evaluate('document.querySelector("#detail [data-ship3d-panel] [role=alert]").textContent.includes("Le visuel 2D reste accessible")&&!!document.querySelector("#detail button[data-action=reload-module]:not(:disabled)")'));
    assert.ok(injected.some(x=>x.path===metadata&&x.status===503));noModels();
   }finally{faults.delete(metadata);}
  });
- await check("fresh navigation recovers after metadata fault",async()=>{
-  await go("accueil");await call("Page.reload",{ignoreCache:true});await probe(()=>evaluate('document.body.dataset.route==="accueil"&&document.querySelectorAll("#navigation a").length===11'));
+ await check("explicit recovery action reloads and restores metadata",async()=>{
+  const before=count("/");
+  await evaluate('document.querySelector("#detail button[data-action=reload-module]").click()');
+  await probe(()=>count("/")>before);await probe(()=>evaluate('document.body.dataset.route==="flottes"&&document.querySelectorAll("#navigation a").length===11'));await ready("flottes");
   await open(cases[1][0]);await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
   await probe(()=>evaluate('document.querySelector("#detail [data-ship3d-availability]:not([hidden])")?.textContent.startsWith("Qualification technique locale documentée.")'));
   noModels();assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);
