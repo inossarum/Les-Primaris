@@ -43,10 +43,31 @@ try{
  const go=async(id)=>{await evaluate("location.hash="+JSON.stringify("#/"+id));await probe(()=>evaluate("document.body.dataset.route==="+JSON.stringify(id.split("?")[0])));await sleep(160);};
  const ready=async(id)=>{const selectors={flottes:"#results button[data-action=ship]",carrieres:".career-job",communaute:"[data-com=load], [data-community-load]",missions:"[data-op=load], [data-academy-load]",profil:"#remote-member [data-remote-status], #recruit-candidate [data-recruit-status]",hangar:"#remote-member [data-remote-status]",administration:"[data-admin-load], #recruit-admin [data-recruit-status]"};const required=selectors[id]?.split(", ");if(required)await probe(()=>evaluate("["+required.map(x=>"!!document.querySelector("+JSON.stringify(x)+")").join(",")+"].every(Boolean)"));};
  await call("Runtime.enable");await call("Page.enable");await call("Network.enable");
- await call("Network.setBlockedURLs",{urls:["https://*"]});
+ if(!process.argv.includes("--space-traffic-live-only"))await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--holoviewer-local-only")){
+ if(process.argv.includes("--space-traffic-live-only")){
+ // This mode deliberately tests the exact external media, without copying files into Git.
+ const {TRAFFIC_SHIPS}=await import("./public/space-traffic.mjs");
+ await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+ await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ const read=()=>evaluate('(()=>[...document.querySelectorAll(".space-traffic-ship")].map(e=>{const i=e.querySelector("img");return {id:e.dataset.modelId,slug:e.dataset.ship,state:e.dataset.image,src:i.getAttribute("src"),width:i.naturalWidth,height:i.naturalHeight,visible:getComputedStyle(e).visibility==="visible"&&!i.hidden};}))()');
+ const seen=new Map();
+ for(const route of ["accueil","organisation","carrieres"]){
+  await go(route);await ready(route);
+  try{await probe(async()=>{const v=await read();return v.length>0&&v.every(x=>["ready","unavailable"].includes(x.state));},18000);}catch{}
+  for(const entry of await read())seen.set(entry.id,entry);
+ }
+ for(const ship of TRAFFIC_SHIPS)await check("live exact thumbnail "+ship.name,()=>{
+  const entry=seen.get(ship.id);console.log("TRAFFIC_LIVE "+JSON.stringify({id:ship.id,state:entry?.state||"missing",width:entry?.width||0,height:entry?.height||0,visible:entry?.visible||false}));
+  assert.ok(entry,"not visited");assert.equal(entry.slug,ship.slug);assert.equal(entry.src,ship.url);assert.equal(entry.state,"ready");assert.ok(entry.width>0&&entry.height>0&&entry.visible,"source image did not decode");
+ });
+ await check("no fictional silhouette or automatic model transfer",async()=>{
+  assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),0);
+  assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
+  assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);
+ });
+ }else if(process.argv.includes("--holoviewer-local-only")){
  const asset=process.env.PRIMARIS_LOCAL_CARRACK_GLB;if(!asset)throw Error("Set PRIMARIS_LOCAL_CARRACK_GLB to privately qualified Carrack GLB");
  await check("candidate reference not preloaded",async()=>{await go("flottes");await ready("flottes");await evaluate('(()=>{const q=document.querySelector("#query");q.value="Carrack";q.dispatchEvent(new Event("input",{bubbles:true}));})()');await probe(()=>evaluate('!!document.querySelector("button[data-action=ship][data-id=carrack]")'));await evaluate('document.querySelector("button[data-action=ship][data-id=carrack]").click()');assert.equal(requests.filter(x=>x.path.includes("holoviewer-candidates")).length,0);});
  await check("Carrack reference explicitly distinguished from integrated model",async()=>{await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');await probe(()=>evaluate('!!document.querySelector("#detail input[type=file]")'));assert.ok(await evaluate('document.querySelector("[data-ship3d-source]").textContent.includes("non intégré")'));assert.equal(await evaluate('document.querySelector("[data-holoviewer-reference]").getAttribute("href")'),"https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/");assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")).length,0);});
