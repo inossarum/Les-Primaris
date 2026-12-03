@@ -1,0 +1,160 @@
+{
+  "release": "R27.28-ADMITTED-GEOMETRY-TRAFFIC",
+  "status": "PASS_SOURCE_REBUILT_BUNDLE_SYNTHETIC_BROWSER",
+  "baseCommit": "12fc39f771d92daa3fa20a2da0f6b3eb6b7fc217",
+  "testedCommit": "5b1597667ccd7ecabafe54b3973ed579ce5f51bf",
+  "blobs": {
+    "public/space-traffic.mjs": "c8c0fdf1cd53bda66fe64b0565ab794d81f7c90e",
+    "public/space-traffic-3d.mjs": "fd4fd9f2b88d1cb1be6049afaeb14aaf0d7cbf85",
+    "public/space-traffic.css": "f341ff7e5a09bd8c95f0de8ac113314009552574",
+    "public/ship-3d-client.mjs": "c90d1d6d0fc85ea1890f81c7a24cf08fd2061546",
+    "public/ship-3d-model.mjs": "c6ef8cb6b3a0f23a14c9a2090e098e816846ad54",
+    "ship-viewer-source.mjs": "238cf7c9783de68f730157e18b427f0073db34de",
+    "browser-smoke.mjs": "4ea7d3ce4c568dcdf762d40fbb51af7decba9704",
+    "space-traffic-3d.test.mjs": "73ddde4b3a6deb96ad5889a0a154d38c76e62e9a",
+    "workflow": "760f4ccd80edadee559e17224813a7c377379ba9",
+    "public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b"
+  },
+  "policy": {
+    "admission": "Existing release manifest only; exact ID, same-origin LOD path, SHA256 and byte count; static GLB validation; no full geometry fallback or private asset upload.",
+    "maxBytes": 4194304,
+    "maxTriangles": 120000,
+    "simultaneousTrafficCanvases": 1,
+    "drawRateTargetFps": 24,
+    "default": "2D; explicit opt-in; no 3D metadata or renderer preload",
+    "fallback": "Exact source thumbnail or no ship. Mobile, save-data, reduced motion, paused/hidden tab and open details stop optional renderer."
+  },
+  "firstRun": {
+    "runId": 47114211717,
+    "jobId": 144280714095,
+    "conclusion": "failure",
+    "failure": "Strict no-3D-download-before-explicit-use regression: eager index request, 1 instead of 0.",
+    "fix": "Defer module and release index until explicit click; preserve strict original test and add empty-release status."
+  },
+  "qualification": {
+    "runId": 47114683895,
+    "jobId": 144282379355,
+    "conclusion": "success",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.36",
+    "completedTestAt": "2026-12-03T13:21:39.3149413Z",
+    "nodeTests": {
+      "passed": 342,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "--space-traffic-3d-only",
+        "passed": 8,
+        "failed": 0,
+        "scope": "original synthetic QA fixture only, actual four triangles rendered, yaw changes, opt-in and teardown",
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--space-traffic-only",
+        "passed": 30,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--space-traffic-live-only",
+        "passed": 7,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--demand-only",
+        "passed": 28,
+        "failed": 0,
+        "initialModules": 8,
+        "initialEncodedBytes": 76035,
+        "previousEncodedBytes": 74187,
+        "deferred": [],
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "total": 477
+  },
+  "candidateRegistry": {
+    "blob": "965b8c0fcb922c9686258d283e1d2c3d5402e84a",
+    "releaseAuthorized": false,
+    "rows": [
+      {
+        "id": "cutlass",
+        "bytes": 1676252,
+        "triangles": 59808,
+        "rights": "FANKIT_LICENSE_CONDITIONS",
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-orig-600i-explorer",
+        "bytes": 1244724,
+        "triangles": 59966,
+        "rights": "FANKIT_LICENSE_CONDITIONS",
+        "releaseAuthorized": false
+      },
+      {
+        "id": "carrack",
+        "bytes": 1200752,
+        "triangles": 59746,
+        "rights": "REDISTRIBUTION_UNVERIFIED",
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-constellation-mk-iv-andromeda",
+        "bytes": 1279180,
+        "triangles": 59814,
+        "rights": "REDISTRIBUTION_UNVERIFIED",
+        "releaseAuthorized": false
+      },
+      {
+        "id": "prospector",
+        "bytes": 1583580,
+        "triangles": 59746,
+        "rights": "REDISTRIBUTION_UNVERIFIED",
+        "releaseAuthorized": false
+      }
+    ],
+    "missingProof": [
+      "fy-anvl-f7c-hornet-mk-ii"
+    ]
+  },
+  "releaseRunbook": [
+    "Keep source-only index empty until actual local exact LOD files and usage rights are verified.",
+    "Rebuild existing public/ship-viewer.bundle.mjs with npm run build:ship3d in qualified staging; generated bundle was rebuilt only in CI, not changed in Git.",
+    "Admit only rights-qualified exact models through existing release procedure; no separate release index.",
+    "Run real local asset E2E and screenshot-based review before production release."
+  ],
+  "limitations": [
+    "Actual Star Citizen GLB bytes unavailable from offline paired PC; no live mesh test of the six authentic ships this turn.",
+    "Synthetic fixture proves engine, not game model appearance or rights.",
+    "Generated bundle is not committed; source-only runtime remains 2D and truthfully reports empty release registry.",
+    "No deployment, merge, or proprietary binary redistribution. Full Synestra corpus freshness remains UNKNOWN."
+  ],
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_TEMPORARY_CI"
+}
