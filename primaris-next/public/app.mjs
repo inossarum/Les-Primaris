@@ -1,4 +1,5 @@
 import {mountGuide} from "./guide-client.mjs";
+import {mountSpaceTraffic} from "./space-traffic.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
 import {atlasRoute,atlasNav} from "./atlas-nav.mjs";
 import {SHIP_INDEX,DEPARTMENT_INDEX,RANK_INDEX as RANK_GROUPS} from "./catalog-index.mjs";
@@ -98,4 +99,5 @@ document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||dialog.open||!sid
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();document.querySelector("#main").focus();});
 document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("img[data-ship-image]"))return;const figure=img.closest("figure");if(!figure||img.hidden)return;img.hidden=true;const fallback=document.createElement("div");fallback.className="ship-unavailable";fallback.textContent="Visuel momentanément indisponible";figure.prepend(fallback);const credit=figure.querySelector("figcaption");if(credit)credit.textContent="Source : FleetYards";},true);
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
+mountSpaceTraffic();
 })();
