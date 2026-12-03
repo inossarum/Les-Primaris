@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {NAV} from "./public/model-core.mjs";
 import {safeImage} from "./public/ship-media.mjs";
-import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic} from "./public/space-traffic.mjs";
+import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic,routeScene,routeShortcuts,flightProfile} from "./public/space-traffic.mjs";
 test("six unique source references match the existing allowlisted catalog",()=>{
  assert.equal(TRAFFIC_SHIPS.length,6);assert.equal(new Set(TRAFFIC_SHIPS.map(s=>s.slug)).size,6);
  for(const ship of TRAFFIC_SHIPS){assert.equal(ship.url,safeImage(ship.slug));assert.match(ship.url,/^https:\/\/(?:api\.)?fleetyards\.net\//);assert.ok(Object.isFrozen(ship));}
@@ -57,4 +57,17 @@ test("external failure leaves a local silhouette; successful image is decorative
 });
 test("storage denial is nonfatal and the pause control still works",()=>{
  const m=mock({storageFails:true});m.toggle.fire("click");m.idle();assert.equal(m.layer().hidden,true);assert.equal(m.srcs.length,0);m.toggle.fire("click");assert.equal(m.layer().hidden,false);assert.equal(m.srcs.length,4);
+});
+
+test("each route has a coherent scene and safe contextual links",()=>{
+ for(const [id] of NAV){const s=routeScene(id);assert.ok(s?.tone,id);const links=routeShortcuts(id,NAV);assert.equal(links.length,id==="accueil"?0:2);assert.ok(links.every(row=>row[0]!==id&&NAV.includes(row)));assert.equal(new Set(links.map(row=>row[0])).size,links.length);}
+ assert.equal(routeScene("__proto__"),null);assert.deepEqual(routeShortcuts("unknown",NAV),[]);
+});
+test("flight depth and direction derive from the ship and lane",()=>{
+ assert.equal(flightProfile({shape:"fighter"},0).depth,"near");
+ assert.equal(flightProfile({shape:"explorer"},1).direction,"left");
+ assert.equal(flightProfile({shape:"constructor"},0).depth,"far");
+ const m=mock();assert.equal(m.layer().children[2].dataset.depth,"near");
+ assert.equal(m.layer().children[1].dataset.direction,"left");
+ m.route("flottes");assert.equal(m.layer().children[0].dataset.depth,"mid");
 });
