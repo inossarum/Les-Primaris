@@ -1,0 +1,228 @@
+{
+  "release": "R27.34-WINDOWS-QUALIFICATION",
+  "status": "PASS_FULL_STATIC_PORTAL_REGRESSION_VISUAL_REVIEW_PENDING",
+  "testedCommit": "eca8924ebf841392d6e5bdeccaf574cc0a98dcd7",
+  "qualification": {
+    "platform": "Windows",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "chrome": "Installed Google Chrome; version not independently recorded",
+    "checkout": {
+      "verified": true,
+      "cleanBeforeBuild": true,
+      "lockBlob": "648bf3ea8f9b9d6c486f62988c169373b68e525c",
+      "smokeBlob": "27cf3280e99fa0b374aa1a8f7837f06877af4a91",
+      "isolatedFromServedPreview": true
+    },
+    "dependencyInstall": {
+      "lockedPublicRegistry": true,
+      "ignoreScripts": true,
+      "exitCode": 0
+    },
+    "metadataCheck": "PASS",
+    "nodeTests": {
+      "passed": 360,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "rendererBuild": {
+      "exitCode": 0,
+      "reportedSize": "578.0kb",
+      "scope": "QA checkout only; served preview and repository bundle unchanged"
+    },
+    "browserHarness": {
+      "sourceBlob": "27cf3280e99fa0b374aa1a8f7837f06877af4a91",
+      "localOnlyDelta": "Removed --no-sandbox argument to preserve Windows Chrome security sandbox; no test assertions changed",
+      "isolatedProfiles": true,
+      "privateApi": "401 mock"
+    },
+    "browser": [
+      {
+        "mode": "space-traffic-3d-only",
+        "passed": 8,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "space-traffic-only",
+        "passed": 35,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "space-traffic-live-only",
+        "passed": 12,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "demand-only",
+        "passed": 28,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exitCode": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "browserTotal": 145,
+    "total": 505,
+    "liveShips": [
+      {
+        "id": "carrack",
+        "width": 500,
+        "height": 301,
+        "state": "ready",
+        "visible": true
+      },
+      {
+        "id": "cutlass",
+        "width": 500,
+        "height": 379,
+        "state": "ready",
+        "visible": true
+      },
+      {
+        "id": "fy-anvl-f7c-hornet-mk-ii",
+        "width": 500,
+        "height": 373,
+        "state": "ready",
+        "visible": true
+      },
+      {
+        "id": "fy-rsi-constellation-mk-iv-andromeda",
+        "width": 500,
+        "height": 326,
+        "state": "ready",
+        "visible": true
+      },
+      {
+        "id": "prospector",
+        "width": 500,
+        "height": 344,
+        "state": "ready",
+        "visible": true
+      },
+      {
+        "id": "fy-orig-600i-explorer",
+        "width": 500,
+        "height": 321,
+        "state": "ready",
+        "visible": true
+      }
+    ],
+    "liveStations": [
+      {
+        "name": "Seraphim Station",
+        "width": 1200,
+        "height": 675,
+        "state": "ready",
+        "computedOpacity": 1
+      },
+      {
+        "name": "Everus Harbor",
+        "width": 3840,
+        "height": 2160,
+        "state": "ready",
+        "computedOpacity": 1
+      },
+      {
+        "name": "Port Tressler",
+        "width": 2560,
+        "height": 1440,
+        "state": "ready",
+        "computedOpacity": 1
+      },
+      {
+        "name": "Baijini Point",
+        "width": 3840,
+        "height": 2160,
+        "state": "ready",
+        "computedOpacity": 1
+      }
+    ],
+    "initialDemand": {
+      "modules": 8,
+      "bytes": 80624,
+      "deferred": []
+    }
+  },
+  "proof": {
+    "previewHealthReceipt": "eed94136-59be-4429-b139-aa3f74577611",
+    "nodeAndBuildReceipt": "2773dea8-ac42-481d-9611-e3ab7614d665",
+    "browserCompletedReceipt": "f01cbbd0-54ed-44f4-9617-50e982420c39",
+    "browserCompletedAt": "2026-12-03T16:11:41.991152Z",
+    "captureDeniedReceipt": "fdf38c19-7c38-478c-9445-6ca229a5f003",
+    "captureDeniedReason": "PC_TOOL_BLOCKED_COMMAND",
+    "freshnessReceipt": "8e6dee3c-7e19-44e6-9fbf-097bf5846ea3",
+    "freshnessResultSha256": "5ad4462a6fef533e2b4a3ba2f4c5e8de1d0f59ab77c2ee6acab3d14109f2b716"
+  },
+  "hpsyn": {
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "commandBlob": "78f6b686e24457c425a16ad072342f489fb54d70",
+    "overallFreshness": "UNKNOWN",
+    "memoryManifest": "MANQUANTE_404",
+    "nativeEngines": "NOT_ATTESTED",
+    "skills": [
+      "failure-first@1.0.0/373c5f508b3ef91d1ffc1fc5afec7007a643d590",
+      "windows-posix@1.0.0/6b813677f7b439e028a79a2f47a7a4c182cfbcaa",
+      "browser-compatibility-progressive-enhancement@1.0.0/715ca40f6c98104983fc7bddaac017f94a776c81",
+      "semantic-web-implementation@1.0.0/291c352444cb44b3b1f2eb7e5a25f72bffb39ec0",
+      "ui-ux@1.0.0/0a362a0938401674166c7a8b871192fbde602c1a",
+      "superpowers/verification-before-completion"
+    ],
+    "hook": "HTOUR entry read, native hook execution not attested"
+  },
+  "preview": {
+    "sourceCommit": "eca8924ebf841392d6e5bdeccaf574cc0a98dcd7",
+    "httpStatus": 200,
+    "loopbackOnly": true,
+    "verifiedAt": "2026-12-03T16:09:18.476005Z"
+  },
+  "cloudflare": {
+    "productionDeployment": "532247d1-3fc4-44a2-b85c-915b389b3c01",
+    "productionCommit": "b95e66af1aa9289b43d88d0e8395ca4f2e66f430",
+    "mutated": false
+  },
+  "limitations": [
+    "Real-media decoding and computed visibility passed; pixel-level composition review pending. Capture refused; no bypass.",
+    "Synthetic GLB rendering only. Private model registry remains empty; previous private-stage scope denial respected.",
+    "Static portal regression, not authenticated production E2E. Renderer build is QA-local only.",
+    "No GitHub Actions, paid service, merge or deployment."
+  ],
+  "next": [
+    "Owner visual review through existing local preview; address observed layout/composition defects.",
+    "Existing authorized Fan Kit GLB admission runbook and release build remain pending.",
+    "Protected Cloudflare preview only once authorization and cost gates are met."
+  ]
+}
