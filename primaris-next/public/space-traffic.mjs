@@ -1,0 +1,87 @@
+// R27.25: six references projected from ship-media.mjs (c7f1b5179aab253720cde31a2da2c5743bd899f6).
+// External thumbnails only, no proprietary binaries or geometry admitted.
+export const TRAFFIC_SHIPS=Object.freeze([
+  {
+    "slug": "anvl-carrack",
+    "name": "Carrack",
+    "shape": "explorer",
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImQ1NzJhZTQ1LTVkYzMtNGJkYS04ZDdjLTcxMjU2MjFkNTAyYSIsInB1ciI6ImJsb2JfaWQifX0=--d3ea5d091a16336430aa24ca13c66f846d0339f9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  },
+  {
+    "slug": "drak-cutlass-black",
+    "name": "Cutlass Black",
+    "shape": "freighter",
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjgzMzg0MTg3LTYwYjctNDk5MC05MTI4LTllNDlhODQzNGQxOSIsInB1ciI6ImJsb2JfaWQifX0=--fe01dfab1e5651f31322d5fa7b80cb47993525b5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  },
+  {
+    "slug": "anvl-f7c-hornet-mk-ii",
+    "name": "F7C Hornet Mk II",
+    "shape": "fighter",
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImY1MWUwMTE0LTVjM2UtNDUwNC1iMzAzLTk2OWVjNzRhMjc4ZCIsInB1ciI6ImJsb2JfaWQifX0=--68ac82f69cb4ce3c940551064799d6dff04005f7/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  },
+  {
+    "slug": "rsi-constellation-mk-iv-andromeda",
+    "name": "Constellation Andromeda",
+    "shape": "freighter",
+    "url": "https://fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjE3MTcyN2Y4LWYxYzYtNDVlMC1iNjkyLTJkZDdjZGY2YTY2NyIsInB1ciI6ImJsb2JfaWQifX0=--0fef4ffa3ffec41d76680d5c7f072020f6770edf/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  },
+  {
+    "slug": "misc-prospector",
+    "name": "Prospector",
+    "shape": "industrial",
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImUxMzJjMzRiLTRlZTItNGM3Zi04NDFmLTc0NzAyOGZiMTVjOCIsInB1ciI6ImJsb2JfaWQifX0=--9e87e44246a83b1c5b24836cc76d3fd72e6bc53a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  },
+  {
+    "slug": "orig-600i-explorer",
+    "name": "600i Explorer",
+    "shape": "explorer",
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjFmM2EwY2Y1LTdlY2QtNDJhMC04OTcyLWI2M2MwZDJkZDQzYyIsInB1ciI6ImJsb2JfaWQifX0=--b5ad34172984e2f19f8aa86124d352170d93d0e0/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+  }
+].map(Object.freeze));
+const profiles=Object.freeze({accueil:[0,1,2,5],flottes:[3,0,2,1],encyclopedie:[0,5,4],missions:[2,1,3],organisation:[3,0,5],carrieres:[4,1],hangar:[1,3],marche:[4,1],communaute:[0,2],profil:[5],administration:[3]});
+export function trafficPlan(route,compact=false){
+ const ids=Object.hasOwn(profiles,route)?profiles[route]:[];
+ return ids.slice(0,compact?2:4).map(i=>TRAFFIC_SHIPS[i]);
+}
+export function trafficEnabled({paused=false,reduced=false,hidden=false}={}){return !paused&&!reduced&&!hidden;}
+export function mountSpaceTraffic(doc=document,win=window){
+ const main=doc.querySelector("#main"),view=doc.querySelector("#view"),toggle=doc.querySelector("[data-traffic-toggle]");
+ if(!main||!view||!toggle||typeof win.matchMedia!=="function"||typeof win.MutationObserver!=="function")return null;
+ const motion=win.matchMedia("(prefers-reduced-motion: reduce)"),compact=win.matchMedia("(max-width: 720px)");
+ const key="primaris-space-traffic-paused-v1";let paused=false;
+ try{paused=win.localStorage.getItem(key)==="1";}catch{}
+ const layer=doc.createElement("div");layer.className="space-traffic";layer.setAttribute("aria-hidden","true");layer.hidden=true;
+ const pool=new Map();
+ function ship(item){
+  if(pool.has(item.slug))return pool.get(item.slug);
+  const el=doc.createElement("div");el.className="space-traffic-ship";el.dataset.ship=item.slug;el.dataset.shape=item.shape;
+  const fallback=doc.createElement("span");fallback.className="space-traffic-silhouette";el.append(fallback);
+  const img=doc.createElement("img");img.alt="";img.width=500;img.height=500;img.decoding="async";img.referrerPolicy="no-referrer";img.hidden=true;
+  img.addEventListener("load",()=>{img.hidden=false;el.dataset.image="ready";});
+  img.addEventListener("error",()=>{img.hidden=true;el.dataset.image="fallback";});
+  el.append(img);pool.set(item.slug,{el,img,requested:false});return pool.get(item.slug);
+ }
+ function sync(){
+  const route=doc.body.dataset.route,hero=route==="accueil"?view.querySelector(".public-hero"):null;
+  const target=hero||main;
+  if(layer.parentNode!==target){
+   if(hero)hero.insertBefore(layer,hero.querySelector(".hero-shade"));
+   else main.prepend(layer);
+  }
+  const enabled=trafficEnabled({paused,reduced:motion.matches,hidden:doc.hidden});
+  const plan=trafficPlan(route,compact.matches);
+  layer.hidden=!enabled||plan.length===0;layer.dataset.route=route||"";
+  toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
+  toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":paused?"Trafic spatial : en pause":"Trafic spatial : actif";
+  if(!enabled)return;
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);if(!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
+ }
+ function onToggle(){paused=!paused;try{win.localStorage.setItem(key,paused?"1":"0");}catch{}sync();}
+ const observer=new win.MutationObserver(sync);observer.observe(view,{childList:true});
+ observer.observe(doc.body,{attributes:true,attributeFilter:["data-route"]});
+ const listen=(m,fn)=>{if(m.addEventListener){m.addEventListener("change",fn);return ()=>m.removeEventListener("change",fn);}if(m.addListener){m.addListener(fn);return ()=>m.removeListener(fn);}return ()=>{};};
+ const unmotion=listen(motion,sync),uncompact=listen(compact,sync);
+ toggle.addEventListener("click",onToggle);doc.addEventListener("visibilitychange",sync);sync();
+ return {sync,destroy(){observer.disconnect();unmotion();uncompact();toggle.removeEventListener("click",onToggle);doc.removeEventListener("visibilitychange",sync);layer.remove();toggle.hidden=true;pool.clear();}};
+}
