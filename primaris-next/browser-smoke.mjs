@@ -114,6 +114,19 @@ try{
   const s=await state();assert.equal(s.count,1);assert.ok(s.ships<=4);assert.ok(s.overflow<=2);assert.equal(s.pointer,"none");
   if(["profil","administration"].includes(id))assert.equal(s.ships,1);
  });
+ await check("cinematic flight has depth, direction and interpolated keyframes",async()=>{
+  await go("accueil");await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===4});
+  const v=await evaluate('(()=>[...document.querySelectorAll(".space-traffic-ship")].map(e=>({depth:e.dataset.depth,direction:e.dataset.direction,keyframes:e.getAnimations()[0]?.effect.getKeyframes().length,animation:getComputedStyle(e).animationName,transform:getComputedStyle(e).transform})))()');
+  assert.equal(new Set(v.map(x=>x.depth)).size,3);assert.equal(new Set(v.map(x=>x.direction)).size,2);assert.ok(v.every(x=>x.keyframes>=5&&x.animation==="primaris-cinematic-transit"&&x.transform!=="none"));
+ });
+ for(const [id] of NAV.filter(row=>row[0]!=="accueil"))await check("contextual page navigation "+id,async()=>{
+  await go(id);await ready(id);
+  const p=await evaluate('(()=>{const h=document.querySelector("#view .page-title");return h?{tone:h.dataset.scene,heading:h.querySelector("h1")?.textContent,index:h.querySelector(".page-title-index")?.textContent,links:[...h.querySelectorAll(".page-title-links a")].map(a=>a.getAttribute("href"))}:null;})()');
+  assert.ok(p?.tone&&p.heading&&p.index?.includes("/ 11"));assert.equal(p.links.length,2);assert.ok(p.links.every(x=>x!=="#/"+id&&NAV.some(row=>x==="#/"+row[0])));
+ });
+ await check("contextual shortcut actually navigates",async()=>{
+  await go("flottes");await ready("flottes");await evaluate('document.querySelector(".page-title-links a").click()');await probe(()=>evaluate('document.body.dataset.route==="hangar"'));await ready("hangar");
+ });
  await check("mobile traffic bounded at 320px with accessible pause",async()=>{
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await go("accueil");
   await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===2});
