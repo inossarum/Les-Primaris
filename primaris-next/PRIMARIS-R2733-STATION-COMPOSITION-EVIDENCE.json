@@ -1,0 +1,76 @@
+{
+  "release": "R27.33-STATION-COMPOSITION",
+  "status": "PASS_TARGETED_NATIVE_CSS_FULL_PORTAL_PENDING",
+  "baseCommit": "00969f59c33507a09f9289c7ba00cdae02371748",
+  "testedSourceCommit": "89e7f39a2d925e9e6a247edc2190763369c387d6",
+  "blobs": {
+    "public/space-traffic.css": "613d5ceffe743884f65daf0becf22ced176ead4b",
+    "browser-smoke.mjs": "27cf3280e99fa0b374aa1a8f7837f06877af4a91",
+    "public/space-traffic.mjs": "628af38d095596e31dc4a628ac76ea01d33a18d6",
+    "public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b"
+  },
+  "changes": [
+    "Explicit background/photo/traffic/scrim stacking at -4/-3/-2/-1; separate contrast scrim and opaque source credits.",
+    "Progressive CSS :has enhancement keeps old masked photo fallback on unsupported engines.",
+    "Home-only 72-second alternating camera drift with 3.5 percent overscan and ±0.9/0.5 percent translations; runs only when exact photo decoded and traffic active; freezes on existing pause/hidden layer; absent on mobile and reduced motion.",
+    "Existing six ship references, four station references, all trajectories, production model registry and CSP unchanged."
+  ],
+  "qualification": {
+    "browser": "Chromium 144.0.7559.96",
+    "composition": {
+      "baselineBlob": "4da3934e12437c3f2c4009b231c5fe8e6aefc165",
+      "baselinePassed": 4,
+      "baselineFailed": 7,
+      "candidatePassed": 11,
+      "candidateFailed": 0,
+      "scope": "Exact SHA-matched CSS on synthetic bright white SVG photo and ship fixtures in native Chromium/Playwright; no external media. Tests check header and hero layer order, pointer-transparent scrim, solid credit backing, active drift, credit click hit-testing, pause/resume, reduced motion, unavailable photo and 320px reflow.",
+      "desktopViewport": [
+        1440,
+        900
+      ],
+      "mobileViewport": [
+        320,
+        740
+      ],
+      "mobileHorizontalOverflowPx": 0,
+      "screenshotsSha256": {
+        "baseline": "3fdc3d44b26ecfec2bdc2516e4dd321325bb4e87405770b4434298d914e29919",
+        "candidate": "23be079c89f79c0ce3acdfc55be3966f6f662f83cc747b7243c0c5dffc66660a"
+      }
+    },
+    "flightRegression": {
+      "passed": 12,
+      "failed": 0,
+      "scope": "R27.32 isolated native fixture rerun against exact new CSS; verifies geometry, directions, scaling, formation timing, reduced motion and mobile fallback."
+    },
+    "totalTargeted": 23,
+    "fullPortal": "NOT_RUN",
+    "newBrowserSmoke": "TWO NEW CHECKS SYNTAX CHECKED; FULL PORTAL EXECUTION PENDING",
+    "lastFullRegression": {
+      "release": "R27.31",
+      "passed": 500,
+      "runId": 47124487573
+    }
+  },
+  "hpsyn": {
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "commandBlob": "78f6b686e24457c425a16ad072342f489fb54d70",
+    "freshnessOperation": "0139e086-4272-4539-8c9c-c103a2e3e4da",
+    "freshnessResultSha256": "2d4a79ffbbcfe2f0decc9971dbf4a2dfa646eb3c28312f0fd97d01630dca4c0a",
+    "overallFreshness": "UNKNOWN",
+    "memoryManifest": "MANQUANTE_404",
+    "visualEngines": "ADVISORY_ONLY",
+    "nativeFastDoctorPrevise": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Native visual fixture uses synthetic white images; no actual game photo compositing approval, true 3D parallax or full contrast compliance claim.",
+    "Full portal regression pending; no new GitHub Actions due to central policy. No real external image requests tested this revision.",
+    "Private GLB scope denial remains; no repeat or bypass. Public model index empty.",
+    "Cloudflare Pages GET confirmed unchanged latest deployment 532247d1-3fc4-44a2-b85c-915b389b3c01. No deployment, merge or paid service."
+  ],
+  "next": [
+    "Full authorized exact checkout Node and Chromium regression with live station and ship images, matched-view screenshot review.",
+    "Resolve existing authorized local GLB admission scope via existing runbook, not by alternative access.",
+    "Retain source-only candidate; no production release until authorized."
+  ]
+}
