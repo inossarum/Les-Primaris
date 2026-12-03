@@ -104,10 +104,10 @@ try{
   const a=await evaluate('document.querySelector(".space-traffic-ship").getAnimations()[0]?.currentTime');await sleep(250);
   const b=await evaluate('document.querySelector(".space-traffic-ship").getAnimations()[0]?.currentTime');assert.ok(Number.isFinite(a)&&b>a,"animation did not advance");
  });
- await check("blocked external thumbnails keep the original local fallback",async()=>{
-  await probe(async()=>{const s=await state();return s?.fallback.length===4&&s.fallback.every(x=>x==="fallback")});
+ await check("blocked external thumbnails never substitute invented ships",async()=>{
+  await probe(async()=>{const s=await state();return s?.fallback.length===4&&s.fallback.every(x=>x==="unavailable")});
   const s=await state();assert.ok(s.images.every(x=>x.hidden&&x.referrer==="no-referrer"&&/^https:\/\/(?:api\.)?fleetyards\.net\//.test(x.source)));
-  assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),4);
+  assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),0);assert.ok(await evaluate('[...document.querySelectorAll(".space-traffic-ship")].every(e=>getComputedStyle(e).visibility==="hidden"&&!!e.dataset.modelId)'));
  });
  for(const [id] of NAV)await check("traffic route "+id,async()=>{
   await go(id);await ready(id);await probe(async()=>{const s=await state();return s?.route===id&&s.ships>0});
