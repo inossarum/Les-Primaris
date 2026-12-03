@@ -1,4 +1,4 @@
-name: Primaris R27.23 isolated public regression
+name: Primaris R27.24 isolated recovery and responsive regression
 on:
   push:
     branches:
@@ -48,6 +48,11 @@ jobs:
           node -e 'if (process.versions.node.split(".")[0] !== "22") process.exit(1)'
           node generate-ship-3d-availability.mjs --check
           node --test *.test.mjs
+      - name: Chromium availability and explicit recovery
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        env:
+          CHROME_BIN: google-chrome
+        run: node browser-smoke.mjs --ship3d-availability-only
       - name: Chromium synthetic GLB and WebGL viewer
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         env:
