@@ -1,4 +1,3 @@
-import {createTraffic3d,selectTrafficModel} from "./space-traffic-3d.mjs";
 // R27.27: exact flight-ready model IDs and source thumbnails, projected from the existing catalog.
 // External thumbnails only, no proprietary binaries or geometry admitted.
 export const TRAFFIC_SHIPS=Object.freeze([
@@ -97,11 +96,26 @@ export function mountSpaceTraffic(doc=document,win=window){
  try{paused=win.localStorage.getItem(key)==="1";}catch{}
  const layer=doc.createElement("div");layer.className="space-traffic";layer.setAttribute("aria-hidden","true");layer.hidden=true;
  const pool=new Map();let imagesReady=false,idleId=null,timerId=null;
- const dialog=doc.querySelector("#detail");let traffic3d=null,dialogObserver=null;
- if(toggle.parentNode&&selectTrafficModel(TRAFFIC_SHIPS)){
-  const button=doc.createElement("button");button.type="button";button.className="traffic-toggle";button.hidden=true;button.textContent="Trafic 3D (optionnel)";button.title="Maillage allégé autorisé, matériau neutre, un vaisseau à la fois";button.setAttribute("data-traffic-3d-toggle","");toggle.parentNode.append(button);
-  traffic3d=createTraffic3d({button});button.addEventListener("click",()=>{traffic3d.toggle();sync();});
+ const dialog=doc.querySelector("#detail");let traffic3d=null,dialogObserver=null,trafficButton=null,loading3d=false,destroyed=false;
+ if(toggle.parentNode){
+  const button=doc.createElement("button");trafficButton=button;button.type="button";button.className="traffic-toggle";button.hidden=true;button.textContent="Trafic 3D (optionnel)";button.title="Maillage allégé autorisé, matériau neutre, un vaisseau à la fois";button.setAttribute("data-traffic-3d-toggle","");button.setAttribute("aria-pressed","false");toggle.parentNode.append(button);
+  button.addEventListener("click",async()=>{
+   if(traffic3d){traffic3d.toggle();sync();return;}
+   if(loading3d||destroyed||button.disabled||button.hidden)return;
+   loading3d=true;button.textContent="Vérification du trafic 3D…";sync();
+   try{
+    const [{createTraffic3d},{SHIP_MODELS}]=await Promise.all([import("./space-traffic-3d.mjs"),import("./ship-3d-index.mjs")]);
+    if(destroyed)return;
+    traffic3d=createTraffic3d({button,index:SHIP_MODELS});traffic3d.toggle();
+   }catch{if(!destroyed)button.textContent="Réessayer le trafic 3D";}
+   finally{loading3d=false;if(!destroyed)sync();}
+  });
   if(dialog){dialogObserver=new win.MutationObserver(sync);dialogObserver.observe(dialog,{attributes:true,attributeFilter:["open"]});}
+ }
+ function sync3d(plan,elements,enabled){
+  const compactMode=compact.matches,saveData=win.navigator?.connection?.saveData===true,dialogOpen=!!dialog?.open;
+  if(traffic3d){traffic3d.sync({ships:plan,elements,enabled,compact:compactMode,saveData,dialogOpen});return;}
+  if(trafficButton){trafficButton.hidden=compactMode||saveData;trafficButton.disabled=!enabled||dialogOpen||loading3d;}
  }
  function ship(item){
   if(pool.has(item.slug))return pool.get(item.slug);
@@ -123,10 +137,10 @@ export function mountSpaceTraffic(doc=document,win=window){
   layer.hidden=!enabled||plan.length===0;layer.dataset.route=route||"";
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
-  if(!enabled){traffic3d?.sync({ships:plan,enabled:false,compact:compact.matches,saveData:win.navigator?.connection?.saveData===true,dialogOpen:!!dialog?.open});return;}
+  if(!enabled){sync3d(plan,[],false);return;}
   const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;entry.el.dataset.direction=flight.direction;if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
-  traffic3d?.sync({ships:plan,elements:active,enabled,compact:compact.matches,saveData:win.navigator?.connection?.saveData===true,dialogOpen:!!dialog?.open});
+  sync3d(plan,active,enabled);
  }
  function onToggle(){paused=!paused;try{win.localStorage.setItem(key,paused?"1":"0");}catch{}sync();}
  const observer=new win.MutationObserver(sync);observer.observe(view,{childList:true});
@@ -136,5 +150,5 @@ export function mountSpaceTraffic(doc=document,win=window){
  toggle.addEventListener("click",onToggle);doc.addEventListener("visibilitychange",sync);sync();
  const enableImages=()=>{imagesReady=true;sync();};
  if(typeof win.requestIdleCallback==="function")idleId=win.requestIdleCallback(enableImages,{timeout:1500});else timerId=win.setTimeout(enableImages,600);
- return {sync,destroy(){observer.disconnect();dialogObserver?.disconnect();traffic3d?.destroy();unmotion();uncompact();if(idleId!==null)win.cancelIdleCallback?.(idleId);if(timerId!==null)win.clearTimeout(timerId);toggle.removeEventListener("click",onToggle);doc.removeEventListener("visibilitychange",sync);layer.remove();toggle.hidden=true;pool.clear();}};
+ return {sync,destroy(){destroyed=true;observer.disconnect();dialogObserver?.disconnect();if(traffic3d)traffic3d.destroy();else trafficButton?.remove();unmotion();uncompact();if(idleId!==null)win.cancelIdleCallback?.(idleId);if(timerId!==null)win.clearTimeout(timerId);toggle.removeEventListener("click",onToggle);doc.removeEventListener("visibilitychange",sync);layer.remove();toggle.hidden=true;pool.clear();}};
 }
