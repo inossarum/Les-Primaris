@@ -62,7 +62,7 @@ try{
  await go("accueil");
  await check("fixture registry advertises 3D without downloading geometry before opt-in",async()=>{
   await probe(async()=>{const v=await snapshot();return v.hidden===false&&v.pressed==="false"});
-  assert.equal(count(trafficFixturePath),0);assert.equal(count("/ship-viewer.bundle.mjs"),0);
+  assert.equal(count(trafficFixturePath),0);assert.equal(count("/ship-viewer.bundle.mjs"),0);assert.equal(count("/ship-3d-index.mjs"),0);assert.equal(count("/space-traffic-3d.mjs"),0);
  });
  await check("explicit opt-in draws actual synthetic geometry in a single transparent lane",async()=>{
   await evaluate('document.querySelector("[data-traffic-3d-toggle]").click()');
@@ -218,6 +218,15 @@ try{
  await check("traffic never requests models, renderer, or private APIs",()=>{
   assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
   assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);
+ });
+ await check("source-only 3D click explicitly reports no admitted geometry",async()=>{
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});await go("accueil");
+  await probe(()=>evaluate('(()=>{const b=document.querySelector("[data-traffic-3d-toggle]");return b&&!b.hidden&&!b.disabled})()'));
+  assert.equal(requests.filter(x=>x.path==="/ship-3d-index.mjs"||x.path==="/space-traffic-3d.mjs").length,0);
+  await evaluate('document.querySelector("[data-traffic-3d-toggle]").click()');
+  await probe(()=>evaluate('(()=>{const b=document.querySelector("[data-traffic-3d-toggle]");return b?.disabled&&b.textContent.includes("aucun modèle admis")})()'));
+  assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")).length,0);
+  assert.equal(await evaluate('document.querySelectorAll(".traffic-glb-canvas").length'),0);
  });
  }else if(process.argv.includes("--ship3d-availability-only")){
  // Source-only metadata: this mode does not qualify staged release models.
