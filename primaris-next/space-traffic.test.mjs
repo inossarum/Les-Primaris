@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {NAV} from "./public/model-core.mjs";
+import {safeImage} from "./public/ship-media.mjs";
+import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic} from "./public/space-traffic.mjs";
+test("six unique source references match the existing allowlisted catalog",()=>{
+ assert.equal(TRAFFIC_SHIPS.length,6);assert.equal(new Set(TRAFFIC_SHIPS.map(s=>s.slug)).size,6);
+ for(const ship of TRAFFIC_SHIPS){assert.equal(ship.url,safeImage(ship.slug));assert.match(ship.url,/^https:\/\/(?:api\.)?fleetyards\.net\//);assert.ok(Object.isFrozen(ship));}
+});
+test("all eleven routes have bounded distinct traffic; unknown routes fail closed",()=>{
+ assert.equal(NAV.length,11);
+ for(const [route] of NAV){const desktop=trafficPlan(route),mobile=trafficPlan(route,true);assert.ok(desktop.length>=1&&desktop.length<=4,route);assert.ok(mobile.length>=1&&mobile.length<=2,route);assert.equal(new Set(desktop).size,desktop.length);}
+ for(const key of ["constructor","__proto__","unknown",null])assert.deepEqual(trafficPlan(key),[]);
+ assert.equal(trafficPlan("profil").length,1);assert.equal(trafficPlan("administration").length,1);
+});
+test("any pause, visibility or reduced-motion gate stops traffic",()=>{
+ for(const paused of [false,true])for(const reduced of [false,true])for(const hidden of [false,true])assert.equal(trafficEnabled({paused,reduced,hidden}),!paused&&!reduced&&!hidden);
+});
+function mock({reduced=false,compact=false,stored="0",storageFails=false}={}){
+ let srcs=[],idle,observer,removed=0;
+ class El {
+  constructor(tag="div"){this.tag=tag;this.children=[];this.dataset={};this.events=new Map();this.attrs={};this.hidden=false;this.parentNode=null;}
+  set src(v){srcs.push(v);this.source=v;} get src(){return this.source;}
+  append(...els){for(const e of els){e.remove();e.parentNode=this;this.children.push(e);}}
+  prepend(e){this.insertBefore(e,this.children[0]||null);}
+  insertBefore(e,b){e.remove();const i=b===null?this.children.length:this.children.indexOf(b);this.children.splice(i<0?this.children.length:i,0,e);e.parentNode=this;}
+  replaceChildren(...els){for(const child of [...this.children])child.remove();this.append(...els);}
+  remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(e=>e!==this);this.parentNode=null;}}
+  setAttribute(k,v){this.attrs[k]=v;}
+  addEventListener(k,f){this.events.set(k,f);}removeEventListener(k){this.events.delete(k);}
+  fire(k){this.events.get(k)?.();}
+ }
+ const main=new El(),view=new El(),hero=new El(),shade=new El(),toggle=new El("button"),body=new El("body");hero.append(shade);view.append(hero);main.append(view);body.dataset.route="accueil";
+ const doc=new El("document");doc.body=body;doc.createElement=t=>new El(t);doc.querySelector=s=>({"#main":main,"#view":view,"[data-traffic-toggle]":toggle}[s]);view.querySelector=()=>body.dataset.route==="accueil"?hero:null;hero.querySelector=()=>shade;
+ function media(matches){return {matches,change:null,addEventListener(k,f){this.change=f},removeEventListener(){this.change=null},set(v){this.matches=v;this.change?.();}};}
+ const motion=media(reduced),narrow=media(compact);
+ const win={matchMedia:q=>q.includes("reduced-motion")?motion:narrow,MutationObserver:class{constructor(f){observer=f}observe(){}disconnect(){removed++;}},localStorage:{getItem(){if(storageFails)throw Error("storage");return stored},setItem(k,v){if(storageFails)throw Error("storage");stored=v}},requestIdleCallback(f){idle=f;return 1},cancelIdleCallback(){idle=null}};
+ const controller=mountSpaceTraffic(doc,win);const layer=()=>[...hero.children,...main.children].find(e=>e.className==="space-traffic");
+ return {controller,doc,main,view,hero,body,toggle,motion,narrow,layer,get srcs(){return srcs},get stored(){return stored},get removed(){return removed},idle(){idle?.()},route(r){body.dataset.route=r;observer();}};
+}
+test("idle loading, one layer, route reuse, mobile budget and teardown",()=>{
+ const m=mock();assert.equal(m.layer().parentNode,m.hero);assert.equal(m.layer().children.length,4);assert.equal(m.srcs.length,0);m.idle();assert.equal(m.srcs.length,4);
+ m.route("flottes");assert.equal(m.layer().parentNode,m.main);assert.equal(m.layer().children.length,4);assert.equal(m.srcs.length,5);
+ m.route("accueil");assert.equal(m.srcs.length,5);m.narrow.set(true);assert.equal(m.layer().children.length,2);
+ m.controller.destroy();assert.equal(m.layer(),undefined);assert.equal(m.toggle.hidden,true);assert.equal(m.removed,1);
+});
+test("reduced motion, persistent pause and hidden document do not initiate requests",()=>{
+ const m=mock({reduced:true});m.idle();assert.equal(m.srcs.length,0);assert.equal(m.layer().hidden,true);assert.equal(m.toggle.disabled,true);
+ m.motion.set(false);assert.equal(m.srcs.length,4);m.toggle.fire("click");assert.equal(m.stored,"1");assert.equal(m.layer().hidden,true);
+ m.route("encyclopedie");assert.equal(m.srcs.length,4);m.toggle.fire("click");assert.equal(m.stored,"0");assert.equal(m.layer().hidden,false);
+ const p=mock({stored:"1"});p.idle();assert.equal(p.srcs.length,0);assert.equal(p.layer().hidden,true);
+ const h=mock();h.doc.hidden=true;h.doc.fire("visibilitychange");h.idle();assert.equal(h.srcs.length,0);h.doc.hidden=false;h.doc.fire("visibilitychange");assert.equal(h.srcs.length,4);
+});
+test("external failure leaves a local silhouette; successful image is decorative",()=>{
+ const m=mock();m.idle();const ship=m.layer().children[0],img=ship.children[1];img.fire("error");assert.equal(ship.dataset.image,"fallback");assert.equal(img.hidden,true);assert.equal(ship.children[0].className,"space-traffic-silhouette");
+ img.fire("load");assert.equal(ship.dataset.image,"ready");assert.equal(img.hidden,false);assert.equal(img.alt,"");assert.equal(img.referrerPolicy,"no-referrer");assert.equal(m.layer().attrs["aria-hidden"],"true");
+});
+test("storage denial is nonfatal and the pause control still works",()=>{
+ const m=mock({storageFails:true});m.toggle.fire("click");m.idle();assert.equal(m.layer().hidden,true);assert.equal(m.srcs.length,0);m.toggle.fire("click");assert.equal(m.layer().hidden,false);assert.equal(m.srcs.length,4);
+});
