@@ -1,0 +1,115 @@
+{
+  "release": "R27.32-STATION-MANEUVER-DEPTH",
+  "status": "PASS_TARGETED_SCOPE_FULL_PORTAL_PENDING",
+  "baseCommit": "e5e32de19545c026fec232c4c97f46f4808860fa",
+  "testedSourceCommit": "ca584e1ff0efa1ab4144a3b27a56cfd85e2d2368",
+  "blobs": {
+    "public/space-traffic.mjs": "628af38d095596e31dc4a628ac76ea01d33a18d6",
+    "public/space-traffic.css": "4da3934e12437c3f2c4009b231c5fe8e6aefc165",
+    "space-traffic.test.mjs": "81ba1c5097c3e96ec6fc1b101280cc906447d3b2",
+    "browser-smoke.mjs": "ed1f5a5c8f2cd7b9380f8da60919d9b3aa777182",
+    "public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b"
+  },
+  "changes": [
+    "One shared traffic layer in station headers on desktop, clipped to their own bounds; home remains hero-local.",
+    "Coordinated approach/departure scale curves; reverse direction uses complementary curve; 56/72 second existing group timings preserved.",
+    "Header ship width bounded to 130px; CSS container width when available; mobile retains existing simpler transit and reduced motion hides layer.",
+    "No new media, mesh, network dependency, persistent animation timer or WebGL context."
+  ],
+  "qualification": {
+    "v8": {
+      "baselinePassed": 11,
+      "baselineFailed": 2,
+      "candidatePassed": 13,
+      "candidateFailed": 0,
+      "scope": "Exact modified module and tests evaluated in isolated V8 with actual catalog and media data, mock DOM and small assertion adapter. Baseline uses transit stub for not-yet-defined maneuver API."
+    },
+    "chromium": {
+      "version": "144.0.7559.96",
+      "baselineBlob": "f2385b73938a5c7df63d11dc25838eb306fbef71",
+      "baselinePassed": 7,
+      "baselineFailed": 5,
+      "candidateBlob": "4da3934e12437c3f2c4009b231c5fe8e6aefc165",
+      "candidatePassed": 12,
+      "candidateFailed": 0,
+      "scope": "Full exact CSS reconstructed from prior verified local file plus committed deltas; Git hash matches both blobs. Playwright isolated synthetic DOM, no external images. Fixed test harness negative sample time and reran both variants; production CSS unchanged.",
+      "headerWidth": 946,
+      "desktopViewport": [
+        1440,
+        900
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "maxHullWidth": 130,
+      "scaleSamples": [
+        {
+          "maneuver": "approach",
+          "direction": "right",
+          "early": 0.7196446015171726,
+          "late": 0.40029124699720126
+        },
+        {
+          "maneuver": "departure",
+          "direction": "left",
+          "early": 0.5504003396312216,
+          "late": 0.9895110780857838
+        },
+        {
+          "maneuver": "approach",
+          "direction": "right",
+          "early": 1.1694207282577518,
+          "late": 0.6504724014409411
+        },
+        {
+          "maneuver": "departure",
+          "direction": "left",
+          "early": 0.40029124699720126,
+          "late": 0.7196446015171726
+        }
+      ],
+      "checks": [
+        "layer width matches header",
+        "inline container",
+        "pointer transparency",
+        "bounded opacity",
+        "station keyframes",
+        "scale progression",
+        "direction progression",
+        "formation timing",
+        "hull width",
+        "travel distance",
+        "reduced motion",
+        "mobile fallback"
+      ]
+    },
+    "fullPortalRegression": "NOT_RUN",
+    "newBrowserSmoke": "ADDED_AND_SYNTAX_CHECKED_NOT_EXECUTED_IN_FULL_PORTAL",
+    "lastFullRegression": {
+      "release": "R27.31",
+      "testedCommit": "8557340a46709f8f6089fec5140e4926b02f55b0",
+      "passed": 500,
+      "runId": 47124487573
+    }
+  },
+  "hpsyn": {
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "freshnessOperation": "d769ba03-ee0b-428c-88a3-5c56d6c12490",
+    "freshnessResultSha256": "60a0e9bc94564804486a15869efbae88ba9a89c9702e136338fccb8f0470f47e",
+    "overallFreshness": "UNKNOWN",
+    "visualEngines": "ADVISORY_ONLY",
+    "nativeFastDoctorPrevise": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Decorative apparent depth; no actual docking simulation, station geometry, true parallax or real model orientation proof.",
+    "Native CSS fixture and V8 tests are targeted, not complete Node/portal regression or live-image visual compositing approval.",
+    "No private GLB access retried after prior LOCAL_SCOPE_DENIED; release index empty. Bridge device online.",
+    "Cloudflare Pages read-only latest deployment unchanged: 532247d1-3fc4-44a2-b85c-915b389b3c01. No deployment, merge or new CI workflow."
+  ],
+  "next": [
+    "Run full authorized exact-checkout portal regression; review actual ship and station composition in motion on desktop/mobile.",
+    "Qualify permitted real GLB assets via existing runbook and authorized scope.",
+    "No production release before explicit authorization."
+  ]
+}
