@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {NAV} from "./public/model-core.mjs";
+import {SHIP_CATALOG} from "./public/catalog.mjs";
 import {safeImage} from "./public/ship-media.mjs";
 import {TRAFFIC_SHIPS,trafficPlan,trafficEnabled,mountSpaceTraffic,routeScene,routeShortcuts,flightProfile} from "./public/space-traffic.mjs";
 test("six unique source references match the existing allowlisted catalog",()=>{
  assert.equal(TRAFFIC_SHIPS.length,6);assert.equal(new Set(TRAFFIC_SHIPS.map(s=>s.slug)).size,6);
- for(const ship of TRAFFIC_SHIPS){assert.equal(ship.url,safeImage(ship.slug));assert.match(ship.url,/^https:\/\/(?:api\.)?fleetyards\.net\//);assert.ok(Object.isFrozen(ship));}
+ for(const ship of TRAFFIC_SHIPS){assert.equal(ship.url,safeImage(ship.slug));assert.match(ship.url,/^https:\/\/(?:api\.)?fleetyards\.net\//);assert.ok(Object.isFrozen(ship));const model=SHIP_CATALOG.find(x=>x.id===ship.id);assert.ok(model?.inGame&&!model.ground&&model.status==="flight-ready");assert.equal(ship.slug,model.slug);assert.equal(ship.name,model.name);assert.equal(ship.maker,model.maker);assert.equal(ship.length,model.length);}
 });
 test("all eleven routes have bounded distinct traffic; unknown routes fail closed",()=>{
  assert.equal(NAV.length,11);
@@ -51,8 +52,8 @@ test("reduced motion, persistent pause and hidden document do not initiate reque
  const p=mock({stored:"1"});p.idle();assert.equal(p.srcs.length,0);assert.equal(p.layer().hidden,true);
  const h=mock();h.doc.hidden=true;h.doc.fire("visibilitychange");h.idle();assert.equal(h.srcs.length,0);h.doc.hidden=false;h.doc.fire("visibilitychange");assert.equal(h.srcs.length,4);
 });
-test("external failure leaves a local silhouette; successful image is decorative",()=>{
- const m=mock();m.idle();const ship=m.layer().children[0],img=ship.children[1];img.fire("error");assert.equal(ship.dataset.image,"fallback");assert.equal(img.hidden,true);assert.equal(ship.children[0].className,"space-traffic-silhouette");
+test("external failure omits the ship; successful exact image is decorative",()=>{
+ const m=mock();m.idle();const ship=m.layer().children[0],img=ship.children[0];assert.equal(ship.children.length,1);assert.equal(ship.dataset.modelId,TRAFFIC_SHIPS[0].id);img.fire("error");assert.equal(ship.dataset.image,"unavailable");assert.equal(img.hidden,true);
  img.fire("load");assert.equal(ship.dataset.image,"ready");assert.equal(img.hidden,false);assert.equal(img.alt,"");assert.equal(img.referrerPolicy,"no-referrer");assert.equal(m.layer().attrs["aria-hidden"],"true");
 });
 test("storage denial is nonfatal and the pause control still works",()=>{
