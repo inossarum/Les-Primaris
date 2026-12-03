@@ -34,3 +34,44 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 @media(min-width:721px) and (max-width:1100px){main>.space-traffic{left:205px}}
 @media(min-width:721px){.page-title{padding-inline:1.15rem;border-left:2px solid #547085;background:linear-gradient(90deg,#142333c4,transparent 82%)}.page-title p{color:#c2d0d9}}
 .traffic-toggle[aria-pressed="true"]:not(:disabled){background:#0b1521;border-style:dashed}
+
+/* R27.26 — layered flight choreography and route-specific editorial hierarchy.
+   Only transform/opacity animate; static scenes and native links survive reduced motion. */
+.space-traffic-ship{--depth-scale:.82;--bank:-3deg;--glow:#75c5de;--flight-rise:-24px;--flight-time:57s;animation-name:primaris-cinematic-transit;opacity:0}
+.space-traffic-ship[data-depth="far"]{--depth-scale:.64;--glow:#87b7c8}
+.space-traffic-ship[data-depth="mid"]{--depth-scale:.88;--glow:#8cd6ee}
+.space-traffic-ship[data-depth="near"]{--depth-scale:1.04;--glow:#b0d7fa}
+.space-traffic-ship[data-lane="1"]{--bank:4deg;--flight-rise:30px}
+.space-traffic-ship[data-lane="2"]{--bank:-7deg;--flight-rise:18px}
+.space-traffic-ship[data-lane="3"]{--bank:3deg;--flight-rise:-36px}
+.space-traffic-ship[data-direction="left"] .space-traffic-silhouette{transform:scaleX(-1)}
+.space-traffic-ship::before{content:"";position:absolute;left:1%;top:46%;width:26%;height:8%;border-radius:50%;background:linear-gradient(90deg,transparent,var(--glow));opacity:.42;transform:translateX(-85%);filter:blur(1px)}
+.space-traffic-ship[data-direction="left"]::before{left:auto;right:1%;transform:translateX(85%) scaleX(-1)}
+.space-traffic-ship[data-depth="far"]::before{opacity:.23}
+.space-traffic-ship[data-image="ready"] img{filter:brightness(.88) saturate(.72) drop-shadow(0 1px 5px #93b7d233)}
+.space-traffic-ship[data-depth="far"] img{filter:brightness(.65) saturate(.55)}
+@keyframes primaris-cinematic-transit{
+ 0%{transform:translate3d(0,0,0) scale(calc(var(--depth-scale) * .86)) rotate(0deg);opacity:0}
+ 12%{opacity:.78}
+ 50%{transform:translate3d(calc((100vw + var(--ship-width) + 60px) / 2),calc(var(--flight-rise) * .42),0) scale(var(--depth-scale)) rotate(var(--bank));opacity:.9}
+ 88%{opacity:.72}
+ 100%{transform:translate3d(calc(100vw + var(--ship-width) + 60px),var(--flight-rise),0) scale(calc(var(--depth-scale) * 1.08)) rotate(0deg);opacity:0}
+}
+.page-title[data-scene]{--scene-accent:#83b9cc;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:1rem;padding:clamp(1rem,2.4vw,2rem);border:1px solid var(--line);border-left:3px solid var(--scene-accent);background:linear-gradient(105deg,#142333 0%,#101b28 65%,#132331 100%);overflow:hidden}
+.page-title[data-scene]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--scene-accent) 15%,transparent),transparent 65%),repeating-linear-gradient(120deg,transparent 0 42px,#91b4ca0a 43px 44px);opacity:.85}
+.page-title[data-scene="command"]{--scene-accent:#d9b477}
+.page-title[data-scene="civil"]{--scene-accent:#9bbfbe}
+.page-title[data-scene="fleet"]{--scene-accent:#8ed2ed}
+.page-title[data-scene="exploration"]{--scene-accent:#a8b8ec}
+.page-title[data-scene="industry"]{--scene-accent:#d0aa81}
+.page-title[data-scene="quiet"]{--scene-accent:#8e9ba8}
+.page-title[data-scene] .page-title-copy{min-width:0;overflow-wrap:anywhere}
+.page-title[data-scene] h1{font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.08}
+.page-title[data-scene] p{color:#c2d0d9}
+.page-title-index{display:block;color:var(--scene-accent);font:600 .72rem/1.5 var(--mono);letter-spacing:.1em;margin-bottom:.6rem}
+.page-title-links{display:grid;gap:.45rem;min-width:0}
+.page-title-links a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:44px;padding:.5rem .75rem;border:1px solid #547085;border-radius:var(--radius);background:#101b28;color:#e0edf3;font-size:.82rem;overflow-wrap:anywhere}
+.page-title-links a:hover{border-color:var(--scene-accent)}
+@media(max-width:850px){.page-title[data-scene]{grid-template-columns:minmax(0,1fr)}.page-title-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.page-title-links{grid-template-columns:minmax(0,1fr)}.page-title[data-scene]{padding:.85rem}}
+@media(prefers-reduced-motion:reduce){.space-traffic-ship{animation:none!important}}
