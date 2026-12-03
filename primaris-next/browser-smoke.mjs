@@ -198,8 +198,12 @@ try{
  });
  await check("escort and convoy share timing and direction without additional ships",async()=>{
   await go("accueil");await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===4});
-  const groups=await evaluate('(()=>[...document.querySelectorAll(".space-traffic-ship")].map(e=>{const s=getComputedStyle(e);return {group:e.dataset.formation,slot:e.dataset.slot,direction:e.dataset.direction,time:s.animationDuration,delay:s.animationDelay,reverse:s.animationDirection,left:s.left}}))()');
+  const groups=await evaluate('(()=>[...document.querySelectorAll(".space-traffic-ship")].map(e=>{const s=getComputedStyle(e);return {group:e.dataset.formation,slot:e.dataset.slot,direction:e.dataset.direction,time:s.animationDuration,delay:s.animationDelay,reverse:s.animationDirection,left:s.left,top:s.top}}))()');
   for(const name of ["escort","convoy"]){const pair=groups.filter(x=>x.group===name);assert.equal(pair.length,2);assert.equal(pair[0].direction,pair[1].direction);assert.equal(pair[0].time,pair[1].time);assert.equal(pair[0].delay,pair[1].delay);assert.equal(pair[0].reverse,pair[1].reverse);assert.notEqual(pair[0].left,pair[1].left);}
+  const escort=groups.filter(x=>x.group==="escort"),convoy=groups.filter(x=>x.group==="convoy");
+  assert.ok(escort.every(x=>x.time==="56s"&&x.reverse==="normal"));
+  assert.ok(convoy.every(x=>x.time==="72s"&&x.reverse==="reverse"));
+  assert.ok(Math.max(...escort.map(x=>parseFloat(x.top)))<Math.min(...convoy.map(x=>parseFloat(x.top))));
  });
  await check("mobile traffic bounded at 320px with accessible pause",async()=>{
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await go("accueil");

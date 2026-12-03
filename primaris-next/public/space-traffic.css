@@ -80,7 +80,7 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 /* R27.29: pair choreography with a common travel distance and fixed, non-mirrored spacing. */
 @media(min-width:721px){
  .space-traffic-ship[data-formation]:not([data-formation="solo"]){--flight-distance:calc(100vw + 660px);--flight-time:56s;--flight-delay:-23s;--lane-top:20%;--flight-rise:-18px;--bank:-2deg;left:-420px;animation-direction:normal}
- .space-traffic-ship[data-formation="convoy"]{--flight-time:72s;--flight-delay:-39s;--lane-top:59%;--flight-rise:16px;--bank:2deg}
+ .space-traffic-ship[data-formation="convoy"][data-direction]{--flight-time:72s;--flight-delay:-39s;--lane-top:59%;--flight-rise:16px;--bank:2deg}
  .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-direction="left"]{animation-direction:reverse}
  .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="large"]{--ship-width:clamp(130px,15vw,230px)}
  .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="medium"]{--ship-width:clamp(95px,10vw,155px)}
