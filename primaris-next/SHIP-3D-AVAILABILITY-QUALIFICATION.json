@@ -104,9 +104,10 @@
       "p": 21,
       "r": 1
     },
-    "generatedModuleUtf8Bytes": 7423,
+    "generatedModuleUtf8Bytes": 7468,
     "initialImportGraph": "app.mjs unchanged; metadata dependency added to lazy ship-3d-client only; actual request counts pending browser test",
-    "newModelDownloads": 0
+    "newModelDownloads": 0,
+    "generatedModuleCodeUnits": 7423
   },
   "limitations": [
     "No local PC operations. No 17 shared-reference render checks. No independent full Node regression or browser QA. No production deployment. No redistribution authority."
