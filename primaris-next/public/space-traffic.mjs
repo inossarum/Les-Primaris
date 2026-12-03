@@ -39,6 +39,26 @@ export const TRAFFIC_SHIPS=Object.freeze([
   }
 ].map(Object.freeze));
 const profiles=Object.freeze({accueil:[0,1,2,5],flottes:[3,0,2,1],encyclopedie:[0,5,4],missions:[2,1,3],organisation:[3,0,5],carrieres:[4,1],hangar:[1,3],marche:[4,1],communaute:[0,2],profil:[5],administration:[3]});
+// R27.26: editorial navigation and cinematic depth share the existing route identity.
+// No live telemetry, invented member counts, or extra network dependencies.
+export const ROUTE_SCENES=Object.freeze({
+ accueil:{tone:"frontier",links:[]},
+ organisation:{tone:"command",links:["carrieres","missions"]},
+ carrieres:{tone:"civil",links:["organisation","flottes"]},
+ flottes:{tone:"fleet",links:["hangar","missions"]},
+ missions:{tone:"command",links:["flottes","communaute"]},
+ hangar:{tone:"fleet",links:["flottes","profil"]},
+ encyclopedie:{tone:"exploration",links:["flottes","marche"]},
+ marche:{tone:"industry",links:["encyclopedie","hangar"]},
+ communaute:{tone:"civil",links:["missions","profil"]},
+ profil:{tone:"quiet",links:["hangar","communaute"]},
+ administration:{tone:"quiet",links:["organisation","profil"]}
+});
+export function routeScene(route){return Object.hasOwn(ROUTE_SCENES,route)?ROUTE_SCENES[route]:null;}
+export function routeShortcuts(route,nav){const scene=routeScene(route);return scene?scene.links.map(id=>nav.find(row=>row[0]===id)).filter(Boolean):[];}
+const flightDepth=Object.freeze({explorer:"far",freighter:"mid",fighter:"near",industrial:"mid"});
+export function flightProfile(ship,lane){return {depth:flightDepth[ship?.shape]||"far",direction:lane%2===1?"left":"right"};}
+
 export function trafficPlan(route,compact=false){
  const ids=Object.hasOwn(profiles,route)?profiles[route]:[];
  return ids.slice(0,compact?2:4).map(i=>TRAFFIC_SHIPS[i]);
@@ -74,7 +94,7 @@ export function mountSpaceTraffic(doc=document,win=window){
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
   if(!enabled)return;
-  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;entry.el.dataset.direction=flight.direction;if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
  }
  function onToggle(){paused=!paused;try{win.localStorage.setItem(key,paused?"1":"0");}catch{}sync();}
