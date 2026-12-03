@@ -1,5 +1,6 @@
 import {validateLocalGlb,MAX_GLB_BYTES} from "./ship-3d-policy.mjs";
 import {SHIP_MODELS} from "./ship-3d-index.mjs";
+import {describeShip3dAvailability} from "./ship-3d-availability.mjs";
 import {HOLOVIEWER_SOURCE,HOLOVIEWER_CANDIDATES} from "./holoviewer-candidates.mjs";
 const notice="This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.";
 async function readModel(item,id,signal,lod=false){
@@ -11,11 +12,12 @@ async function readModel(item,id,signal,lod=false){
  const digest=[...new Uint8Array(await crypto.subtle.digest("SHA-256",out))].map(x=>x.toString(16).padStart(2,"0")).join("");if(digest!==item.sha256)throw Error("Empreinte invalide");return out.buffer;
 }
 export function mountShip3d(panel,dialog,shipId){
- panel.innerHTML='<p data-ship3d-source></p><p data-ship3d-credit></p><div data-ship3d-quality class="actions"></div><details><summary>Importer un fichier 3D local (optionnel)</summary><p>GLB autorisé : géométrie statique non compressée, sans textures, 20 Mio max. Le fichier reste sur cet appareil.</p><label>Fichier GLB <input type="file" accept=".glb,model/gltf-binary"></label></details><p role="status" data-ship3d-status></p><div data-ship3d-stage></div>';
+ panel.innerHTML='<p data-ship3d-source></p><p data-ship3d-availability hidden></p><p data-ship3d-credit></p><div data-ship3d-quality class="actions"></div><details><summary>Importer un fichier 3D local (optionnel)</summary><p>GLB autorisé : géométrie statique non compressée, sans textures, 20 Mio max. Le fichier reste sur cet appareil.</p><label>Fichier GLB <input type="file" accept=".glb,model/gltf-binary"></label></details><p role="status" data-ship3d-status></p><div data-ship3d-stage></div>';
  const input=panel.querySelector("input"),status=panel.querySelector("[data-ship3d-status]"),stage=panel.querySelector("[data-ship3d-stage]"),source=panel.querySelector("[data-ship3d-source]"),credit=panel.querySelector("[data-ship3d-credit]");
  const item=Object.hasOwn(SHIP_MODELS,shipId)?SHIP_MODELS[shipId]:null;
  source.textContent=item?"Holoviewer officiel CIG — Fankit du 19 novembre 2025. Géométrie convertie, matériau neutre, sans textures.":"Aucun Holoviewer officiel intégré pour ce modèle. Visionneuse locale disponible.";
  if(item){credit.textContent=notice;credit.className="ship-3d-credit";}
+ if(!item){const availability=panel.querySelector("[data-ship3d-availability]");availability.textContent=describeShip3dAvailability(shipId);availability.hidden=false;}
  if(!item&&Object.hasOwn(HOLOVIEWER_CANDIDATES,shipId)){
   source.textContent="Référence Holoviewer recensée : "+HOLOVIEWER_CANDIDATES[shipId]+". Modèle non intégré au site ; visionneuse locale disponible.";
   const link=document.createElement("a");link.href=HOLOVIEWER_SOURCE;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Consulter le répertoire externe des références ↗";link.setAttribute("data-holoviewer-reference","");source.append(document.createElement("br"),link);

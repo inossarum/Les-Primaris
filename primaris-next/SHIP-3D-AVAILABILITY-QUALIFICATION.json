@@ -1,0 +1,126 @@
+{
+  "release": "R27.20-ONLINE-AVAILABILITY",
+  "baseCommit": "62e902b6e73d21df227aba45d2d533567ea572fc",
+  "registryBlob": "965b8c0fcb922c9686258d283e1d2c3d5402e84a",
+  "inventoryBlob": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90",
+  "status": "CANDIDATE_PURE_JS_CHECKS_PASS_BROWSER_PENDING",
+  "decision": "Read-only compact availability projection, loaded only through existing lazy 3D client; no new API, no asset loading from metadata, no duplicate release authority. Existing SHIP_MODELS remains sole integrated model index.",
+  "tests": {
+    "baselineComparison": {
+      "scope": "Prior metadata behavior reconstructed from the exact published candidate map; not a native browser or full TDD RED run",
+      "results": [
+        {
+          "name": "251 catalog IDs, exact status counts and Fankit not admitted",
+          "pass": false,
+          "error": "count"
+        },
+        {
+          "name": "shared references remain distinct from exact geometry",
+          "pass": false,
+          "error": "shared"
+        },
+        {
+          "name": "missing source leads and unresolved proof are not availability",
+          "pass": false,
+          "error": "lead"
+        },
+        {
+          "name": "unknown and inherited IDs fail closed",
+          "pass": false,
+          "error": "unknown"
+        },
+        {
+          "name": "rejects release authorization in evidence registry",
+          "pass": false,
+          "error": "Expected rejection"
+        },
+        {
+          "name": "rejects duplicate, missing and unknown identities",
+          "pass": false,
+          "error": "Expected rejection"
+        },
+        {
+          "name": "rejects invalid status, rights and contradictory source lead",
+          "pass": false,
+          "error": "Expected rejection"
+        },
+        {
+          "name": "projection contains only IDs and status codes, no paths hashes or permission",
+          "pass": false,
+          "error": "projection"
+        }
+      ]
+    },
+    "pureJs": {
+      "scope": "Direct execution of the same JavaScript functions serialized into generator, module and regression tests in the isolated JS tool",
+      "results": [
+        {
+          "name": "251 catalog IDs, exact status counts and Fankit not admitted",
+          "pass": true
+        },
+        {
+          "name": "shared references remain distinct from exact geometry",
+          "pass": true
+        },
+        {
+          "name": "missing source leads and unresolved proof are not availability",
+          "pass": true
+        },
+        {
+          "name": "unknown and inherited IDs fail closed",
+          "pass": true
+        },
+        {
+          "name": "rejects release authorization in evidence registry",
+          "pass": true
+        },
+        {
+          "name": "rejects duplicate, missing and unknown identities",
+          "pass": true
+        },
+        {
+          "name": "rejects invalid status, rights and contradictory source lead",
+          "pass": true
+        },
+        {
+          "name": "projection contains only IDs and status codes, no paths hashes or permission",
+          "pass": true
+        }
+      ],
+      "all251UnstagedLabelsNonIntegrated": true
+    },
+    "nativeNode": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "queuedBridgeOperations": "UNTOUCHED"
+  },
+  "metrics": {
+    "catalogCount": 251,
+    "states": {
+      "q": 181,
+      "l": 6,
+      "f": 14,
+      "m": 13,
+      "s": 15,
+      "p": 21,
+      "r": 1
+    },
+    "generatedModuleUtf8Bytes": 7423,
+    "initialImportGraph": "app.mjs unchanged; metadata dependency added to lazy ship-3d-client only; actual request counts pending browser test",
+    "newModelDownloads": 0
+  },
+  "limitations": [
+    "No local PC operations. No 17 shared-reference render checks. No independent full Node regression or browser QA. No production deployment. No redistribution authority."
+  ],
+  "recovery": {
+    "run": [
+      "node generate-ship-3d-availability.mjs --check",
+      "node --test ship-3d-availability.test.mjs",
+      "node --test *.test.mjs",
+      "node browser-smoke.mjs --ship3d-only",
+      "node browser-smoke.mjs --holoviewer-local-only",
+      "node browser-smoke.mjs --demand-only"
+    ],
+    "note": "First reconcile the four outstanding Bridge requests, then fast-forward local branch without overwriting tracked or pending changes. Regenerate projection after registry evidence changes."
+  },
+  "billing": "FREE_ONLY"
+}
