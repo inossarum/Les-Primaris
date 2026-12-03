@@ -1,0 +1,134 @@
+{
+  "release": "R27.35-FOREGROUND-FLYBY",
+  "status": "PASS_FULL_STATIC_PORTAL_REGRESSION_VISUAL_APPROVAL_PENDING",
+  "baseCommit": "6298e3ec3adfdeb5d5e487311766787819b422b2",
+  "baselineSource": "eca8924ebf841392d6e5bdeccaf574cc0a98dcd7",
+  "blobs": {
+    "primaris-next/public/space-traffic.css": "902ab687917e99d7b12490f828be191531e98db0",
+    "primaris-next/browser-smoke.mjs": "28736c8dad042a72484c408c718c82b761e58bdf",
+    "windowsHarness": "e442be4d3bcb4a13bbbb62585e9ef3edb2b51ba7"
+  },
+  "change": "Wide desktop (>=1101px) home convoy only: foreground large 600i, uncluttered wing spacing, exact existing source image, no new requests, no new animation or geometry. Other routes, mobile, timings and pause unchanged.",
+  "tests": {
+    "red": {
+      "receipt": "e66ece05-1b3f-4cc2-a416-7cba295413ab",
+      "passed": 35,
+      "failed": 1,
+      "expectedFailure": "large hull is not perceptibly foreground",
+      "leadWidth1440": 113.06915283203125
+    },
+    "green": {
+      "receipt": "2cd4e23f-2e9f-4801-84f6-9dd8f981da12",
+      "passed": 36,
+      "failed": 0,
+      "measurements": [
+        {
+          "viewport": 1440,
+          "leadWidth": 328.14947509765625,
+          "leadRight": 1240.8929443359375,
+          "wingLeft": 1297.91357421875,
+          "layerRight": 1425
+        },
+        {
+          "viewport": 1280,
+          "leadWidth": 296.48065185546875,
+          "leadRight": 1107.5614013671875,
+          "wingLeft": 1195.590087890625,
+          "layerRight": 1265
+        }
+      ],
+      "scope": "Bounding rectangles in exact portal at a sampled common flight phase. No pixel-level or entire-flight collision claim."
+    },
+    "regression": {
+      "receipt": "b5aaa22d-fa5a-4d1c-800f-4d2bcdfe58b3",
+      "node": {
+        "version": "24.19.0",
+        "passed": 360,
+        "failed": 0
+      },
+      "browser": [
+        {
+          "mode": "space-traffic-3d-only",
+          "passed": 8,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "space-traffic-only",
+          "passed": 36,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "space-traffic-live-only",
+          "passed": 12,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "ship3d-availability-only",
+          "passed": 18,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "ship3d-only",
+          "passed": 6,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "demand-only",
+          "passed": 28,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        },
+        {
+          "mode": "visual-only",
+          "passed": 38,
+          "failed": 0,
+          "exceptions": [],
+          "missing": []
+        }
+      ],
+      "browserTotal": 146,
+      "total": 506,
+      "media": {
+        "ships": 6,
+        "stations": 4
+      },
+      "initialDemand": {
+        "modules": 8,
+        "bytes": 80624,
+        "deferred": []
+      },
+      "renderer": "Reuse exact QA-local build from R27.34; renderer source and bundle in public repository unchanged",
+      "sandbox": "Windows test harness removes --no-sandbox only; native security sandbox retained"
+    }
+  },
+  "hpsyn": {
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "commandBlob": "78f6b686e24457c425a16ad072342f489fb54d70",
+    "freshnessReceipt": "9053da93-1706-4c1f-a563-3f3ec08f143a",
+    "freshnessResultSha256": "5e91fac09ee437f438bb6882975106bf20f8904948b583533da5e89ecb76680b",
+    "overallFreshness": "UNKNOWN",
+    "memoryManifest": "MANQUANTE_404",
+    "visualEngines": "ADVISORY_ONLY",
+    "nativeEngines": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Prior screenshot denial respected. Measurements prove geometry, not aesthetic quality.",
+    "Real media decoding and visibility verified; no actual admitted GLB. Existing production build unchanged.",
+    "No authenticated production E2E, no Cloudflare deployment, no paid resources, no GitHub Actions."
+  ],
+  "next": [
+    "Serve candidate in existing loopback preview after exact checkout/readback; owner visual approval.",
+    "Resolve real GLB admission only through existing authorized scope and runbook."
+  ]
+}

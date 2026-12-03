@@ -252,6 +252,20 @@ try{
   }
   await go("profil");await ready("profil");assert.equal(await evaluate('document.querySelector(".space-traffic").parentElement.id'),"main");
  });
+ await check("home convoy large hull passes in foreground without overlapping wing",async()=>{
+  for(const width of [1440,1280]){
+   await call("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});await go("accueil");
+   await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===4});
+   const v=await evaluate(`(()=>{const l=document.querySelector(".public-hero>.space-traffic"),a=l.querySelector('[data-model-id="fy-orig-600i-explorer"]'),b=l.querySelector('[data-model-id="cutlass"]');const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};for(const e of [a,b]){const n=e.getAnimations()[0],t=n.effect.getTiming();n.pause();n.currentTime=t.duration*1.45+t.delay;}const result={layer:rect(l),lead:rect(a),wing:rect(b),opacity:Number(getComputedStyle(a).opacity)};for(const e of [a,b])e.getAnimations()[0].play();return result;})()`);
+   console.log("FLYBY_GEOMETRY "+JSON.stringify({width,...v}));
+   assert.ok(v.lead.width>=width*.18,"large hull is not perceptibly foreground");
+   assert.ok(v.lead.left>=v.layer.left+width*.48&&v.lead.right<=v.layer.right,"lead should be in right visual field");
+   assert.ok(v.lead.top>=v.layer.top&&v.lead.bottom<=v.layer.bottom,"lead fits hero vertically");
+   assert.ok(v.lead.right<=v.wing.left||v.wing.right<=v.lead.left||v.lead.bottom<=v.wing.top||v.wing.bottom<=v.lead.top,"formation hull rectangles overlap");
+   assert.ok(v.opacity>=.6,"lead too faint");
+  }
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ });
  await check("mobile traffic bounded at 320px with accessible pause",async()=>{
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await go("accueil");
   await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===2});

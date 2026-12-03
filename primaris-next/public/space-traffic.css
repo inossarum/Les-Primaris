@@ -172,3 +172,12 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
  from{transform:translate3d(-.9%,-.5%,0) scale(1.035)}
  to{transform:translate3d(.9%,.5%,0) scale(1.035)}
 }
+
+/* R27.35 — one foreground departure in the home panorama. Preserve the exact
+   600i image and convoy timing; more separation prevents overlap with its wing.
+   Restrict the enlarged hull to wide screens, outside module headers. */
+@media(min-width:1101px){
+ .public-hero>.space-traffic .space-traffic-ship[data-formation="convoy"][data-slot="lead"][data-hull="large"]{--ship-width:clamp(250px,24vw,340px);--depth-scale:1.18}
+ .public-hero>.space-traffic .space-traffic-ship[data-formation="convoy"][data-slot="wing"][data-direction="left"]{left:-40px}
+ .public-hero>.space-traffic .space-traffic-ship[data-formation="convoy"][data-slot="lead"][data-hull="large"][data-image="ready"] img{filter:none}
+}
