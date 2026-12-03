@@ -1,5 +1,5 @@
 import {mountGuide} from "./guide-client.mjs";
-import {mountSpaceTraffic} from "./space-traffic.mjs";
+import {mountSpaceTraffic,routeScene,routeShortcuts} from "./space-traffic.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
 import {atlasRoute,atlasNav} from "./atlas-nav.mjs";
 import {SHIP_INDEX,DEPARTMENT_INDEX,RANK_INDEX as RANK_GROUPS} from "./catalog-index.mjs";
@@ -21,7 +21,7 @@ const btn=(action,id,text)=>`<button class="outline" type="button" data-action="
 const tag=(s,gold=false)=>`<span class="tag${gold?" gold":""}">${e(s)}</span>`;
 function save(){fleetPlan=sanitizePlan(fleetPlan,state.hangar);try{const backup=buildBackup(profile,state,fleetPlan);if(!backup)throw Error("invalid state");localStorage.setItem(MEMBER_KEY,JSON.stringify(backup));memberWarning="";return true;}catch{memberWarning="Stockage indisponible : modification valable pour cette session.";notify(memberWarning);return false;}}
 function notify(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,3200);}
-function title(label,heading,description){return `<header class="page-title"><div class="eyebrow">${e(label)} / PRIMARIS</div><h1>${e(heading)}</h1><p>${e(description)}</p></header>`;}
+function title(label,heading,description){const scene=routeScene(current),index=NAV.find(row=>row[0]===current),links=routeShortcuts(current,NAV);return `<header class="page-title" data-scene="${e(scene?.tone||"quiet")}"><div class="page-title-copy"><div class="eyebrow">${e(label)} / PRIMARIS</div><h1>${e(heading)}</h1><p>${e(description)}</p></div><div><span class="page-title-index">MODULE ${e(index?.[2]||"—")} / ${NAV.length}</span>${links.length?`<nav class="page-title-links" aria-label="Accès associés">${links.map(([id,name])=>`<a href="#/${e(id)}">${e(name)} <span aria-hidden="true">↗</span></a>`).join("")}</nav>`:""}</div></header>`;}
 function heading(label,heading,href="",labelLink="Tout voir"){return `<div class="section-head"><div><div class="eyebrow">${e(label)}</div><h2>${e(heading)}</h2></div>${href?`<a href="#/${href}">${e(labelLink)} ↗</a>`:""}</div>`;}
 function card({code="",name,category="",description="",actions="",variant="",media=""}){const logo=(current==="organisation"||current==="carrieres")&&Object.hasOwn(DEPARTMENT_LOGOS,name)?DEPARTMENT_LOGOS[name]:name==="Carrières multidépartements"?"./brand/phoenix-department.webp":null;return `<article class="card">${media|| (logo?`<div class="department-emblem"><img src="${e(logo)}" alt="" width="100" height="100" loading="lazy"></div>`:code?`<div class="card-art ${variant==="military"?"military":""}" aria-hidden="true"><div class="orbit"></div><span class="sigil">${e(code)}</span></div>`:"")}<div class="card-body">${category?tag(category,variant==="military"):""}<h3>${e(name)}</h3><p>${e(description)}</p>${actions?`<div class="actions">${actions}</div>`:""}</div></article>`;}
 function cards(content,two=false){return `<div class="cards${two?" two":""}">${content||'<div class="empty">Aucun élément ne correspond à la recherche.</div>'}</div>`;}
