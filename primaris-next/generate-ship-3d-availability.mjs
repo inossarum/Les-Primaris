@@ -45,13 +45,14 @@ function describeShip3dAvailability(id,states=SHIP_3D_EVIDENCE){
  const code=typeof id==="string"&&Object.hasOwn(states,id)?states[id]:null;
  return typeof code==="string"&&Object.hasOwn(labels,code)?labels[code]:"État de qualification inconnu. Aucun modèle intégré à cette version.";
 }
+export function canonicalText(text){return text.replace(/\r\n/g,"\n");}
 export function renderAvailabilityModule(registry,inventory,blob){
  if(typeof blob!=="string"||!/^[0-9a-f]{40}$/.test(blob))throw Error("Invalid registry blob");
  const states=projectAvailability(registry,inventory);
- return "// Generated offline from HOLOVIEWER-PUBLISHED-EVIDENCE-REGISTRY.json (Git blob "+blob+").\n// Metadata only. SHIP_MODELS is the independent release index; do not load assets from this module.\nexport const SHIP_3D_EVIDENCE=Object.freeze("+JSON.stringify(states)+");\nexport "+describeShip3dAvailability.toString()+"\n";
+ return "// Generated offline from HOLOVIEWER-PUBLISHED-EVIDENCE-REGISTRY.json (Git blob "+blob+").\n// Metadata only. SHIP_MODELS is the independent release index; do not load assets from this module.\nexport const SHIP_3D_EVIDENCE=Object.freeze("+JSON.stringify(states)+");\nexport "+canonicalText(describeShip3dAvailability.toString())+"\n";
 }
 export async function generate(){
- const raw=await fs.readFile(new URL("./HOLOVIEWER-PUBLISHED-EVIDENCE-REGISTRY.json",import.meta.url));
+ const raw=Buffer.from(canonicalText(await fs.readFile(new URL("./HOLOVIEWER-PUBLISHED-EVIDENCE-REGISTRY.json",import.meta.url),"utf8")),"utf8");
  const blob=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
  const inv=JSON.parse(await fs.readFile(new URL("./HOLOVIEWER-INVENTORY.json",import.meta.url),"utf8"));
  return renderAvailabilityModule(JSON.parse(raw.toString("utf8")),inv.rows,blob);
@@ -59,6 +60,6 @@ export async function generate(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const output=await generate();
  const target=new URL("./public/ship-3d-availability.mjs",import.meta.url);
- if(process.argv.includes("--check")){if(await fs.readFile(target,"utf8")!==output)throw Error("Availability projection stale");}
+ if(process.argv.includes("--check")){if(canonicalText(await fs.readFile(target,"utf8"))!==output)throw Error("Availability projection stale");}
  else await fs.writeFile(target,output);
 }

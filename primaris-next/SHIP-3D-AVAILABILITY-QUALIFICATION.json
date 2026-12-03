@@ -91,7 +91,15 @@
     },
     "nativeNode": "NOT_RUN",
     "browser": "NOT_RUN",
-    "queuedBridgeOperations": "UNTOUCHED"
+    "queuedBridgeOperations": "UNTOUCHED",
+    "portability": {
+      "scope": "Direct canonicalText execution in isolated JS tool; simulated CRLF conversion of exact committed module",
+      "baselineEquality": false,
+      "canonicalEquality": true,
+      "lfPreserved": true,
+      "crlfConverted": true,
+      "nativeNode": "NOT_RUN"
+    }
   },
   "metrics": {
     "catalogCount": 251,
