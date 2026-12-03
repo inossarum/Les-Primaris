@@ -103,3 +103,13 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 @media(max-width:850px){
  .page-title[data-scene="command"]::before,.page-title[data-scene="fleet"]::before,.page-title[data-scene="civil"]::before,.page-title[data-scene="industry"]::before{background-image:linear-gradient(90deg,#142333f5 0%,#142333cf 62%,#101b28df 100%),var(--orbital-art)}
 }
+
+/* R27.31 — exact source-hosted station screenshots; neutral local scenery on failure. */
+.station-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 45%;pointer-events:none;z-index:-1;opacity:0}
+.station-backdrop[data-station-state="ready"]{opacity:1}
+.page-title .station-backdrop{filter:brightness(.46);mask-image:linear-gradient(90deg,transparent 3%,#000 73%)}
+.public-hero>.station-backdrop{object-position:center 45%}
+.station-credit{display:inline-block;margin-top:.6rem;font-size:.73rem;line-height:1.55;color:#b8d5dc;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere;max-width:100%}
+.hero-caption .station-credit{margin:0;text-align:right}
+@media(max-width:850px){.page-title .station-backdrop{filter:brightness(.32);mask-image:linear-gradient(90deg,transparent 0%,#000 100%)}}
+@media(max-width:360px){.hero-caption .station-credit{font-size:.65rem}}

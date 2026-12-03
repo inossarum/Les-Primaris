@@ -201,6 +201,14 @@ try{
    assert.equal(v.pointer,"none");assert.equal(v.animation,"none");
   }
  });
+ await check("exact station photo and source credit remain independent of flight",async()=>{
+  for(const [id,name] of Object.entries({"accueil":"Seraphim Station","organisation":"Everus Harbor","carrieres":"Port Tressler","flottes":"Seraphim Station","missions":"Everus Harbor","hangar":"Port Tressler","marche":"Baijini Point","communaute":"Baijini Point"})){
+   await go(id);await ready(id);
+   const v=await evaluate('(()=>{const e=document.querySelector("#view img[data-station-image]");const c=document.querySelector("#view .station-credit");return {count:document.querySelectorAll("#view img[data-station-image]").length,source:e?.getAttribute("src"),referrer:e?.referrerPolicy,credit:c?.textContent,pointer:e?getComputedStyle(e).pointerEvents:null}})()');
+   assert.equal(v.count,1);assert.ok(v.credit.includes(name));assert.equal(v.referrer,"no-referrer");assert.equal(v.pointer,"none");assert.ok(v.source.startsWith("https://media.starcitizen.tools/")||v.source.startsWith("https://cdn.star-citizen.wiki/"));
+  }
+  await go("profil");await ready("profil");assert.equal(await evaluate('document.querySelectorAll("#view img[data-station-image]").length'),0);
+ });
  await check("contextual shortcut actually navigates",async()=>{
   await go("flottes");await ready("flottes");await evaluate('document.querySelector(".page-title-links a").click()');await probe(()=>evaluate('document.body.dataset.route==="hangar"'));await ready("hangar");
  });

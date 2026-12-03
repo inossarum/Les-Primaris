@@ -9,6 +9,4 @@ for(const name of ["frontier","fleet","colony","horizon"]){
   assert.ok(!/<(?:script|foreignObject|animate)\b|\b(?:href|src)\s*=\s*["'](?:https?:|\/\/)/i.test(svg),"environment must remain static and local");
  });
 }
-test("fleet environment contains a stationary original station, not an official model",()=>{
- const svg=art("fleet");assert.ok(svg.includes('id="orbital-station"'));assert.ok(svg.includes("décor conceptuel non officiel"));
-});
+test("fleet fallback never pretends to be a real station",()=>{assert.ok(!art("fleet").includes('id="orbital-station"'));});
