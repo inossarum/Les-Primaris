@@ -117,6 +117,17 @@ try{
   const v=await readStation();console.log("STATION_LIVE "+JSON.stringify({name,...v}));
   assert.equal(v?.state,"ready");assert.ok(v.width>0&&v.height>0);assert.equal(v.opacity,"1");assert.ok(v.credit.includes(name));
  });
+ await check("live station drift honors pause, mobile and reduced motion",async()=>{
+  await go("accueil");await ready("accueil");await probe(()=>evaluate('document.querySelector(".public-hero>.station-backdrop")?.dataset.stationState==="ready"'),18000);
+  const scene=()=>evaluate('(()=>{const h=document.querySelector(".public-hero"),i=h.querySelector(".station-backdrop"),s=getComputedStyle(i);return {layers:[getComputedStyle(h.querySelector(".hero-scene")).zIndex,s.zIndex,getComputedStyle(h.querySelector(".space-traffic")).zIndex,getComputedStyle(h.querySelector(".hero-shade")).zIndex],name:s.animationName,play:s.animationPlayState,opacity:s.opacity}})()');
+  let s=await scene();assert.deepEqual(s.layers,["-4","-3","-2","-1"]);assert.equal(s.name,"primaris-station-drift");assert.equal(s.play,"running");
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=> (await scene()).play==="paused");
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=> (await scene()).play==="running");
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});await probe(async()=> (await scene()).name==="none");
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await probe(async()=> (await scene()).name==="none");assert.equal((await scene()).opacity,"1");
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ });
  await check("no fictional silhouette or automatic model transfer",async()=>{
   assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),0);
   assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
@@ -215,6 +226,11 @@ try{
    assert.equal(v.count,1);assert.ok(v.credit.includes(name));await probe(()=>evaluate('document.querySelector("#view img[data-station-image]")?.dataset.stationState==="unavailable"'));assert.equal(await evaluate('getComputedStyle(document.querySelector("#view img[data-station-image]")).opacity'),"0");assert.equal(v.referrer,"no-referrer");assert.equal(v.pointer,"none");assert.ok(v.source.startsWith("https://media.starcitizen.tools/")||v.source.startsWith("https://cdn.star-citizen.wiki/"));
   }
   await go("profil");await ready("profil");assert.equal(await evaluate('document.querySelectorAll("#view img[data-station-image]").length'),0);
+ });
+ await check("station media, traffic and text have deterministic stacking and failure fallback",async()=>{
+  await go("flottes");await ready("flottes");await probe(()=>evaluate('!!document.querySelector(".page-title > .space-traffic")'));
+  const v=await evaluate('(()=>{const h=document.querySelector(".page-title");const i=h.querySelector(".station-backdrop"),l=h.querySelector(".space-traffic"),c=h.querySelector(".station-credit");return {layers:[getComputedStyle(h,"::before").zIndex,getComputedStyle(i).zIndex,getComputedStyle(l).zIndex,getComputedStyle(h,"::after").zIndex],pointer:getComputedStyle(h,"::after").pointerEvents,credit:getComputedStyle(c).backgroundColor,opacity:getComputedStyle(i).opacity}})()');
+  assert.deepEqual(v.layers,["-4","-3","-2","-1"]);assert.equal(v.pointer,"none");assert.equal(v.credit,"rgb(11, 21, 33)");assert.equal(v.opacity,"0");
  });
  await check("contextual shortcut actually navigates",async()=>{
   await go("flottes");await ready("flottes");await evaluate('document.querySelector(".page-title-links a").click()');await probe(()=>evaluate('document.body.dataset.route==="hangar"'));await ready("hangar");

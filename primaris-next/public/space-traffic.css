@@ -145,3 +145,30 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
  88%{opacity:.82}
  100%{transform:translate3d(var(--flight-distance,calc(100vw + var(--ship-width) + 60px)),var(--flight-rise),0) scale(calc(var(--depth-scale)*1.32));opacity:0}
 }
+
+/* R27.33 — deterministic composition: original background, exact station photo,
+   decorative traffic, then a readable foreground scrim. No extra image or renderer. */
+.page-title[data-scene]::before{z-index:-4}
+.page-title>.station-backdrop,.public-hero>.station-backdrop{z-index:-3}
+.page-title>.space-traffic,.public-hero>.space-traffic{z-index:-2}
+.public-hero>.hero-scene{z-index:-4}
+.public-hero>.hero-shade{z-index:-1}
+.page-title[data-scene]:has(>.station-backdrop)::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#0b1521eb 0%,#0b1521d9 36%,#0b15214d 76%,#0b152133 100%)}
+.page-title[data-scene]:has(>.station-backdrop)>.station-backdrop{filter:brightness(.82);mask-image:none}
+.station-credit{background:#0b1521;padding:.2rem .4rem;border-radius:3px;letter-spacing:normal}
+@media(max-width:850px){
+ .page-title[data-scene]:has(>.station-backdrop)::after{background:linear-gradient(90deg,#0b1521ef,#0b1521bc)}
+ .page-title[data-scene]:has(>.station-backdrop)>.station-backdrop{filter:brightness(.65)}
+}
+/* A shallow, slow camera drift; the original photo stays intact. Unsupported
+   browsers retain the static image. The existing traffic pause freezes drift. */
+@supports selector(:has(*)){
+ @media(min-width:851px) and (prefers-reduced-motion:no-preference){
+  .public-hero>.station-backdrop[data-station-state="ready"]{animation:primaris-station-drift 72s ease-in-out infinite alternate;animation-play-state:paused}
+  .public-hero:has(>.space-traffic:not([hidden]))>.station-backdrop[data-station-state="ready"]{animation-play-state:running}
+ }
+}
+@keyframes primaris-station-drift{
+ from{transform:translate3d(-.9%,-.5%,0) scale(1.035)}
+ to{transform:translate3d(.9%,.5%,0) scale(1.035)}
+}
