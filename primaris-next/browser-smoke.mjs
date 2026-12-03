@@ -94,6 +94,49 @@ try{
   await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));
  });}
  await check("no API requests or missing assets",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--space-traffic-only")){
+ const state=()=>evaluate('(()=>{const l=document.querySelector(".space-traffic");const b=document.querySelector("[data-traffic-toggle]");return l&&b?{count:document.querySelectorAll(".space-traffic").length,parent:l.parentElement.className,route:l.dataset.route,hidden:l.hidden,aria:l.getAttribute("aria-hidden"),ships:l.children.length,pointer:getComputedStyle(l).pointerEvents,pressed:b.getAttribute("aria-pressed"),disabled:b.disabled,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,images:[...l.querySelectorAll("img")].map(x=>({source:x.getAttribute("src"),referrer:x.referrerPolicy,hidden:x.hidden})),fallback:[...l.children].map(x=>x.dataset.image)}:null;})()');
+ await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+ await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await check("home traffic is isolated in the panoramic hero",async()=>{
+  await go("accueil");await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===4});
+  const s=await state();assert.equal(s.count,1);assert.match(s.parent,/public-hero/);assert.equal(s.aria,"true");assert.equal(s.pointer,"none");assert.equal(s.hidden,false);
+  const a=await evaluate('document.querySelector(".space-traffic-ship").getAnimations()[0]?.currentTime');await sleep(250);
+  const b=await evaluate('document.querySelector(".space-traffic-ship").getAnimations()[0]?.currentTime');assert.ok(Number.isFinite(a)&&b>a,"animation did not advance");
+ });
+ await check("blocked external thumbnails keep the original local fallback",async()=>{
+  await probe(async()=>{const s=await state();return s?.fallback.length===4&&s.fallback.every(x=>x==="fallback")});
+  const s=await state();assert.ok(s.images.every(x=>x.hidden&&x.referrer==="no-referrer"&&/^https:\/\/(?:api\.)?fleetyards\.net\//.test(x.source)));
+  assert.equal(await evaluate('document.querySelectorAll(".space-traffic-silhouette").length'),4);
+ });
+ for(const [id] of NAV)await check("traffic route "+id,async()=>{
+  await go(id);await ready(id);await probe(async()=>{const s=await state();return s?.route===id&&s.ships>0});
+  const s=await state();assert.equal(s.count,1);assert.ok(s.ships<=4);assert.ok(s.overflow<=2);assert.equal(s.pointer,"none");
+  if(["profil","administration"].includes(id))assert.equal(s.ships,1);
+ });
+ await check("mobile traffic bounded at 320px with accessible pause",async()=>{
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await go("accueil");
+  await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===2});
+  const s=await state();assert.ok(s.overflow<=2);
+  assert.ok(await evaluate('(()=>{const b=document.querySelector("[data-traffic-toggle]");return b.getBoundingClientRect().height>=44&&b.textContent.includes("Pause");})()'));
+ });
+ await check("pause persists through route changes and reload",async()=>{
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=>{const s=await state();return s?.hidden&&s.pressed==="true"});
+  await go("flottes");await ready("flottes");assert.equal((await state()).hidden,true);
+  await call("Page.reload");await probe(async()=>{const s=await state();return s?.route==="flottes"&&s.hidden&&s.pressed==="true"});
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=>{const s=await state();return s&&!s.hidden&&s.ships===2&&s.pressed==="false"});
+ });
+ await check("reduced motion stops traffic without losing navigation",async()=>{
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  await probe(async()=>{const s=await state();return s?.hidden&&s.disabled});
+  await go("carrieres");await ready("carrieres");assert.ok(await evaluate('!!document.querySelector(".career-job")'));
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+  await probe(async()=>{const s=await state();return s?.route==="carrieres"&&!s.hidden&&!s.disabled});
+ });
+ await check("traffic never requests models, renderer, or private APIs",()=>{
+  assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
+  assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);
+ });
  }else if(process.argv.includes("--ship3d-availability-only")){
  // Source-only metadata: this mode does not qualify staged release models.
  const {SHIP_MODELS}=await import("./public/ship-3d-index.mjs");
