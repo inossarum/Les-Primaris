@@ -1,0 +1,142 @@
+{
+  "release": "R27.27-EXACT-GAME-SHIP-TRAFFIC",
+  "status": "PASS_SOURCE_AND_LIVE_THUMBNAIL_SCOPE",
+  "baseCommit": "2c2f292f83201600ce1430fa94a2c3b98afa68ac",
+  "testedCommit": "e70e6065c0c5b9ea40d8ff71a5487967c375bae8",
+  "blobs": {
+    "public/space-traffic.mjs": "15844f141144e66b5ea05d3eecca08952138e590",
+    "public/space-traffic.css": "a7115b7d81299acd4c7376a3f6d98f9ec2cc51db",
+    "space-traffic.test.mjs": "0658b4775af8053abcc841e150c91232e64d872e",
+    "browser-smoke.mjs": "c0ebd904e076f8d453f6c87a5257d0f5a8c78a16",
+    "workflow": "c4f2897687022b081eec4ae26d633c9eb4e6b2f3",
+    "catalog": "5ef9a44fe89110148d41a00a4eb709c076bb8843",
+    "sourceMedia": "c7f1b5179aab253720cde31a2da2c5743bd899f6"
+  },
+  "decisions": [
+    "Exact identity, manufacturer, slug, length, flight-ready and in-game status from existing catalog; only the existing associated FleetYards source image can be displayed.",
+    "No invented fallback silhouette or mirrored source image; unavailable images hide the ship entirely.",
+    "Preserve bounded movement, reduced-motion and pause; no automatic geometry transfer."
+  ],
+  "liveImages": [
+    {
+      "id": "carrack",
+      "width": 500,
+      "height": 301,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    },
+    {
+      "id": "cutlass",
+      "width": 500,
+      "height": 379,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    },
+    {
+      "id": "fy-anvl-f7c-hornet-mk-ii",
+      "width": 500,
+      "height": 373,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    },
+    {
+      "id": "fy-rsi-constellation-mk-iv-andromeda",
+      "width": 500,
+      "height": 326,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    },
+    {
+      "id": "prospector",
+      "width": 500,
+      "height": 344,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    },
+    {
+      "id": "fy-orig-600i-explorer",
+      "width": 500,
+      "height": 321,
+      "state": "ready",
+      "visible": true,
+      "sourceMatch": true
+    }
+  ],
+  "qualification": {
+    "runId": 47068400320,
+    "jobId": 144121243215,
+    "conclusion": "success",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.36",
+    "completedTestAt": "2026-12-03T08:39:55.5824359Z",
+    "nodeTests": {
+      "passed": 337,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "--space-traffic-only",
+        "passed": 29,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--space-traffic-live-only",
+        "passed": 7,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--demand-only",
+        "passed": 28,
+        "failed": 0,
+        "initialModules": 8,
+        "initialEncodedBytes": 74187,
+        "deferred": [],
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "total": 463
+  },
+  "rights": {
+    "officialFAQ": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ",
+    "officialToS": "https://robertsspaceindustries.com/en/tos",
+    "policy": "Fan Kit assets are subject to the Fan Kit Agreement and applicable rules; no claim of release authorization for proprietary binaries or third-party content. Existing external references only."
+  },
+  "limitations": [
+    "Live test establishes exact URL binding, browser decode and visible state, not independent pixel-level model identification, alpha transparency or screenshot-based aesthetic approval.",
+    "Current background uses 2D views of named game ships, not their rotating 3D meshes.",
+    "No GLB assets admitted or republished; no production deployment or integration into protected original branch.",
+    "Full central corpus freshness not attested."
+  ],
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_TEMPORARY_CI"
+}
