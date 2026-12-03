@@ -53,7 +53,7 @@ export async function renderTrafficGlb(stage,bytes,isLive,maxTriangles=120000){
   observer=new ResizeObserver(resize);observer.observe(stage);resize();
   if(!renderer.info.render.triangles)throw Error("No traffic geometry drawn");
   function tick(now){if(disposed)return;if(!isLive()){dispose();return;}if(now-last>=1000/24){last=now;pivot.rotation.y=(stage.dataset.direction==="left"?Math.PI:0)+Math.sin(now/6500)*.32;pivot.rotation.z=Math.sin(now/8500)*.045;draw();}frame=requestAnimationFrame(tick);}
-  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();delete stage.dataset.model3d;dispose();},{once:true});
+  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();if(isLive())delete stage.dataset.model3d;dispose();},{once:true});
   frame=requestAnimationFrame(tick);return dispose;
  }catch(error){dispose();throw error;}
 }
