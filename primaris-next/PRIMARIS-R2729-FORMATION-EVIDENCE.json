@@ -1,0 +1,78 @@
+{
+  "release": "R27.29-EXACT-SHIP-FORMATIONS",
+  "status": "PASS_TARGETED_SCOPE_FULL_REGRESSION_PENDING",
+  "baseCommit": "e18451be10470923787fc5cd7d558d16a289f8fa",
+  "testedSourceCommit": "83622dd58c17c4aaa7d915f6b6790f3bc6123d0e",
+  "blobs": {
+    "primaris-next/public/space-traffic.mjs": "87bcb603aead8f82dbf8e9e1ec08eb7d62ec21dc",
+    "primaris-next/public/space-traffic.css": "5dcf45ad77d034d0f4fd1273f6b75b273c2cc9c2",
+    "primaris-next/space-traffic.test.mjs": "977695dfe700440009658e6d2cf90e39bdec996d",
+    "primaris-next/browser-smoke.mjs": "ced4e3e2d22ecb03cae2486fe4fe91a91dff3edf",
+    "primaris-next/public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b"
+  },
+  "changes": [
+    "Pair existing exact model IDs in escort and convoy choreography on six existing desktop routes; no extra assets or duplicate ship images.",
+    "Common travel distance, fixed spacing, category-based hull size, separate animation timing and vertical paths. Mobile remains solo; pause and reduced-motion behavior preserved.",
+    "No game tactics or live fleet telemetry implied; existing opt-in GLB renderer and empty release registry unchanged."
+  ],
+  "tests": {
+    "isolatedJavaScript": {
+      "passed": 11,
+      "failed": 0,
+      "scope": "Exact modified module and its 11 synchronous tests executed in V8 with actual catalog and media data, mock DOM and small assertion adapter. Not a complete Node run.",
+      "sourceCommit": "7ccf97978d16289c2633496fc555426d25dee1a1",
+      "sourceUnchangedInTestedCommit": true
+    },
+    "chromiumFixture": {
+      "browser": "Chromium 144.0.7559.96",
+      "tool": "Playwright on isolated local container",
+      "scope": "SHA-matched full CSS with synthetic DOM positions; no external image, actual game asset or full portal render.",
+      "baseline": {
+        "blob": "eb49a29c9d27072322cd148958bafc5657a33cd6",
+        "passed": 5,
+        "failed": 2,
+        "defect": "Convoy selector lost to common formation specificity; both groups used 56s and 20% lane."
+      },
+      "corrected": {
+        "blob": "5dcf45ad77d034d0f4fd1273f6b75b273c2cc9c2",
+        "passed": 7,
+        "failed": 0,
+        "escortDuration": "56s",
+        "convoyDuration": "72s",
+        "escortLeadTopPx": 130,
+        "escortWingTopPx": 195,
+        "convoyLeadTopPx": 383.5,
+        "convoyWingTopPx": 448.5,
+        "fixtureHeightPx": 650,
+        "desktopWidth": 1440,
+        "mobileWidth": 390,
+        "checks": [
+          "escort timing",
+          "convoy timing",
+          "distinct vertical lanes",
+          "paired left spacing",
+          "pointer transparency",
+          "reduced-motion layer hidden",
+          "mobile ignores grouped timings"
+        ]
+      }
+    },
+    "fullPortalRegression": "NOT_RUN",
+    "newBrowserSmokeAssertion": "ADDED_NOT_EXECUTED_IN_FULL_PORTAL"
+  },
+  "dependencies": {
+    "privateAssetStage": "Bridge online, attempted TEMP stage inspection rejected LOCAL_SCOPE_DENIED; no bypass or replay of four earlier uncertain operations (NO_LOCAL_RECORD).",
+    "releaseIndex": "EMPTY_UNCHANGED",
+    "cloudflare": "Existing Pages project read-only; production branch differs from candidate branch; no deployment."
+  },
+  "limitations": [
+    "Native visual quality, actual ship-image composition and station environment not independently reviewed in this revision.",
+    "No real Star Citizen GLB bytes inspected or admitted. R27.28 synthetic WebGL results remain historical, not rerun.",
+    "No new GitHub Actions workflow, no chargeable service, no production deployment or merge."
+  ],
+  "next": [
+    "Obtain an authorized Bridge scope for the exact existing Fankit stage or an approved local project copy; verify current file hashes, not just historical evidence.",
+    "Qualify permitted Cutlass Black and 600i Explorer through existing Fankit runbook and rebuild shared bundle in isolated staging.",
+    "Run complete native Node/browser suite and matched-view visual review before any release."
+  ]
+}
