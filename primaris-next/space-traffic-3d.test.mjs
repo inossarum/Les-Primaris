@@ -30,3 +30,7 @@ test("failed renderer remains on exact 2D and does not retry every route sync",a
  m.controller.toggle();m.controller.sync(m.options);assert.equal(m.stage.dataset.model3d,undefined);
  m.controller.toggle();m.controller.sync(m.options);await flush();assert.equal(calls,2);m.controller.destroy();
 });
+
+test("empty release registry clearly reports no admitted model and never calls loader",async()=>{
+ let calls=0;const button={setAttribute(){},remove(){}},controller=createTraffic3d({button,index:{},load:async()=>{calls++;}});controller.toggle();controller.sync({ships,elements:[{dataset:{}}],enabled:true});await flush();assert.equal(button.hidden,false);assert.equal(button.disabled,true);assert.match(button.textContent,/aucun modèle admis/);assert.equal(calls,0);controller.destroy();
+});
