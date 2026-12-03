@@ -1,0 +1,86 @@
+{
+  "release": "R27.26-CINEMATIC-ROUTE-COMPOSITION",
+  "status": "PASS_SOURCE_AND_BROWSER_SCOPE",
+  "baseCommit": "a21ce15a18e4984f15349b89e6cd09cd1b27f373",
+  "testedCommit": "a174213a05d19ccb4ea24899d26f8c3fbebac0cd",
+  "blobs": {
+    "public/space-traffic.mjs": "a802fa9a4d47a0c42e258137c38a048a2eabd490",
+    "public/space-traffic.css": "c76e587627abba0eb5c455ea4df3a319187aa6a9",
+    "public/app.mjs": "ef1a8cdcbd203b903a2d1f0e1a76fc23061f16da",
+    "browser-smoke.mjs": "b6d450d2461490a1fab56e0e7a8b121f2225a4ef",
+    "space-traffic.test.mjs": "882295268245015f016c64fdb4b68824fbc8e575",
+    "workflow": "63f9cf2a7fa3a4fe94d92c85fb273385b58fa707"
+  },
+  "changes": {
+    "traffic": "CSS transform/opacity choreography with 3 depth profiles, two directions, banking, engine glow, and fade at entry/exit. Original six external thumbnails and generic fallback retained; no new model downloads.",
+    "navigation": "Ten module headers with contextual scene tones, existing route index and two valid native shortcuts each. Home panoramic composition preserved.",
+    "accessibility": "Existing pause, reduced-motion, bounded mobile density and responsive reflow retained."
+  },
+  "qualification": {
+    "runId": 47067536288,
+    "jobId": 144118281148,
+    "conclusion": "success",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.88",
+    "completedTestAt": "2026-12-03T08:34:12.4031068Z",
+    "nodeTests": {
+      "passed": 337,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "--space-traffic-only",
+        "passed": 29,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "newChecks": "12: 3 depth profiles, animated keyframes, 10 contextual headers and actual shortcut navigation"
+      },
+      {
+        "mode": "--ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--demand-only",
+        "passed": 28,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "initialModules": 8,
+        "initialEncodedBytes": 73543,
+        "previousEncodedBytes": 71585,
+        "deferred": []
+      },
+      {
+        "mode": "--visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "total": 456
+  },
+  "limitations": [
+    "External images blocked during browser QA; no live image appearance or transparency qualification.",
+    "Original local fallback shapes are generic, not exact Star Citizen models.",
+    "Chromium headless and emulated mobile; no screenshot-based visual approval or authenticated production E2E.",
+    "No deployment, merge or private model upload. Original R27.20 branch preserved.",
+    "Full central corpus freshness not attested; AGENTS.md absent at root and primaris-next in checked revision."
+  ],
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_TEMPORARY_CI",
+  "next": [
+    "Visually verify external thumbnail appearance with authorized browser, then improve actual silhouettes or admit only rights-qualified assets.",
+    "Continue route-specific compositions and high-quality imagery without duplicating viewer or infrastructure."
+  ]
+}
