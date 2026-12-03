@@ -1,0 +1,98 @@
+{
+  "release": "R27.30-ORBITAL-ENVIRONMENT",
+  "status": "PASS_TARGETED_NATIVE_SCOPE_FULL_PORTAL_PENDING",
+  "baseCommit": "007e1726a282faa5022ca0505b774dda8119de6d",
+  "testedSourceCommit": "bca421bb9075eaf4f1a49a9e610e12efd41795b7",
+  "blobs": {
+    "primaris-next/public/frontier.svg": "7ce9707ba83b9eb66f05d95cf5afc85536d0a504",
+    "primaris-next/public/fleet.svg": "082203a9b274b2daa4d873848cbcff9fbb97d297",
+    "primaris-next/public/colony.svg": "acf8ab6d2150fc9d7fd0c118fcaf6b8f3fced235",
+    "primaris-next/public/horizon.svg": "521ee29e71349be8cce548172850e64a4087dc93",
+    "primaris-next/public/space-traffic.css": "b22c62256e88fc6116f7eadb46b64bcb037f296f",
+    "primaris-next/orbital-art.test.mjs": "511f7b57d79bfd09011ce4d13ed2040343483846",
+    "primaris-next/browser-smoke.mjs": "9c0b7c9ba6a95ac7ca7db5316f0e03dbfe39c012",
+    "primaris-next/public/space-traffic.mjs": "87bcb603aead8f82dbf8e9e1ec08eb7d62ec21dc",
+    "primaris-next/public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b"
+  },
+  "changes": {
+    "removedLegacyFictionalStaticHullGroups": {
+      "frontier": 3,
+      "fleet": 4,
+      "colony": 1,
+      "horizon": 1
+    },
+    "station": "Original static concept, not a CIG station or a game asset.",
+    "scenes": {
+      "command": "fleet.svg",
+      "fleet": "fleet.svg",
+      "civil": "frontier.svg",
+      "industry": "horizon.svg",
+      "exploration": "CSS nebula",
+      "quiet": "existing gradient"
+    },
+    "motion": "Static scenery independent of traffic pause and reduced-motion; six exact ship references and empty production model index unchanged.",
+    "dependencies": "No new external URL, JS module, WebGL context, library, paid service or CI workflow."
+  },
+  "qualification": {
+    "node": {
+      "version": "22.16.0",
+      "command": "node --test orbital-art.test.mjs",
+      "passed": 5,
+      "failed": 0,
+      "scope": "Exact test and four exact source SVGs reconstructed in temporary local container and independently SHA1 Git-blob verified."
+    },
+    "chromiumCss": {
+      "version": "144.0.7559.96",
+      "baselineBlob": "5dcf45ad77d034d0f4fd1273f6b75b273c2cc9c2",
+      "baselinePassed": 4,
+      "baselineFailed": 7,
+      "correctedBlob": "b22c62256e88fc6116f7eadb46b64bcb037f296f",
+      "passed": 11,
+      "failed": 0,
+      "scope": "Native Chromium on isolated header DOM fixture, actual CSS; no external image transport; checks local artwork mapping, nebula, quiet mode, pause, reduced motion, link hit-testing, mobile reflow and 44px targets."
+    },
+    "svgDecode": {
+      "passed": 4,
+      "failed": 0,
+      "scope": "Exact verified SVG bytes loaded in local-only Chromium data-URI fixture; rendered and captured, not production CSP verification."
+    },
+    "visualFixture": {
+      "scope": "Actual SVG bytes embedded into local fixture solely to avoid denied network; synthetic header text and links; not full portal.",
+      "desktop": [
+        1440,
+        900
+      ],
+      "mobile": [
+        320,
+        700
+      ],
+      "mobileOverflowPx": 0,
+      "screenshotsSha256": {
+        "desktop": "ab5e31e7da7f042e77d3fc6be187d93a9ac2c80705c74c8de7339e687d56ed3d",
+        "mobile": "fabad30b8f30f885560868014c78750731b41968f2a6f3113c64b995a4bc3759",
+        "station": "3fca2e62887a014c34306dabb2c7461f64d89b224d63949d21cd9a0d30152430"
+      },
+      "visualReview": "Desktop and mobile screenshot inspected. Cropped decorative station, readable headings and links, no official art claim."
+    },
+    "fullPortal": "NOT_RUN",
+    "newBrowserSmoke": "ADDED_NOT_EXECUTED_IN_FULL_PORTAL"
+  },
+  "hpsyn": {
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "freshnessReceipt": "08815e5a-388a-4495-b5e3-198aee51e7b1",
+    "freshnessResultSha256": "aba79b737572973545e7cf6cd482b8c2ffee1977a17f14d2cc09a09bc2bc74a3",
+    "overallFreshness": "UNKNOWN",
+    "visualEngines": "ADVISORY_ONLY",
+    "nativeEngineExecution": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Full repository regression and true navigation/render unavailable: local Git DNS failure; test network blocked by administrator. No alternative access bypass.",
+    "Previous Bridge LOCAL_SCOPE_DENIED on private GLB stage remains unresolved; not retried. No proprietary model bytes admitted.",
+    "Cloudflare Pages read-only project latest deployment 532247d1-3fc4-44a2-b85c-915b389b3c01 unchanged at preflight. No release, merge, or deployment."
+  ],
+  "next": [
+    "Run native complete portal suite from authorized exact checkout, including R27.29 and R27.30 smoke checks.",
+    "Admit rights-qualified private Fan Kit LODs through existing runbook and authorized scope.",
+    "Qualify actual ship-image composition and station traffic in full portal."
+  ]
+}
