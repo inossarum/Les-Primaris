@@ -1,0 +1,156 @@
+{
+  "release": "R27.31-REAL-STATION-SCENERY",
+  "status": "PASS_SOURCE_FULL_STATIC_BROWSER_SCOPE",
+  "baseCommit": "c960fd9cf18c0203817ffac3db9efc00bf21ddb4",
+  "testedCommit": "8557340a46709f8f6089fec5140e4926b02f55b0",
+  "blobs": {
+    "public/app.mjs": "a3f53f783b51ee829a19f93e236aa179dff51464",
+    "public/space-traffic.mjs": "be528f261c22a0c78de916dd018e5905d20bfa48",
+    "public/space-traffic.css": "f2385b73938a5c7df63d11dc25838eb306fbef71",
+    "public/fleet.svg": "f40cc2469127ec110ba958411492b4b0b298d187",
+    "public/_headers": "8fc0573a3589c476493e53ac61b03e0a7a90eb44",
+    "public/index.html": "73af23eb4debf79bf54cc4e4cdb0f1804e997db2",
+    "orbital-art.test.mjs": "e238ed4e9c1f4b06b8440a655f221c021cdfb936",
+    "station-scene.test.mjs": "aa16bb61943214aeba797ddb7fe1fb6c31a5eb97",
+    "browser-smoke.mjs": "a66d423e2662ac9e65607d437ec4eea34bbbfc2e",
+    "public/ship-3d-index.mjs": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b",
+    "temporaryWorkflow": "535b82496afd2e9b84e6d8cf6ad5dd1e2f952de2"
+  },
+  "stations": [
+    {
+      "name": "Seraphim Station",
+      "planet": "Crusader",
+      "image": "https://media.starcitizen.tools/thumb/9/9f/Seraphim_Station.png/1200px-Seraphim_Station.png",
+      "source": "https://starcitizen.tools/File:Seraphim_Station.png",
+      "credit": "Hasgaha · CC BY-SA 4.0 · © CIG",
+      "width": 1200,
+      "height": 675,
+      "decoded": true,
+      "computedOpacity": 1
+    },
+    {
+      "name": "Everus Harbor",
+      "planet": "Hurston",
+      "image": "https://cdn.star-citizen.wiki/images/8/86/Everus_Harbor_-_Exterior_Bild_2.jpg",
+      "source": "https://star-citizen.wiki/Datei:Everus_Harbor_-_Exterior_Bild_2.jpg",
+      "credit": "Star Citizen Wiki · © CIG",
+      "width": 3840,
+      "height": 2160,
+      "decoded": true,
+      "computedOpacity": 1
+    },
+    {
+      "name": "Baijini Point",
+      "planet": "ArcCorp",
+      "image": "https://media.starcitizen.tools/6/6e/Arccorp-baijini-point-01.jpg?version=1e8324bfa9b217873f63745f2bc78214",
+      "source": "https://starcitizen.tools/File:Arccorp-baijini-point-01.jpg",
+      "credit": "Jonrellim · CC BY-SA 4.0 · © CIG",
+      "width": 3840,
+      "height": 2160,
+      "decoded": true,
+      "computedOpacity": 1
+    },
+    {
+      "name": "Port Tressler",
+      "planet": "microTech",
+      "image": "https://cdn.star-citizen.wiki/images/4/47/Port_Tressler.png",
+      "source": "https://star-citizen.wiki/Datei:Port_Tressler.png",
+      "credit": "Star Citizen Wiki · © CIG",
+      "width": 2560,
+      "height": 1440,
+      "decoded": true,
+      "computedOpacity": 1
+    }
+  ],
+  "qualification": {
+    "runId": 47124487573,
+    "jobId": 144317021099,
+    "conclusion": "success",
+    "completedTestAt": "2026-12-03T14:16:00.6950830Z",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.36",
+    "nodeTests": {
+      "passed": 358,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "space-traffic-3d-only",
+        "passed": 8,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "space-traffic-only",
+        "passed": 33,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "space-traffic-live-only",
+        "passed": 11,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "demand-only",
+        "passed": 28,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "total": 500,
+    "liveShipImages": 6,
+    "liveStationImages": 4,
+    "initialModules": 8,
+    "initialEncodedBytes": 79941,
+    "deferredModules": [],
+    "generatedMetadata": "PASS",
+    "rebuiltRenderer": "PASS_CI_ONLY"
+  },
+  "hpsyn": {
+    "sourceCommit": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "commandBlob": "78f6b686e24457c425a16ad072342f489fb54d70",
+    "freshnessOperation": "f92948c1-3bc3-4439-94ab-f76fc5cdff51",
+    "freshnessResultSha256": "e252b9da245735a0889580f5b94b6f7523af241dd0e161226c6da55e01da11e8",
+    "freshnessOverall": "UNKNOWN",
+    "nativeFastDoctorPrevise": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Browser live test proves URL binding, decoding and computed opacity, not a screenshot-based compositing review.",
+    "Station visuals are externally hosted 2D captures, not official 3D meshes. Source attributions preserved; no independent redistribution authorization or local copies.",
+    "3D tests use synthetic fixtures; release index empty. Previous private GLB scope denial remains unresolved; paired PC online but no new private asset access attempted.",
+    "Authenticated production E2E and visual full-portal approval remain pending. Generated renderer rebuilt in CI only.",
+    "Temporary public standard runner was launched in prior turn; no new run launched in this continuation. No production deployment. Cloudflare latest deployment 532247d1-3fc4-44a2-b85c-915b389b3c01 unchanged."
+  ],
+  "next": [
+    "Review full-portal screenshots with live photos and traffic, including depth and station approach.",
+    "Use existing Fan Kit release Runbook and authorized local scope for real GLB admission.",
+    "Preserve protected production branch until explicit release authorization."
+  ]
+}
