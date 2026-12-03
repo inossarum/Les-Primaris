@@ -1,41 +1,65 @@
-// R27.25: six references projected from ship-media.mjs (c7f1b5179aab253720cde31a2da2c5743bd899f6).
+// R27.27: exact flight-ready model IDs and source thumbnails, projected from the existing catalog.
 // External thumbnails only, no proprietary binaries or geometry admitted.
 export const TRAFFIC_SHIPS=Object.freeze([
   {
     "slug": "anvl-carrack",
     "name": "Carrack",
     "shape": "explorer",
-    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImQ1NzJhZTQ1LTVkYzMtNGJkYS04ZDdjLTcxMjU2MjFkNTAyYSIsInB1ciI6ImJsb2JfaWQifX0=--d3ea5d091a16336430aa24ca13c66f846d0339f9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImQ1NzJhZTQ1LTVkYzMtNGJkYS04ZDdjLTcxMjU2MjFkNTAyYSIsInB1ciI6ImJsb2JfaWQifX0=--d3ea5d091a16336430aa24ca13c66f846d0339f9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "carrack",
+    "maker": "Anvil Aerospace",
+    "length": 125.56,
+    "status": "flight-ready"
   },
   {
     "slug": "drak-cutlass-black",
     "name": "Cutlass Black",
     "shape": "freighter",
-    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjgzMzg0MTg3LTYwYjctNDk5MC05MTI4LTllNDlhODQzNGQxOSIsInB1ciI6ImJsb2JfaWQifX0=--fe01dfab1e5651f31322d5fa7b80cb47993525b5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjgzMzg0MTg3LTYwYjctNDk5MC05MTI4LTllNDlhODQzNGQxOSIsInB1ciI6ImJsb2JfaWQifX0=--fe01dfab1e5651f31322d5fa7b80cb47993525b5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "cutlass",
+    "maker": "Drake Interplanetary",
+    "length": 35.72,
+    "status": "flight-ready"
   },
   {
     "slug": "anvl-f7c-hornet-mk-ii",
     "name": "F7C Hornet Mk II",
     "shape": "fighter",
-    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImY1MWUwMTE0LTVjM2UtNDUwNC1iMzAzLTk2OWVjNzRhMjc4ZCIsInB1ciI6ImJsb2JfaWQifX0=--68ac82f69cb4ce3c940551064799d6dff04005f7/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImY1MWUwMTE0LTVjM2UtNDUwNC1iMzAzLTk2OWVjNzRhMjc4ZCIsInB1ciI6ImJsb2JfaWQifX0=--68ac82f69cb4ce3c940551064799d6dff04005f7/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "fy-anvl-f7c-hornet-mk-ii",
+    "maker": "Anvil Aerospace",
+    "length": 22.2,
+    "status": "flight-ready"
   },
   {
     "slug": "rsi-constellation-mk-iv-andromeda",
-    "name": "Constellation Andromeda",
+    "name": "Constellation Mk IV Andromeda",
     "shape": "freighter",
-    "url": "https://fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjE3MTcyN2Y4LWYxYzYtNDVlMC1iNjkyLTJkZDdjZGY2YTY2NyIsInB1ciI6ImJsb2JfaWQifX0=--0fef4ffa3ffec41d76680d5c7f072020f6770edf/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjE3MTcyN2Y4LWYxYzYtNDVlMC1iNjkyLTJkZDdjZGY2YTY2NyIsInB1ciI6ImJsb2JfaWQifX0=--0fef4ffa3ffec41d76680d5c7f072020f6770edf/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "fy-rsi-constellation-mk-iv-andromeda",
+    "maker": "Roberts Space Industries",
+    "length": 61.33,
+    "status": "flight-ready"
   },
   {
     "slug": "misc-prospector",
     "name": "Prospector",
     "shape": "industrial",
-    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImUxMzJjMzRiLTRlZTItNGM3Zi04NDFmLTc0NzAyOGZiMTVjOCIsInB1ciI6ImJsb2JfaWQifX0=--9e87e44246a83b1c5b24836cc76d3fd72e6bc53a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImUxMzJjMzRiLTRlZTItNGM3Zi04NDFmLTc0NzAyOGZiMTVjOCIsInB1ciI6ImJsb2JfaWQifX0=--9e87e44246a83b1c5b24836cc76d3fd72e6bc53a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "prospector",
+    "maker": "MISC",
+    "length": 25.35,
+    "status": "flight-ready"
   },
   {
     "slug": "orig-600i-explorer",
     "name": "600i Explorer",
     "shape": "explorer",
-    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjFmM2EwY2Y1LTdlY2QtNDJhMC04OTcyLWI2M2MwZDJkZDQzYyIsInB1ciI6ImJsb2JfaWQifX0=--b5ad34172984e2f19f8aa86124d352170d93d0e0/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/"
+    "url": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjFmM2EwY2Y1LTdlY2QtNDJhMC04OTcyLWI2M2MwZDJkZDQzYyIsInB1ciI6ImJsb2JfaWQifX0=--b5ad34172984e2f19f8aa86124d352170d93d0e0/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_angled.webp/",
+    "id": "fy-orig-600i-explorer",
+    "maker": "Origin Jumpworks",
+    "length": 91.59,
+    "status": "flight-ready"
   }
 ].map(Object.freeze));
 const profiles=Object.freeze({accueil:[0,1,2,5],flottes:[3,0,2,1],encyclopedie:[0,5,4],missions:[2,1,3],organisation:[3,0,5],carrieres:[4,1],hangar:[1,3],marche:[4,1],communaute:[0,2],profil:[5],administration:[3]});
@@ -74,11 +98,10 @@ export function mountSpaceTraffic(doc=document,win=window){
  const pool=new Map();let imagesReady=false,idleId=null,timerId=null;
  function ship(item){
   if(pool.has(item.slug))return pool.get(item.slug);
-  const el=doc.createElement("div");el.className="space-traffic-ship";el.dataset.ship=item.slug;el.dataset.shape=item.shape;
-  const fallback=doc.createElement("span");fallback.className="space-traffic-silhouette";el.append(fallback);
+  const el=doc.createElement("div");el.className="space-traffic-ship";el.dataset.ship=item.slug;el.dataset.shape=item.shape;el.dataset.modelId=item.id;el.dataset.image="pending";
   const img=doc.createElement("img");img.alt="";img.width=500;img.height=500;img.decoding="async";img.referrerPolicy="no-referrer";img.hidden=true;
   img.addEventListener("load",()=>{img.hidden=false;el.dataset.image="ready";});
-  img.addEventListener("error",()=>{img.hidden=true;el.dataset.image="fallback";});
+  img.addEventListener("error",()=>{img.hidden=true;el.dataset.image="unavailable";});
   el.append(img);pool.set(item.slug,{el,img,requested:false});return pool.get(item.slug);
  }
  function sync(){
