@@ -1,0 +1,35 @@
+{
+  "release": "R27.21-AVAILABILITY-CLIENT-QA",
+  "status": "PARTIAL_NATIVE_BROWSER_AND_FULL_REGRESSION_PENDING",
+  "baseCommit": "d5afdbaf0469ac7fb539b8307138246170b755ab",
+  "testCommit": "dfe3bb75ab86fd7f164e196268c2cf4d83481197",
+  "testBlob": "e7def61f355803dd23b97afd83b42e35fd9b5d1b",
+  "sourceBlobs": {
+    "client": "fca75aabae3a4e4be751d75648832ef894472ce4",
+    "metadata": "a7cf97bbe5fbbde6109b65a90a0dd4a3861bee07",
+    "releaseIndex": "23cdf6154bbf63d909b2e91e8cc3274524a4a68b",
+    "registry": "965b8c0fcb922c9686258d283e1d2c3d5402e84a",
+    "inventory": "a5a825f8cf5222cd16ee2840fd3a6ac4448d1c90"
+  },
+  "checks": {
+    "exactGitHubSourcePureJs": "8/8 PASS; actual registry and inventory; generated module exact; 251 labels non-integrated",
+    "exactGitHubSourceClientWithDOMDouble": "4/4 PASS; actual metadata, client, release index and candidate map; zero fetches",
+    "node": "22.16.0; 4/4 TAP PASS; 3 SHA-verified source modules; candidate and policy test doubles; new test file blob matches GitHub",
+    "browser": "BLOCKED; initial headless timeout; second attempt navigation ERR_BLOCKED_BY_ADMINISTRATOR; no browser qualification"
+  },
+  "limitations": [
+    "Full original Node suite not run",
+    "Browser smoke, WebGL, shared-reference renders and physical mobile pending",
+    "Four prior PC operations remain ISSUED; never replay before reconciliation",
+    "No release rights inferred; no production deployment"
+  ],
+  "recovery": [
+    "Reconcile four outstanding PC requests and verify local branch HEAD/worktree/ownership before any mutation",
+    "Integrate isolated QA commit only after confirming current source branch and local pending changes",
+    "Run node generate-ship-3d-availability.mjs --check",
+    "Run node --test ship-3d-availability-client.test.mjs ship-3d-availability.test.mjs",
+    "Run node --test *.test.mjs",
+    "Run browser-smoke.mjs --ship3d-only, --holoviewer-local-only, --demand-only on authorized browser"
+  ],
+  "billing": "FREE_ONLY"
+}
