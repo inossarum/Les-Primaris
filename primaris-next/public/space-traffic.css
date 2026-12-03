@@ -113,3 +113,35 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
 .hero-caption .station-credit{margin:0;text-align:right}
 @media(max-width:850px){.page-title .station-backdrop{filter:brightness(.32);mask-image:linear-gradient(90deg,transparent 0%,#000 100%)}}
 @media(max-width:360px){.hero-caption .station-credit{font-size:.65rem}}
+
+/* R27.32 — depth on the existing exact images, never a fictional docking point.
+   On desktop, station routes share the header's own clipping and stacking context. */
+@media(min-width:721px){
+ .page-title>.space-traffic{--traffic-opacity:.48;container-type:inline-size;inset:0}
+ .page-title>.space-traffic .space-traffic-ship{--ship-width:clamp(54px,8vw,130px);--flight-distance:calc(100vw + var(--ship-width) + 60px)}
+ .page-title>.space-traffic .space-traffic-ship[data-formation]:not([data-formation="solo"]){--flight-distance:calc(100vw + 330px);--ship-width:clamp(70px,9vw,130px);left:-190px}
+ .page-title>.space-traffic .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-hull="small"]{--ship-width:clamp(38px,4vw,60px)}
+ .page-title>.space-traffic .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"]{left:-280px}
+ .page-title>.space-traffic .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"][data-direction="left"]{left:-100px}
+ @supports(width:1cqw){
+  .page-title>.space-traffic .space-traffic-ship{--flight-distance:calc(100cqw + var(--ship-width) + 60px)}
+  .page-title>.space-traffic .space-traffic-ship[data-formation]:not([data-formation="solo"]){--flight-distance:calc(100cqw + 330px)}
+ }
+ .space-traffic-ship[data-maneuver="approach"],.space-traffic-ship[data-maneuver="departure"][data-direction="left"]{animation-name:primaris-station-approach}
+ .space-traffic-ship[data-maneuver="departure"],.space-traffic-ship[data-maneuver="approach"][data-direction="left"]{animation-name:primaris-station-departure}
+ /* Reverse direction uses the complementary scale curve to preserve apparent arrival/departure. */
+}
+@keyframes primaris-station-approach{
+ 0%{transform:translate3d(0,0,0) scale(calc(var(--depth-scale)*1.32));opacity:0}
+ 12%{opacity:.82}
+ 45%{transform:translate3d(calc(var(--flight-distance,calc(100vw + var(--ship-width) + 60px))*.55),calc(var(--flight-rise)*.45),0) scale(calc(var(--depth-scale)*.88)) rotate(var(--bank));opacity:.88}
+ 88%{opacity:.65}
+ 100%{transform:translate3d(var(--flight-distance,calc(100vw + var(--ship-width) + 60px)),var(--flight-rise),0) scale(calc(var(--depth-scale)*.48));opacity:0}
+}
+@keyframes primaris-station-departure{
+ 0%{transform:translate3d(0,0,0) scale(calc(var(--depth-scale)*.48));opacity:0}
+ 12%{opacity:.65}
+ 55%{transform:translate3d(calc(var(--flight-distance,calc(100vw + var(--ship-width) + 60px))*.45),calc(var(--flight-rise)*.55),0) scale(calc(var(--depth-scale)*.88)) rotate(var(--bank));opacity:.88}
+ 88%{opacity:.82}
+ 100%{transform:translate3d(var(--flight-distance,calc(100vw + var(--ship-width) + 60px)),var(--flight-rise),0) scale(calc(var(--depth-scale)*1.32));opacity:0}
+}

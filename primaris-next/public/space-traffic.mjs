@@ -100,6 +100,16 @@ export function formationFor(route,ship,lane,compact=false){
  return pair?{kind:pair[0],slot:pair[1],direction:pair[2],hull}:{kind:"solo",slot:"single",direction:lane%2===1?"left":"right",hull};
 }
 
+// R27.32: decorative approach/departure, not a game docking simulation.
+// Formation members share one maneuver; mobile/quiet routes retain ordinary transits.
+export function stationManeuver(route,ship,lane,compact=false){
+ if(compact||!stationScene(route))return "transit";
+ const f=formationFor(route,ship,lane,false);
+ if(f.kind==="escort")return "approach";
+ if(f.kind==="convoy")return "departure";
+ return lane%2===0?"approach":"departure";
+}
+
 export function trafficPlan(route,compact=false){
  const ids=Object.hasOwn(profiles,route)?profiles[route]:[];
  return ids.slice(0,compact?2:4).map(i=>TRAFFIC_SHIPS[i]);
@@ -144,9 +154,11 @@ export function mountSpaceTraffic(doc=document,win=window){
  }
  function sync(){
   const route=doc.body.dataset.route,hero=route==="accueil"?view.querySelector(".public-hero"):null;
-  const target=hero||main;
+  const header=!hero&&!compact.matches&&stationScene(route)?view.querySelector(".page-title[data-scene]"):null;
+  const target=hero||header||main;
   if(layer.parentNode!==target){
    if(hero)hero.insertBefore(layer,hero.querySelector(".hero-shade"));
+   else if(header)header.append(layer);
    else main.prepend(layer);
   }
   const enabled=trafficEnabled({paused,reduced:motion.matches,hidden:doc.hidden});
@@ -155,7 +167,7 @@ export function mountSpaceTraffic(doc=document,win=window){
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
   if(!enabled){sync3d(plan,[],false);return;}
-  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;const formation=formationFor(route,item,i,compact.matches);entry.el.dataset.direction=formation.direction;entry.el.dataset.formation=formation.kind;entry.el.dataset.slot=formation.slot;entry.el.dataset.hull=formation.hull;if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;const formation=formationFor(route,item,i,compact.matches);entry.el.dataset.direction=formation.direction;entry.el.dataset.formation=formation.kind;entry.el.dataset.slot=formation.slot;entry.el.dataset.hull=formation.hull;entry.el.dataset.maneuver=stationManeuver(route,item,i,compact.matches);if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
   sync3d(plan,active,enabled);
  }

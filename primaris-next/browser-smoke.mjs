@@ -193,7 +193,7 @@ try{
  await check("cinematic flight has depth, direction and interpolated keyframes",async()=>{
   await go("accueil");await probe(async()=>{const s=await state();return s?.route==="accueil"&&s.ships===4});
   const v=await evaluate('(()=>[...document.querySelectorAll(".space-traffic-ship")].map(e=>({depth:e.dataset.depth,direction:e.dataset.direction,keyframes:e.getAnimations()[0]?.effect.getKeyframes().length,animation:getComputedStyle(e).animationName,transform:getComputedStyle(e).transform})))()');
-  assert.equal(new Set(v.map(x=>x.depth)).size,3);assert.equal(new Set(v.map(x=>x.direction)).size,2);assert.ok(v.every(x=>x.keyframes>=5&&x.animation==="primaris-cinematic-transit"&&x.transform!=="none"));
+  assert.equal(new Set(v.map(x=>x.depth)).size,3);assert.equal(new Set(v.map(x=>x.direction)).size,2);assert.ok(v.every(x=>x.keyframes>=5&&["primaris-station-approach","primaris-station-departure"].includes(x.animation)&&x.transform!=="none"));
  });
  for(const [id] of NAV.filter(row=>row[0]!=="accueil"))await check("contextual page navigation "+id,async()=>{
   await go(id);await ready(id);
@@ -227,6 +227,14 @@ try{
   assert.ok(escort.every(x=>x.time==="56s"&&x.reverse==="normal"));
   assert.ok(convoy.every(x=>x.time==="72s"&&x.reverse==="reverse"));
   assert.ok(Math.max(...escort.map(x=>parseFloat(x.top)))<Math.min(...convoy.map(x=>parseFloat(x.top))));
+ });
+ await check("station traffic shares header clipping and real approach/departure scale curves",async()=>{
+  for(const id of ["flottes","hangar","carrieres","marche"]){
+   await go(id);await ready(id);await probe(()=>evaluate('!!document.querySelector("#view .page-title > .space-traffic")'));
+   const v=await evaluate('(()=>[...document.querySelectorAll(".page-title > .space-traffic > .space-traffic-ship")].map(e=>{const a=e.getAnimations()[0];const k=a?.effect.getKeyframes();return {maneuver:e.dataset.maneuver,direction:e.dataset.direction,name:a?.animationName,first:k?.[0]?.transform,last:k?.at(-1)?.transform,reverse:getComputedStyle(e).animationDirection};}))()');
+   assert.ok(v.length>0&&v.length<=4);assert.ok(v.every(x=>["approach","departure"].includes(x.maneuver)&&x.first!==x.last&&x.name?.startsWith("primaris-station-")));
+  }
+  await go("profil");await ready("profil");assert.equal(await evaluate('document.querySelector(".space-traffic").parentElement.id'),"main");
  });
  await check("mobile traffic bounded at 320px with accessible pause",async()=>{
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:false});await go("accueil");
