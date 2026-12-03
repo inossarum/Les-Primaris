@@ -51,7 +51,7 @@ export function mountSpaceTraffic(doc=document,win=window){
  const key="primaris-space-traffic-paused-v1";let paused=false;
  try{paused=win.localStorage.getItem(key)==="1";}catch{}
  const layer=doc.createElement("div");layer.className="space-traffic";layer.setAttribute("aria-hidden","true");layer.hidden=true;
- const pool=new Map();
+ const pool=new Map();let imagesReady=false,idleId=null,timerId=null;
  function ship(item){
   if(pool.has(item.slug))return pool.get(item.slug);
   const el=doc.createElement("div");el.className="space-traffic-ship";el.dataset.ship=item.slug;el.dataset.shape=item.shape;
@@ -72,9 +72,9 @@ export function mountSpaceTraffic(doc=document,win=window){
   const plan=trafficPlan(route,compact.matches);
   layer.hidden=!enabled||plan.length===0;layer.dataset.route=route||"";
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
-  toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":paused?"Trafic spatial : en pause":"Trafic spatial : actif";
+  toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
   if(!enabled)return;
-  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);if(!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
  }
  function onToggle(){paused=!paused;try{win.localStorage.setItem(key,paused?"1":"0");}catch{}sync();}
@@ -83,5 +83,7 @@ export function mountSpaceTraffic(doc=document,win=window){
  const listen=(m,fn)=>{if(m.addEventListener){m.addEventListener("change",fn);return ()=>m.removeEventListener("change",fn);}if(m.addListener){m.addListener(fn);return ()=>m.removeListener(fn);}return ()=>{};};
  const unmotion=listen(motion,sync),uncompact=listen(compact,sync);
  toggle.addEventListener("click",onToggle);doc.addEventListener("visibilitychange",sync);sync();
- return {sync,destroy(){observer.disconnect();unmotion();uncompact();toggle.removeEventListener("click",onToggle);doc.removeEventListener("visibilitychange",sync);layer.remove();toggle.hidden=true;pool.clear();}};
+ const enableImages=()=>{imagesReady=true;sync();};
+ if(typeof win.requestIdleCallback==="function")idleId=win.requestIdleCallback(enableImages,{timeout:1500});else timerId=win.setTimeout(enableImages,600);
+ return {sync,destroy(){observer.disconnect();unmotion();uncompact();if(idleId!==null)win.cancelIdleCallback?.(idleId);if(timerId!==null)win.clearTimeout(timerId);toggle.removeEventListener("click",onToggle);doc.removeEventListener("visibilitychange",sync);layer.remove();toggle.hidden=true;pool.clear();}};
 }
