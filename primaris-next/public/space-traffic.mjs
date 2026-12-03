@@ -57,7 +57,7 @@ export const ROUTE_SCENES=Object.freeze({
 export function routeScene(route){return Object.hasOwn(ROUTE_SCENES,route)?ROUTE_SCENES[route]:null;}
 export function routeShortcuts(route,nav){const scene=routeScene(route);return scene?scene.links.map(id=>nav.find(row=>row[0]===id)).filter(Boolean):[];}
 const flightDepth=Object.freeze({explorer:"far",freighter:"mid",fighter:"near",industrial:"mid"});
-export function flightProfile(ship,lane){return {depth:flightDepth[ship?.shape]||"far",direction:lane%2===1?"left":"right"};}
+export function flightProfile(ship,lane){return {depth:Object.hasOwn(flightDepth,ship?.shape)?flightDepth[ship.shape]:"far",direction:lane%2===1?"left":"right"};}
 
 export function trafficPlan(route,compact=false){
  const ids=Object.hasOwn(profiles,route)?profiles[route]:[];
