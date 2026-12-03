@@ -94,6 +94,67 @@ try{
   await evaluate('document.querySelector("#closeDialog").click()');await probe(()=>evaluate('!document.querySelector("#detail canvas")'));
  });}
  await check("no API requests or missing assets",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--ship3d-availability-only")){
+ // Source-only metadata: this mode does not qualify staged release models.
+ const {SHIP_MODELS}=await import("./public/ship-3d-index.mjs");
+ assert.equal(Object.keys(SHIP_MODELS).length,0,"Use the source-only checkout");
+ const cases=[
+  ["fy-orig-600i-explorer","Source Fankit qualifiée hors ligne."],
+  ["fy-orig-100i","Qualification technique locale documentée."],
+  ["fy-rsi-aurora-mk-i-es","Référence partagée : géométrie propre à cette variante non vérifiée."],
+  ["fy-anvl-f7a-hornet-mk-i","Qualification individuelle non documentée dans le registre publié."],
+  ["fy-orig-600i-executive-edition","Piste de source identifiée, fichier 3D non qualifié."],
+  ["fy-argo-atls-ikti-akuma","Aucune source 3D exacte identifiée dans le registre."],
+  ["fy-misc-starfarer-gemini","Modèle rejeté aux contrôles de qualification."]
+ ];
+ const metadata="/ship-3d-availability.mjs";
+ const count=path=>requests.filter(x=>x.path===path).length;
+ const noModels=()=>assert.equal(requests.filter(x=>x.path.endsWith(".glb")||x.path.includes("ship-viewer.bundle")||x.path.startsWith("/api/")).length,0);
+ const open=async id=>{
+  if(await evaluate('document.querySelector("#detail").open'))await evaluate('document.querySelector("#closeDialog").click()');
+  await go("flottes");await ready("flottes");
+  const item=SHIPS.find(x=>x.id===id);assert.ok(item,"Missing catalog identity "+id);
+  await evaluate("(()=>{const q=document.querySelector('#query');q.value="+JSON.stringify(item.name)+";q.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  const sel='button[data-action=ship][data-id="'+id+'"]';
+  await probe(()=>evaluate("!!document.querySelector("+JSON.stringify(sel)+")"));
+  await evaluate("document.querySelector("+JSON.stringify(sel)+").click()");
+  await probe(()=>evaluate('document.querySelector("#detail").open'));
+ };
+ await call("Network.setCacheDisabled",{cacheDisabled:true});
+ await check("availability metadata stays lazy on fleet and ship detail",async()=>{
+  await open(cases[0][0]);assert.equal(count(metadata),0);assert.equal(count("/ship-3d-client.mjs"),0);noModels();
+ });
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await call("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+  for(const [id,prefix] of cases)await check("availability "+width+" "+id,async()=>{
+   await open(id);
+   await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
+   await probe(()=>evaluate('!!document.querySelector("#detail [data-ship3d-availability]:not([hidden])")'));
+   const state=await evaluate('(()=>{const p=document.querySelector("#detail [data-ship3d-availability]");return {text:p.textContent,visible:!!p.getClientRects().length,local:!!document.querySelector("#detail input[type=file]"),canvas:!!document.querySelector("#detail canvas")};})()');
+   assert.ok(state.text.startsWith(prefix),state.text);assert.match(state.text,/non intégré|Aucun modèle intégré/);
+   assert.equal(state.visible,true);assert.equal(state.local,true);assert.equal(state.canvas,false);noModels();
+  });
+ }
+ await check("metadata loaded once and no model downloaded",()=>{assert.equal(count(metadata),1);noModels();});
+ await check("unavailable metadata keeps 2D and exposes retry",async()=>{
+  await evaluate('document.querySelector("#closeDialog").click()');
+  await go("accueil");
+  faults.set(metadata,{status:503});
+  try{
+   await call("Page.reload",{ignoreCache:true});await probe(()=>evaluate('document.body.dataset.route==="accueil"&&document.querySelectorAll("#navigation a").length===11'));
+   await open(cases[1][0]);
+   await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
+   await probe(()=>evaluate('document.querySelector("#detail [data-ship3d-panel]")?.textContent==="Visionneuse indisponible."'));
+   assert.ok(await evaluate('!document.querySelector("#detail button[data-ship3d-open]").disabled&&!!document.querySelector("#detail figure")'));
+   assert.ok(injected.some(x=>x.path===metadata&&x.status===503));noModels();
+  }finally{faults.delete(metadata);}
+ });
+ await check("fresh navigation recovers after metadata fault",async()=>{
+  await go("accueil");await call("Page.reload",{ignoreCache:true});await probe(()=>evaluate('document.body.dataset.route==="accueil"&&document.querySelectorAll("#navigation a").length===11'));
+  await open(cases[1][0]);await evaluate('document.querySelector("#detail button[data-ship3d-open]").click()');
+  await probe(()=>evaluate('document.querySelector("#detail [data-ship3d-availability]:not([hidden])")?.textContent.startsWith("Qualification technique locale documentée.")'));
+  noModels();assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);
+ });
  }else if(process.argv.includes("--ship3d-only")){
  const viewerRequests=()=>requests.filter(x=>x.path.includes("ship-3d")||x.path.includes("ship-viewer"));
  await check("no 3D download before explicit use",async()=>{await go("flottes");await ready("flottes");await evaluate('document.querySelector("button[data-action=ship]").click()');assert.ok(await evaluate('document.querySelector("#detail").open'));assert.equal(viewerRequests().length,0);});
