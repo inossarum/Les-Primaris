@@ -28,3 +28,32 @@ export async function renderShipGlb(stage,bytes,isLive){
  controls.addEventListener("change",draw);observer=new ResizeObserver(resize);observer.observe(stage);resize();if(!renderer.info.render.triangles)throw Error("No geometry drawn");return dispose;
  }catch(e){dispose();throw e;}
 }
+
+// R27.28: real admitted geometry, same renderer bundle; no new controls or dependencies.
+export async function renderTrafficGlb(stage,bytes,isLive,maxTriangles=120000){
+ const gltf=await new GLTFLoader().parseAsync(bytes,"");
+ const model=gltf.scene;let renderer,frame=0,observer,disposed=false,canvas,last=-Infinity;
+ function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();model.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m?.dispose();});renderer?.dispose();renderer?.forceContextLoss();canvas?.remove();}
+ if(!isLive()){dispose();return;}
+ try{
+  let triangles=0;
+  model.traverse(o=>{if(o.isMesh){triangles+=(o.geometry.index?.count??o.geometry.getAttribute("position")?.count??0)/3;}});
+  if(!Number.isFinite(triangles)||triangles<=0||triangles>maxTriangles)throw Error("Traffic geometry budget");
+  const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length();
+  if(!Number.isFinite(size)||size<=0)throw Error("Empty model");
+  const pivot=new THREE.Group();model.position.sub(center);pivot.add(model);pivot.scale.setScalar(2/size);
+  model.traverse(o=>{if(o.isMesh&&!o.geometry.getAttribute("normal"))o.geometry.computeVertexNormals();});
+  const scene=new THREE.Scene();scene.add(pivot,new THREE.HemisphereLight(0xcfe8ff,0x4d5260,2.4));
+  const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,5,4);scene.add(light);
+  const camera=new THREE.PerspectiveCamera(36,1,.05,30);camera.position.set(3,1.8,3.8);camera.lookAt(0,0,0);
+  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});renderer.setClearColor(0,0);renderer.setPixelRatio(1);
+  canvas=renderer.domElement;canvas.className="traffic-glb-canvas";canvas.setAttribute("aria-hidden","true");stage.append(canvas);
+  function draw(){renderer.render(scene,camera);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.yaw=String(pivot.rotation.y);}
+  function resize(){const w=Math.max(64,Math.min(320,stage.clientWidth||160)),h=Math.max(48,Math.min(220,stage.clientHeight||90));camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw();}
+  observer=new ResizeObserver(resize);observer.observe(stage);resize();
+  if(!renderer.info.render.triangles)throw Error("No traffic geometry drawn");
+  function tick(now){if(disposed)return;if(!isLive()){dispose();return;}if(now-last>=1000/24){last=now;pivot.rotation.y=(stage.dataset.direction==="left"?Math.PI:0)+Math.sin(now/6500)*.32;pivot.rotation.z=Math.sin(now/8500)*.045;draw();}frame=requestAnimationFrame(tick);}
+  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();delete stage.dataset.model3d;dispose();},{once:true});
+  frame=requestAnimationFrame(tick);return dispose;
+ }catch(error){dispose();throw error;}
+}
