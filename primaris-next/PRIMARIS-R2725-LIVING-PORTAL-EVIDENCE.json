@@ -1,0 +1,80 @@
+{
+  "release": "R27.25-LIVING-PORTAL",
+  "status": "PASS_SOURCE_AND_BROWSER_SCOPE",
+  "baseCommit": "c2e81dd8d70140c80517c1063aa5352b819f6600",
+  "testedCommit": "8d51c56b78ce4048ce69adc0615fe3b63b8ef1c9",
+  "blobs": {
+    "primaris-next/public/space-traffic.mjs": "264b831cf49a46fbc8213123275aa7670d2dd953",
+    "primaris-next/public/space-traffic.css": "3244b7a22c81ba290ba099eb31c7b9da74da1aaa",
+    "primaris-next/public/index.html": "d31a089694e110cf77859f6619c1d80fd8de7bbd",
+    "primaris-next/public/app.mjs": "2b7d44cbb272d7b53f9023b69d238d82e00ca1bc",
+    "primaris-next/space-traffic.test.mjs": "92025d84c06cd49286a5362eac3b5da10a6a6ce0",
+    "primaris-next/browser-smoke.mjs": "3bf352e193fb1c5c55d0163d827097629690453c",
+    ".github/workflows/primaris-r2725-qa.yml": "10fc7998765dbe466a20c6d7fc6bf89f1f0e8a22"
+  },
+  "decision": "Reuse six existing external catalog thumbnail references; progressive CSS-only flight trajectories, source-independent local decorative silhouettes, idle image loading, bounded route profiles, explicit persistent pause and reduced-motion/visibility gates. No proprietary files or private models copied; no deployment.",
+  "qualification": {
+    "runId": 47066544539,
+    "jobId": 144114883517,
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.88",
+    "completedTestAt": "2026-12-03T08:27:34.5920331Z",
+    "nodeTests": {
+      "passed": 335,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "--space-traffic-only",
+        "passed": 17,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "scope": "11 routes; motion advances; 320px layout; pause/reload; reduced motion; blocked external images use local fallback"
+      },
+      {
+        "mode": "--ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      },
+      {
+        "mode": "--demand-only",
+        "passed": 28,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "initialModules": 8,
+        "initialEncodedBytes": 71585,
+        "previousEncodedBytes": 63995,
+        "deferred": []
+      },
+      {
+        "mode": "--visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": []
+      }
+    ],
+    "total": 442
+  },
+  "limits": [
+    "External HTTPS deliberately blocked in browser QA; no confirmation of live thumbnail appearance, transparency, or availability.",
+    "Local fallback silhouettes are original generic shapes, not exact Star Citizen models.",
+    "No production deployment or authenticated E2E; emulated viewport not physical mobile; no screenshot-based visual approval.",
+    "Rights/redistribution qualification remains outstanding for proprietary assets.",
+    "Original R27.20 working branch unchanged; unresolved prior PC operations not replayed."
+  ],
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_TEMPORARY_CI"
+}
