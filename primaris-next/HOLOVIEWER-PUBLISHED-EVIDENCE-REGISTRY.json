@@ -2982,5 +2982,382 @@
     "localVerifiedMinusPublished": 19,
     "unresolvedPublishedProofRows": 21,
     "explanation": "19 local Anvil models lack the individual R27.8 manifest; 2 shared-reference rows also lack a published qualified representative. Local R27.18 audit recorded 17 shared references. These differences are documentation gaps, not newly failed geometry."
+  },
+  "sourceRecovery": {
+    "version": "R27.19-source-recovery-delta",
+    "observedDate": "2026-12-03",
+    "scope": "Research leads only. No asset downloads, conversion, independent identity check or license grant.",
+    "counts": {
+      "missing": 19,
+      "leadOnly": 6,
+      "noVerifiedAssetReference": 13,
+      "newQualified": 0
+    },
+    "rows": [
+      {
+        "id": "fy-orig-600i-executive-edition",
+        "name": "600i Executive-Edition",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_VIEWER_LISTED",
+          "url": "https://starcitizen-community.de/en/holoviewer/archive",
+          "version": "4.0",
+          "date": "2022-07-08",
+          "label": "ORIGIN 600i Executive"
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-orig-85x",
+        "name": "85X",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_CONCEPT_REFERENCE_ONLY",
+          "url": "https://starcitizen-community.de/en/holoviewer/archive",
+          "version": "3.0",
+          "date": "2019-06-08",
+          "label": "ORIGIN 85X Concept Edition",
+          "note": "Concept edition; not proof of exact current production geometry."
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-argo-atls-ikti-akuma",
+        "name": "ATLS IKTI Akuma",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-grey-basher",
+        "name": "Basher",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-bengal",
+        "name": "Bengal",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_VIEWER_LISTED",
+          "url": "https://starcitizen-community.de/en/holoviewer/archive",
+          "version": "4.0",
+          "date": "2022-07-08",
+          "label": "RSI Bengal Carrier Rework"
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-constellation-mk-v-centaurus",
+        "name": "Constellation Mk V Centaurus",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-drak-dragonfly-starkitten-edition",
+        "name": "Dragonfly Starkitten Edition",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-gama-hyun",
+        "name": "Hyun",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-drak-marauder",
+        "name": "Marauder",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-vncl-mauler-destroyer",
+        "name": "Mauler Destroyer",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-banu-merchantman",
+        "name": "Merchantman",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-grin-ptv",
+        "name": "PTV",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-mrai-pulse",
+        "name": "Pulse",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_VIEWER_LISTED",
+          "url": "https://starcitizen-community.de/en/holoviewer/archive",
+          "version": "5.0.3",
+          "date": "2024-06-01",
+          "label": "MIRAI Pulse"
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-krig-s-65-stingray",
+        "name": "S-65 Stingray",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-aegs-sabre-raven-ex",
+        "name": "Sabre Raven EX",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-skylark",
+        "name": "Skylark",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-gama-tyilui",
+        "name": "Tyilui",
+        "originalSourceStatus": "NOT_LISTED_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_REPORT_OFFICIAL_VIEWER_UNCONFIRMED",
+          "url": "https://www.reddit.com/r/starcitizen/comments/1xsgnzo/what_have_i_gotten_myself_in_to/",
+          "date": "2026-11-10",
+          "officialIdentity": "https://robertsspaceindustries.com/en/Alien-Week-2956-Xeno-Craft-Challenge",
+          "note": "A comment reports an official holoviewer source for Tyilui (spelled Tyiuli in the comment); exact URL, CTM bytes and identity not established."
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-ursa",
+        "name": "Ursa",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "NO_EXACT_ASSET_REFERENCE_VERIFIED",
+        "lead": null,
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      },
+      {
+        "id": "fy-rsi-ursa-fortuna",
+        "name": "Ursa Fortuna",
+        "originalSourceStatus": "NO_LINK_IN_SOURCE",
+        "recoveryStatus": "LEAD_ONLY",
+        "lead": {
+          "type": "COMMUNITY_VIEWER_LISTED",
+          "url": "https://starcitizen-community.de/en/holoviewer/archive",
+          "version": "3.0",
+          "date": "2019-06-08",
+          "label": "RSI Ursa Fortuna"
+        },
+        "sourceSha256": null,
+        "glbSha256": null,
+        "identityVerified": false,
+        "releaseAuthorized": false
+      }
+    ],
+    "prioritize": [
+      "Verify exact Tyilui official media reference without bypassing restrictions; do not infer URL.",
+      "Check updated official Fankit for the missing IDs.",
+      "For community-viewer candidates verify asset origin, exact identity and documented redistribution permission from applicable rights holders; do not unpack or republish third-party bundles.",
+      "For unresolved sources retain existing 2D fallback."
+    ],
+    "policySources": [
+      {
+        "url": "https://robertsspaceindustries.com/en/tos",
+        "section": "D. Personal and Fansite Use",
+        "assessment": "Express designation/permission and applicable conditions required; public accessibility is not a license."
+      },
+      {
+        "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ",
+        "assessment": "Official Fankit contents subject to Fankit Agreement and ToS; visible unofficial-site notice."
+      }
+    ],
+    "releasePreparation": {
+      "fankitCandidates": [
+        {
+          "id": "fy-orig-600i-explorer",
+          "lodSha256": "f8c8cc7ebface8ce047684c768bd1906241e7b88206bd5abda3b3f92ed2df66c",
+          "lodBytes": 1244724
+        },
+        {
+          "id": "fy-espr-blade",
+          "lodSha256": "affc73f931f69b31344d122ffe127c648a68f264d5de22376d5bbdb46c9d5ef7",
+          "lodBytes": 1163168
+        },
+        {
+          "id": "fy-rsi-constellation-mk-iv-aquila",
+          "lodSha256": "767670b3d4bf090d7699366be11d8ac17bd65cbd9dcde2ca22e61b892664cdb0",
+          "lodBytes": 1941064
+        },
+        {
+          "id": "cutlass",
+          "lodSha256": "03a79ee7a78a9d41ac562772c9838ce899d0c3a858f91e7d9d33b917755bcd88",
+          "lodBytes": 1676252
+        },
+        {
+          "id": "fy-tmbl-cyclone",
+          "lodSha256": "4064b5a1549d84d09d58109accb5c5463031349dc84e0b6d9bd762e41d39d5ca",
+          "lodBytes": 1599480
+        },
+        {
+          "id": "fy-banu-defender",
+          "lodSha256": "0ef5f2ceaaefd9ca4fd3c97b624251ed0de8b5a3440525092843d2738b8256d8",
+          "lodBytes": 3189072
+        },
+        {
+          "id": "fy-anvl-f7c-m-super-hornet-mk-i",
+          "lodSha256": "ef3f536f2d72dda63298ea2fb0d7edb7f79f666f0e77e32f61908e2503f130d3",
+          "lodBytes": 8744840
+        },
+        {
+          "id": "fy-misc-freelancer-max",
+          "lodSha256": "f16813a8b2319f402a27aa76f6e03be67b25f621443a5037bbae3fe09baaf4f8",
+          "lodBytes": 1265960
+        },
+        {
+          "id": "fy-xnaa-khartu-al",
+          "lodSha256": "41e0929d530b0f7b13397d7f1f47dcfe86c91817a73ea404d3f75a4dba5918b3",
+          "lodBytes": 2646160
+        },
+        {
+          "id": "fy-crus-mercury-star-runner",
+          "lodSha256": "c91375cb589a30dc639843a7a4ab1aedc97a9d994f02ad2152c9450e65ea0594",
+          "lodBytes": 1613708
+        },
+        {
+          "id": "fy-argo-mpuv-cargo",
+          "lodSha256": "c86254ee74ab456d448290fd97211a9ce39ee065e301ba544a6a3360b4cece52",
+          "lodBytes": 1916892
+        },
+        {
+          "id": "fy-cnou-mustang-alpha",
+          "lodSha256": "f0772e9d8233969fa26cdd36398ed1e8ca217b3ac30770e25c3d108c019b7783",
+          "lodBytes": 1669592
+        },
+        {
+          "id": "fy-krig-p-52-merlin",
+          "lodSha256": "18497475d55f3222f2cb4ac806dc9d88b9eaa594ce7a514e28ed149f4d2f9641",
+          "lodBytes": 1635060
+        },
+        {
+          "id": "fy-aegs-sabre",
+          "lodSha256": "5e396ce6dee880d8bd441379352f18c8d0dd3da64d7b83530d7a27c014cb1608",
+          "lodBytes": 1688412
+        }
+      ],
+      "lodBytes": 31994384,
+      "candidateCount": 14,
+      "releaseAuthorizedCount": 0,
+      "runbook": "FANKIT-3D-RUNBOOK.md",
+      "required": [
+        "Reverify supplied archive and local files.",
+        "Verify fansite conditions, including declared URL and applicable attribution.",
+        "Run fresh full and LOD staged browser tests and full regression.",
+        "Preserve existing Pages Functions and Access; verify actual deployment method before any production change."
+      ],
+      "nonFankit": "NO_REDISTRIBUTION_ADMISSION"
+    }
+  },
+  "recoveryObservation": {
+    "date": "2026-12-03",
+    "bridge": "OFFLINE",
+    "pendingRequestStates": "ISSUED",
+    "sameQueuedRequestIds": [
+      "de244fb3-2444-474f-a25d-c6c120ed6069",
+      "09d18d3b-77e7-46c2-9641-b2fd4a2b3f1d",
+      "5ed6d76c-0aec-4840-8c73-9825897b5fdd",
+      "29c7f17b-e2d4-489c-9bf8-9e7fc23fbe85"
+    ],
+    "freshnessReceipt": "cb8f8f98-0107-4fe6-971c-321ff0305d2a",
+    "centralSha": "dc91563b7d7a2a5811e9e8e1c95948bb7a17658b",
+    "nativeTests": "NOT_RUN",
+    "newModels": 0,
+    "decision": "Do not replay pending operations or edit their destination files; continue independent source research and release planning."
   }
 }
