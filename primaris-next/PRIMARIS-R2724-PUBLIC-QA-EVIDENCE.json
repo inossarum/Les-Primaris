@@ -1,0 +1,117 @@
+{
+  "release": "R27.24-PUBLIC-QA-RECOVERY-REFLOW",
+  "status": "PASS_PUBLIC_SOURCE_SCOPE_PC_RECONCILIATION_PENDING",
+  "testedCommit": "b73052bfa36beb05ee448eb9ea371e56f48e7342",
+  "baseline": "887508bfc46b67b13b52d1a45b8c7aa38f08c0a5",
+  "baselineRun": {
+    "id": 47061039854,
+    "jobId": 144096306815,
+    "node": {
+      "passed": 328,
+      "failed": 0
+    },
+    "syntheticWebGL": {
+      "passed": 6,
+      "failed": 0
+    },
+    "demand": {
+      "passed": 28,
+      "failed": 0
+    },
+    "visual": {
+      "passed": 27,
+      "failed": 11,
+      "defect": "All eleven 320px routes overflowed, including career route; 305px available with scrollbar, scroll widths 315-329px."
+    }
+  },
+  "fixes": [
+    {
+      "commit": "8c8514d3e02dc200efb67256b090502d26d87d0e",
+      "path": "primaris-next/public/app.mjs",
+      "blob": "596dbce865724e4105ae54ec5a0833fa22c44b3a",
+      "decision": "Use the existing explicit reload action pattern in viewer error state, alert and busy semantics; no automatic retry or reload.",
+      "isolatedChecks": "5/5 PASS including baseline missing recovery condition"
+    },
+    {
+      "commit": "f34a2a4548e2ebe33104267be34e70a233cb6b58",
+      "path": "primaris-next/public/home.css",
+      "blob": "13bf0cf33512417b6a0293cacd6ef2f758fce084",
+      "decision": "Compact header and wrap career content at <=360px; no global overflow hiding."
+    }
+  ],
+  "regression": {
+    "runId": 47061576254,
+    "jobId": 144098109399,
+    "jobConclusion": "success",
+    "node": "22.23.5",
+    "chrome": "158.0.8127.88",
+    "runner": "ubuntu-24.04",
+    "completedTestAt": "2026-12-03T07:53:23.5573911Z",
+    "generatedMetadata": "PASS",
+    "nodeTests": {
+      "passed": 328,
+      "failed": 0
+    },
+    "browser": [
+      {
+        "mode": "--ship3d-availability-only",
+        "passed": 18,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "explicitReload": "PASS"
+      },
+      {
+        "mode": "--ship3d-only",
+        "passed": 6,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "geometry": "synthetic GLB"
+      },
+      {
+        "mode": "--demand-only",
+        "passed": 28,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "initialModules": 7,
+        "initialEncodedBytes": 63995,
+        "deferred": []
+      },
+      {
+        "mode": "--visual-only",
+        "passed": 38,
+        "failed": 0,
+        "exceptions": [],
+        "missing": [],
+        "viewports": [
+          1440,
+          390,
+          320
+        ],
+        "reflow320": "11/11 PASS"
+      }
+    ],
+    "totalChecks": 418
+  },
+  "sources": {
+    "browserSmokeBlob": "1193c7ce9c824ce99ac5d17aac6b75c8e0d387bd",
+    "workflowBlob": "fc0271477c05e9324cabcc9b107b1b012592e3dc",
+    "lockBlob": "648bf3ea8f9b9d6c486f62988c169373b68e525c"
+  },
+  "limits": [
+    "Source-only, standard Linux runner, emulated viewports not physical mobile",
+    "No authenticated production E2E, private GLB or shared-reference render checks",
+    "Release index remains empty and no distribution permission inferred",
+    "Original R27.20 branch unchanged; PC offline and four earlier Bridge requests unresolved",
+    "No deployment, merge or private artifact upload"
+  ],
+  "next": [
+    "Reconcile outstanding Bridge requests before local branch changes",
+    "Compare QA delta against the original branch and integrate only after ownership/worktree verification",
+    "Run private Carrack and remaining shared-reference renders on authorized PC",
+    "Keep workflow only in Git history after temporary qualification; no recurring CI or deployment"
+  ],
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_NO_ARTIFACT_CACHE"
+}
