@@ -1,0 +1,44 @@
+{
+  "release": "R27.22-AVAILABILITY-BROWSER",
+  "status": "PASS_SCOPED_NATIVE_NODE_AND_CHROMIUM",
+  "testedCommit": "77e87987eadd575a020e04e3f5b07516c6fb9a22",
+  "browserSmokeBlob": "d217259502e46e26dbf33a661801263388c12698",
+  "workflowBlob": "8ae66cd9687f590c6a61927c4ab95321e6bfc64e",
+  "runId": 47060730845,
+  "jobId": 144095265839,
+  "completedAt": "2026-12-03T07:46:59.8258539Z",
+  "runtime": {
+    "node": "22.23.5",
+    "chrome": "158.0.8127.36",
+    "runner": "ubuntu-24.04",
+    "physicalMobile": false
+  },
+  "checks": {
+    "generatedMetadata": "PASS",
+    "syntax": "PASS",
+    "nativeNode": {
+      "passed": 14,
+      "failed": 0,
+      "scope": "ship-3d-availability.test.mjs ship-3d-availability-client.test.mjs; actual repository files"
+    },
+    "chromium": {
+      "passed": 18,
+      "failed": 0,
+      "exceptions": [],
+      "missing": [],
+      "scope": "--ship3d-availability-only; 7 statuses x 2 viewports, lazy module once, zero automatic GLB/renderer/API, injected HTTP503 and recovery after reload"
+    }
+  },
+  "billing": "FREE_ONLY_PUBLIC_STANDARD_RUNNER_NO_ARTIFACT_CACHE",
+  "limitations": [
+    "R27.20 original branch unchanged",
+    "No release assets admitted, no rights inferred, no deployment",
+    "Private GLB and shared-reference render checks remain PC-dependent",
+    "Full regression and synthetic WebGL not included in this run"
+  ],
+  "recovery": [
+    "Preserve CI run and tested SHA",
+    "Reconcile prior PC requests before applying any source branch delta",
+    "Run full suite and public synthetic viewer checks without importing any private assets"
+  ]
+}
