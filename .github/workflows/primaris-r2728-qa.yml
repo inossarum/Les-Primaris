@@ -87,3 +87,5 @@ jobs:
         env:
           CHROME_BIN: google-chrome
         run: node browser-smoke.mjs --visual-only
+
+# Requalification after deferred metadata fix: prior strict no-preload assertion preserved.
