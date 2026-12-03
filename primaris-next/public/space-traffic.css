@@ -88,3 +88,18 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
  .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"]{left:-600px;top:calc(var(--lane-top) + 10%)}
  .space-traffic-ship[data-formation]:not([data-formation="solo"])[data-slot="wing"][data-direction="left"]{left:-220px}
 }
+
+/* R27.30 — static orbital scenery, independent of decorative flight and motion preference.
+   Original environment art; no invented ship, no extra runtime, no external image URL. */
+.page-title[data-scene="command"],.page-title[data-scene="fleet"]{--orbital-art:url("./fleet.svg");--orbital-position:82% 45%}
+.page-title[data-scene="civil"]{--orbital-art:url("./frontier.svg");--orbital-position:94% 62%}
+.page-title[data-scene="industry"]{--orbital-art:url("./horizon.svg");--orbital-position:90% 64%}
+.page-title[data-scene="command"]::before,.page-title[data-scene="fleet"]::before,.page-title[data-scene="civil"]::before,.page-title[data-scene="industry"]::before{
+ background:linear-gradient(90deg,#142333 0%,#142333f5 34%,#14233396 67%,#101b28d9 100%),var(--orbital-art) var(--orbital-position)/cover no-repeat;opacity:1
+}
+.page-title[data-scene="exploration"]::before{
+ background:linear-gradient(90deg,#142333 0%,#142333ee 36%,#101b287d 72%,#101b28b8 100%),radial-gradient(ellipse at 74% 27%,#9da9e06b 0%,#574a8f52 23%,transparent 56%),radial-gradient(ellipse at 94% 78%,#4fa0b04f 0%,#315c8752 30%,transparent 66%),#111d30;opacity:1
+}
+@media(max-width:850px){
+ .page-title[data-scene="command"]::before,.page-title[data-scene="fleet"]::before,.page-title[data-scene="civil"]::before,.page-title[data-scene="industry"]::before{background-image:linear-gradient(90deg,#142333f5 0%,#142333cf 62%,#101b28df 100%),var(--orbital-art)}
+}

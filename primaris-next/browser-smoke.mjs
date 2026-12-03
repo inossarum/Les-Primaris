@@ -193,6 +193,14 @@ try{
   const p=await evaluate('(()=>{const h=document.querySelector("#view .page-title");return h?{tone:h.dataset.scene,heading:h.querySelector("h1")?.textContent,index:h.querySelector(".page-title-index")?.textContent,links:[...h.querySelectorAll(".page-title-links a")].map(a=>a.getAttribute("href"))}:null;})()');
   assert.ok(p?.tone&&p.heading&&p.index?.includes("/ 11"));assert.equal(p.links.length,2);assert.ok(p.links.every(x=>x!=="#/"+id&&NAV.some(row=>x==="#/"+row[0])));
  });
+ await check("route scenery is local, static and independent of traffic",async()=>{
+  for(const [id,asset] of [["flottes","fleet.svg"],["carrieres","frontier.svg"],["marche","horizon.svg"],["encyclopedie",null],["profil",null]]){
+   await go(id);await ready(id);
+   const v=await evaluate('(()=>{const e=document.querySelector("#view .page-title");const s=getComputedStyle(e,"::before");return {bg:s.backgroundImage,pointer:s.pointerEvents,animation:s.animationName}})()');
+   if(asset)assert.ok(v.bg.includes(asset));else assert.ok(!v.bg.includes("url("));if(id==="encyclopedie")assert.ok((v.bg.match(/radial-gradient/g)||[]).length>=2);
+   assert.equal(v.pointer,"none");assert.equal(v.animation,"none");
+  }
+ });
  await check("contextual shortcut actually navigates",async()=>{
   await go("flottes");await ready("flottes");await evaluate('document.querySelector(".page-title-links a").click()');await probe(()=>evaluate('document.body.dataset.route==="hangar"'));await ready("hangar");
  });
