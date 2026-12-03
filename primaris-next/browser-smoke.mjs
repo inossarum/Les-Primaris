@@ -1,5 +1,6 @@
 // Isolated browser smoke: static assets from the exact checkout; all private APIs deny access.
 import {createServer} from "node:http";
+import {createHash} from "node:crypto";
 import {readFile,mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve,extname,sep} from "node:path";
@@ -12,11 +13,18 @@ const root=resolve(process.env.PRIMARIS_STATIC_ROOT||"public");
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".ico":"image/x-icon"};
 const headers=Object.fromEntries((await readFile(join(root,"_headers"),"utf8")).split("\n").filter(l=>/^  [\w-]+:/.test(l)).map(l=>{const i=l.indexOf(":");return [l.slice(2,i),l.slice(i+1).trim()];}));
 const missing=new Set();const requests=[];const faults=new Map();const injected=[];
+// Synthetic QA-only release override, served exclusively by this ephemeral local test server.
+const trafficFixtureMode=process.argv.includes("--space-traffic-3d-only");
+const trafficFixture=trafficFixtureMode?Buffer.from(makeGlb()):null;
+const trafficFixturePath="/fankit-models/carrack-lod.glb";
+const trafficFixtureIndex=trafficFixture?{carrack:{lod:{path:trafficFixturePath,bytes:trafficFixture.length,sha256:createHash("sha256").update(trafficFixture).digest("hex")}}}:null;
 const server=createServer(async(req,res)=>{
  try{
   const path=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
   requests.push({path,method:req.method});
   const fault=faults.get(path);if(fault){injected.push({path,...fault});if(fault.delay)await sleep(fault.delay);if(fault.status){res.writeHead(fault.status,{"Cache-Control":"no-store"});return res.end("Injected test failure");}}
+  if(trafficFixtureMode&&path==="/ship-3d-index.mjs"){res.writeHead(200,{...headers,"Content-Type":mime[".mjs"]});return res.end("export const SHIP_MODELS=Object.freeze("+JSON.stringify(trafficFixtureIndex)+");");}
+  if(trafficFixtureMode&&path===trafficFixturePath){res.writeHead(200,{...headers,"Content-Type":"model/gltf-binary"});return res.end(trafficFixture);}
   if(path.startsWith("/api/")){res.writeHead(401,{"Content-Type":"application/json","Cache-Control":"no-store"});return res.end('{"error":"authentication_required"}');}
   const file=resolve(root,"."+ (path==="/"?"/index.html":path));
   if(!file.startsWith(root+sep)){res.writeHead(403);return res.end();}
@@ -46,7 +54,47 @@ try{
  if(!process.argv.includes("--space-traffic-live-only"))await call("Network.setBlockedURLs",{urls:["https://*"]});
  await call("Page.navigate",{url:origin+"/"});
  await probe(()=>evaluate('document.querySelectorAll("#navigation a").length===11'));
- if(process.argv.includes("--space-traffic-live-only")){
+ if(trafficFixtureMode){
+ const count=path=>requests.filter(x=>x.path===path).length;
+ const snapshot=()=>evaluate('(()=>{const b=document.querySelector("[data-traffic-3d-toggle]");const c=document.querySelector(".traffic-glb-canvas");const s=document.querySelector("[data-model-id=carrack]");return {hidden:b?.hidden,pressed:b?.getAttribute("aria-pressed"),state:s?.dataset.model3d,count:document.querySelectorAll(".traffic-glb-canvas").length,triangles:Number(c?.dataset.triangles||0),yaw:Number(c?.dataset.yaw||0),image:s?.querySelector("img")?.getAttribute("src")};})()');
+ await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+ await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await go("accueil");
+ await check("fixture registry advertises 3D without downloading geometry before opt-in",async()=>{
+  await probe(async()=>{const v=await snapshot();return v.hidden===false&&v.pressed==="false"});
+  assert.equal(count(trafficFixturePath),0);assert.equal(count("/ship-viewer.bundle.mjs"),0);
+ });
+ await check("explicit opt-in draws actual synthetic geometry in a single transparent lane",async()=>{
+  await evaluate('document.querySelector("[data-traffic-3d-toggle]").click()');
+  await probe(async()=>{const v=await snapshot();return v.state==="ready"&&v.triangles===4&&v.count===1},15000);
+  const a=await snapshot();await sleep(300);const b=await snapshot();assert.notEqual(a.yaw,b.yaw);assert.equal(b.count,1);assert.equal(count(trafficFixturePath),1);
+ });
+ await check("pause disposes renderer and opt-in can recover",async()=>{
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=>{const v=await snapshot();return v.count===0&&!v.state});
+  await evaluate('document.querySelector("[data-traffic-toggle]").click()');await probe(async()=>{const v=await snapshot();return v.state==="ready"&&v.triangles===4},15000);
+ });
+ await check("switching to a route without admitted ships disposes canvas",async()=>{
+  await go("missions");await ready("missions");await probe(async()=>{const v=await snapshot();return v.count===0&&v.hidden===true});
+  await go("accueil");await probe(async()=>{const v=await snapshot();return v.count===1&&v.state==="ready"},15000);
+ });
+ await check("opening details avoids simultaneous WebGL contexts",async()=>{
+  await evaluate('document.querySelector("#detail").showModal()');await probe(async()=>{const v=await snapshot();return v.count===0&&!v.state});
+  await evaluate('document.querySelector("#detail").close()');await probe(async()=>{const v=await snapshot();return v.state==="ready"&&v.count===1},15000);
+ });
+ await check("mobile and reduced motion stop the optional renderer",async()=>{
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});await probe(async()=>{const v=await snapshot();return v.count===0&&v.hidden===true});
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await probe(async()=>{const v=await snapshot();return v.count===1&&v.state==="ready"},15000);
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});await probe(async()=>{const v=await snapshot();return v.count===0&&!v.state});
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});await probe(async()=>{const v=await snapshot();return v.count===1&&v.state==="ready"},15000);
+ });
+ await check("explicit opt-out and reload never retain canvas",async()=>{
+  await evaluate('document.querySelector("[data-traffic-3d-toggle]").click()');await probe(async()=>{const v=await snapshot();return v.count===0&&v.pressed==="false"&&!v.state});
+  const before=count(trafficFixturePath);await call("Page.reload");await probe(async()=>{const v=await snapshot();return v.hidden===false&&v.pressed==="false"&&v.count===0});
+  assert.equal(count(trafficFixturePath),before);
+ });
+ await check("no APIs or unknown assets; synthetic fixture only",()=>{assert.equal(requests.filter(x=>x.path.startsWith("/api/")).length,0);assert.deepEqual(exceptions,[]);assert.deepEqual([...missing].filter(x=>x!=="/favicon.ico"),[]);});
+ }else if(process.argv.includes("--space-traffic-live-only")){
  // This mode deliberately tests the exact external media, without copying files into Git.
  const {TRAFFIC_SHIPS}=await import("./public/space-traffic.mjs");
  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
