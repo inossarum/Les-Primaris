@@ -1,0 +1,14 @@
+# HPSYN-PRIMARIS-PREFLIGHT-20261205
+
+Base immuable : 443b34f908eef24fe12384fd14da5a7ba7fb0f41 (hangar couleur). Préversion existante seulement. Production, .R27.47 locale, trafic, galons, authentification, catalogue et moteur 3D préservés.
+
+| Étape | Résultat et preuve |
+| --- | --- |
+| A0 · Source | Base Primaris épinglée ; Core Hub main dc91563b7d7a2a5811e9e8e1c95948bb7a17658b. Memory V1 via manifeste GitHub limité ; Freshness bf1871aa-e2ac-488a-8b5b-ba8be79ce33f, technique PASS, global UNKNOWN. |
+| A1 · Reprise | FAST source f0af9202c6ba62b372765e709aed43fec7fc7ba5, PLAN_ONLY, empreinte 25d830b092c69605d507622c3b4de97801e41bbdedbd39a65259b819484223e4. Pas de Supervisor exécuté. |
+| A2 · Choix visuel | Creative Director V2 et Visual Accelerator V2 exécutés : brief et plan seulement. Trois croquis rendus à 1130 × 410. Table de navigation retenue : les fiches autonomes séparaient les actions, le radar dense rendait la suite moins évidente sur petit écran. |
+| A3 · Intégration | Trois scénarios civils, sélection depuis le hangar, liste indépendante par scénario, brouillon local, liens vers les trois départements et les fiches existantes. |
+| A4 · Essais | Chromium local sur les vrais modules à 1440 × 1000, 390 × 844 et 320 × 760. Clavier/activation, focus non masqué, 3 filières réelles, fiche vaisseau, état préservé après navigation/rechargement, état JSON corrompu, remise à zéro isolée, blocage localStorage sans faux succès. Images FleetYards testées avec copies des réponses vérifiées. Rendus avant/après et actuels inspectés. |
+| A5 · Publication | Préversion protégée uniquement. La publication publique nécessite une décision distincte. |
+
+Skills appliquées : visual-regression-testing, responsive-layout-engineering, e2e-testing, failure-first, semantic-web-implementation et ui-ux, v1.0.0. Aucune certification de niveau AAA ; pas de benchmark réseau de production, pas de test d’espace membre.

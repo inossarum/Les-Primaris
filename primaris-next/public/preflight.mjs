@@ -1,0 +1,74 @@
+const scenarios = Object.freeze({
+ carrack:{name:'Carrack',number:'01',kind:'Exploration',title:'Cartographier la frontière',description:'Mettre en commun les observations d’un équipage et revenir avec un journal que les suivants pourront utiliser.',department:'explorationDepartment',career:'Métiers de l’exploration',steps:['Se mettre d’accord sur la zone à observer.','Répartir la navigation et la tenue du journal de bord.','Prévoir le rendez-vous de retour et le partage des relevés.']},
+ cutlass:{name:'Cutlass Black',number:'02',kind:'Transport',title:'Relier deux stations',description:'Préparer un transport de groupe, du chargement à la remise de la cargaison.',department:'tradingDepartment',career:'Métiers du commerce et du transport',steps:['Lister la cargaison et sa destination.','Répartir le pilotage et la manutention.','Convenir du lieu de rendez-vous à l’arrivée.']},
+ prospector:{name:'Prospector',number:'03',kind:'Industrie',title:'Du gisement à la raffinerie',description:'Préparer une sortie de prospection avec un objectif clair et une étape de raffinage.',department:'industryDepartment',career:'Métiers de l’industrie',steps:['Choisir une zone à prospecter et le minerai recherché.','Vérifier l’équipement du vaisseau et prévoir le retour.','Repérer la raffinerie et prévoir le transport du minerai traité.']}
+});
+const key='primaris.preflight.v1';
+const own=id=>Object.hasOwn(scenarios,id);
+const blank=()=>({ship:'carrack',checks:{carrack:[false,false,false],cutlass:[false,false,false],prospector:[false,false,false]}});
+function read(){
+ const clean=blank();
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  if(value&&typeof value==='object'){
+   if(own(value.ship))clean.ship=value.ship;
+   for(const id of Object.keys(scenarios)){
+    const row=value.checks?.[id];if(Array.isArray(row)&&row.length===3&&row.every(x=>typeof x==='boolean'))clean.checks[id]=row;
+   }
+  }
+ }catch{}
+ return clean;
+}
+let state=read();
+function write(root,message){
+ const notice=root.querySelector('[data-preflight-notice]');
+ try{localStorage.setItem(key,JSON.stringify(state));notice.textContent=message;}
+ catch{notice.textContent='Brouillon de session : le navigateur ne peut pas conserver les modifications.';}
+}
+function paint(root){
+ const d=scenarios[state.ship], checked=state.checks[state.ship];
+ root.dataset.ship=state.ship;
+ for(const el of root.querySelectorAll('[data-preflight-select]'))el.setAttribute('aria-pressed',String(el.dataset.preflightSelect===state.ship));
+ root.querySelector('[data-preflight-number]').textContent=d.number;
+ root.querySelector('[data-preflight-kind]').textContent=d.kind+' / '+d.name;
+ root.querySelector('[data-preflight-title]').textContent=d.title;
+ root.querySelector('[data-preflight-description]').textContent=d.description;
+ root.querySelectorAll('[data-preflight-check]').forEach((el,i)=>{el.checked=checked[i];el.nextElementSibling.textContent=d.steps[i];});
+ const count=checked.filter(Boolean).length;
+ root.querySelector('[data-preflight-count]').textContent=count+' / 3 étapes prêtes';
+ root.querySelector('[data-preflight-progress]').value=count;
+ root.querySelector('[data-preflight-reset]').disabled=count===0;
+ const dossier=root.querySelector('[data-preflight-ship-link]');
+ dossier.href='#/flottes?vaisseau='+state.ship;dossier.textContent='Fiche : '+d.name+' ↗';
+ const career=root.querySelector('[data-preflight-career]');
+ career.href='#/carrieres?secteur=Civil&departement='+d.department;career.textContent=d.career+' ↗';
+}
+function render(){
+ const root=document.querySelector('[data-preflight]');
+ if(!root||root.dataset.ready==='yes')return;
+ paint(root);root.dataset.ready='yes';
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn)return;
+ const root=document.querySelector('[data-preflight]');
+ if(!root)return;
+ if(btn.matches('[data-preflight-jump]')){
+  const index=Number(btn.closest('[data-orbital]')?.dataset.index),id=Object.keys(scenarios)[index];
+  if(own(id)){state.ship=id;paint(root);write(root,'Parcours choisi depuis le hangar.');}
+  root.querySelector('h2').focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'});return;
+ }
+ if(!root.contains(btn))return;
+ const id=btn.dataset.preflightSelect;
+ if(id&&own(id)){state.ship=id;paint(root);write(root,'Parcours enregistré sur cet appareil.');}
+ if(btn.matches('[data-preflight-reset]')){state.checks[state.ship]=[false,false,false];paint(root);write(root,'Liste de cette sortie remise à zéro.');root.querySelector('[data-preflight-check]').focus();}
+});
+document.addEventListener('change',ev=>{
+ const input=ev.target;if(!input.matches?.('input[data-preflight-check]'))return;
+ const root=input.closest('[data-preflight]'),i=Number(input.dataset.preflightCheck);
+ if(!root||!Number.isInteger(i)||i<0||i>2)return;
+ state.checks[state.ship][i]=input.checked;paint(root);write(root,'Liste enregistrée sur cet appareil.');
+});
+render();
+const view=document.getElementById('view');
+if(view)new MutationObserver(render).observe(view,{childList:true});
