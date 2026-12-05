@@ -73,6 +73,17 @@ function mountAtlas(){
  mountDeferred("results",load,(m)=>{if(location.hash!==hash)return;atlasContent={hash,trade:v.mode==="trade"?m:null,render:(query,hangar)=>v.mode==="trade"?m.renderTrade(hangar):v.mode==="resources"?m.renderResources(query):v.mode==="shops"?m.renderShops(query):m.renderCelestial(v.mode,v.code,query,v.obj)};listResults();});
 }
 function finishRouteChrome(){document.title=current==="accueil"?"Les Primaris":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
+let openedShipRoute="";
+function openLinkedShip(){
+ if(current!=="flottes"||!shipModule)return;
+ const hash=location.hash, queryAt=hash.indexOf("?");
+ if(queryAt<0||hash===openedShipRoute)return;
+ const id=new URLSearchParams(hash.slice(queryAt+1)).get("vaisseau");
+ if(!id)return;
+ openedShipRoute=hash;
+ const ship=SHIPS.find(item=>item.id===id);
+ if(ship){if(!dialog.open)openShip(ship);}else notify("Fiche introuvable. Le catalogue reste accessible.");
+}
 function render(){atlasContent=null;current=route(location.hash);document.body.dataset.route=current;q="";limit=24;category=routeCategory(location.hash);nav.innerHTML=NAV.map(([id,label,no])=>`<a href="#/${id}" ${id===current?'aria-current="page"':""}><span>${e(no)}</span>${e(label)}</a>`).join("");const headings={carrieres:["RECRUTEMENT","Carrières","Trouvez votre voie au sein des départements civils et de l'Exercitus."],flottes:["REGISTRE","Flottes & équipages","Catalogue Star Citizen et préparation locale des flottes et équipages."],missions:["COMMANDement","Opérations","Missions collaboratives et exemples de préparation locale."],encyclopedie:["ARCHIVES","Encyclopédie","Systèmes, stations, vaisseaux et histoire de la faction."],marche:["ÉCONOMIE","Marché interne","Catégories et exemples d'annonces fictives. Aucun achat, paiement ou échange réel."]};
 const needShips=(current==="flottes"||(current==="hangar"&&state.hangar.length>0))&&!shipModule;
 const needCareers=current==="carrieres"&&!careerModule;
@@ -90,7 +101,7 @@ if(current==="profil")mountDeferred("recruit-candidate",()=>import("./recruitmen
 if(current==="communaute"){mountDeferred("community-live",()=>import("./community-client.mjs"),(m,r)=>m.mountCommunity(r));mountDeferred("communication-live",()=>import("./communication-client.mjs"),(m,r)=>m.mountCommunication(r));}
 if(current==="missions"){mountDeferred("operations-live",()=>import("./operations-client.mjs"),(m,r)=>m.mountOperations(r));mountDeferred("academy-live",()=>import("./academy-client.mjs"),(m,r)=>m.mountAcademy(r));}
 if(current==="profil"||current==="hangar"){const mode=current==="hangar"?"hangar":"profile";mountDeferred("remote-member",()=>import("./member-client.mjs"),(m,r)=>m.mountRemoteMember(r,mode));}
-finishRouteChrome();}
+finishRouteChrome();openLinkedShip();}
 function openRecord(item){if(!item)return;detail.innerHTML=`${tag(item.category||"Dossier")}<h2 id="detail-title">${e(item.name)}</h2><p>${e(item.detail||item.role||"Dossier de démonstration.")}</p>${item.maker?`<div class="detail-list"><div>Constructeur : <strong>${e(item.maker)}</strong></div><div>Rôle : <strong>${e(item.role)}</strong></div></div>`:""}${item.location?`<div class="detail-list"><div>Système : <strong>${e(item.location)}</strong></div><div>Disponibilité : <strong>${e(item.slots)}</strong></div></div>`:""}<div class="info" style="margin-top:1rem">Données de démonstration, à qualifier avant intégration au référentiel réel.</div>`;dialog.showModal();}
 function refresh(){if(document.querySelector("#results"))listResults();else render();}
 view.addEventListener("input",ev=>{if(ev.target.id==="query"){if(current==="encyclopedie"&&atlasRoute(location.hash).mode==="trade")return;q=ev.target.value;limit=24;listResults();}});
@@ -102,6 +113,6 @@ document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close
 document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||dialog.open||!sidebar.classList.contains("open"))return;ev.preventDefault();sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.focus();});
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();document.querySelector("#main").focus();});
 document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("img[data-ship-image]"))return;const figure=img.closest("figure");if(!figure||img.hidden)return;img.hidden=true;const fallback=document.createElement("div");fallback.className="ship-unavailable";fallback.textContent="Visuel momentanément indisponible";figure.prepend(fallback);const credit=figure.querySelector("figcaption");if(credit)credit.textContent="Source : FleetYards";},true);
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
+window.addEventListener("hashchange",()=>{openedShipRoute="";if(dialog.open)dialog.close();render();window.scrollTo(0,0);if(!dialog.open)document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 mountSpaceTraffic();
 })();

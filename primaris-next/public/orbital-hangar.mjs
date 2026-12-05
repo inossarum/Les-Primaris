@@ -1,4 +1,5 @@
 const ships=[{"name":"Carrack","maker":"Anvil Aerospace","role":"Exploration","zone":"HANGAR 01","copy":"Cartographier l’inconnu, relever des points d’intérêt et préparer la route du retour.","mission":"Reconnaissance longue portée"},{"name":"Cutlass Black","maker":"Drake Interplanetary","role":"Transport","zone":"HANGAR 02","copy":"Une soute, une rampe et un équipage : le point de départ d’un convoi entre deux stations.","mission":"Logistique interstation"},{"name":"Prospector","maker":"MISC","role":"Industrie","zone":"HANGAR 03","copy":"Prospecter, extraire et ravitailler les chaînes de production de la communauté.","mission":"Prospection minière"}];
+const shipIds=["carrack","cutlass","prospector"];
 function show(root,index){
  const ship=ships[index];if(!ship)return;
  root.dataset.index=String(index);
@@ -14,6 +15,9 @@ function show(root,index){
  root.querySelector('#orbital-title').textContent=ship.name;
  root.querySelector('[data-orbital-description]').textContent=ship.copy;
  root.querySelector('.orbital-mission b').textContent=ship.mission;
+ const link=root.querySelector('[data-orbital-link]');
+ link.setAttribute('href','#/flottes?vaisseau='+shipIds[index]);
+ link.querySelector('[data-orbital-link-label]').textContent='Ouvrir la fiche : '+ship.name;
 }
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('button[data-orbital-select]'),root=btn?.closest('[data-orbital]');
