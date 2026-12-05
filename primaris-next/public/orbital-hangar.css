@@ -1,0 +1,23 @@
+.public-hero .hero-content{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:clamp(1.2rem,4vw,4.7rem);position:relative;z-index:2;padding-block:4.5rem 5.5rem}
+.public-hero .hero-brief{min-width:0}.public-hero .hero-brief h1{font-size:clamp(3.75rem,7.8vw,8rem)}
+.orbital{--orbital-accent:#79e2ea;min-width:0;color:#e8f4f4;border:1px solid #488498;background:#06121deb;box-shadow:0 20px 70px #020508a1,0 0 40px #539ba429;position:relative;overflow:hidden;font-family:inherit;text-align:left}
+.orbital[data-index="1"]{--orbital-accent:#f5ba80}.orbital[data-index="2"]{--orbital-accent:#b8d995}
+.orbital [hidden]{display:none!important}.orbital-head,.orbital-footer{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.7rem 1rem;font:600 .64rem/1.35 var(--mono,monospace);letter-spacing:.11em;color:#a8c0ce}
+.orbital-head{border-bottom:1px solid #31566a}.orbital-mark{color:var(--orbital-accent);display:inline-flex;align-items:center;gap:.5rem}.orbital-mark i{width:.35rem;height:.35rem;background:currentColor;box-shadow:0 0 12px currentColor;display:inline-block}
+.orbital-stage{position:relative;height:clamp(210px,25vw,345px);display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 54%,#245568 0,#102a3c 42%,#07111d 76%)}
+.orbital-scope{position:absolute;inset:0;width:100%;height:100%;color:var(--orbital-accent);opacity:.48;pointer-events:none}
+.orbital-ship{position:relative;width:min(81%,450px);height:91%;object-fit:contain;filter:drop-shadow(0 13px 15px #010811cf);z-index:1}
+.orbital-tag,.orbital-scale{position:absolute;z-index:2;font:600 .66rem var(--mono,monospace);letter-spacing:.16em;color:var(--orbital-accent);padding:.35rem .45rem;background:#06121dc9}.orbital-tag{left:.8rem;top:.7rem}.orbital-scale{right:.8rem;bottom:.6rem}
+.orbital-fallback{font:600 .7rem var(--mono,monospace);letter-spacing:.06em;text-align:center;padding:.5rem;background:#07131f;z-index:2}
+.orbital-readout{padding:.8rem 1rem 0;min-height:8.6rem;border-top:1px solid #31566a}.orbital-role,.orbital-mission span{font:600 .64rem/1.4 var(--mono,monospace);letter-spacing:.1em;color:var(--orbital-accent);text-transform:uppercase}
+.orbital h2{margin:.16rem 0 .25rem;font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.04;letter-spacing:-.04em;color:#eff8f8}
+.orbital-readout p{font-size:.84rem;margin:.25rem 0;color:#c2d0d9;line-height:1.36}.orbital-readout .orbital-mission{display:flex;gap:.5rem;align-items:baseline;color:#e5e3d9;margin-top:.58rem}
+.orbital-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.7rem .65rem .12rem}
+.orbital-controls button{border:1px solid #2e5365;background:#0e2230;color:#dbe8ef;cursor:pointer;min-height:45px;padding:.2rem .25rem;font-size:clamp(.65rem,1.3vw,.87rem);font-weight:650;line-height:1.1;overflow-wrap:anywhere}
+.orbital-controls button small{color:#a7bac7;display:block;font:10px/1.2 var(--mono,monospace);margin-bottom:.2em}
+.orbital-controls button[aria-pressed=true]{border-color:var(--orbital-accent);color:var(--orbital-accent);background:#162e3e}
+.orbital :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.orbital-footer{letter-spacing:.03em;flex-wrap:wrap}.orbital-footer a{color:var(--orbital-accent);font-weight:700}
+@media(max-width:850px){.public-hero .hero-content{grid-template-columns:minmax(0,1fr);padding-block:3rem 4rem}.public-hero .hero-brief h1{font-size:clamp(3rem,13vw,6.3rem)}.orbital{width:min(100%,36rem)}.orbital-stage{height:clamp(190px,52vw,310px)}}
+@media(max-width:720px){.primaris-mobile-guide{margin:.45rem var(--public-gutter,1rem)}.primaris-mobile-guide .primaris-guide,.primaris-mobile-guide .primaris-guide:not([open]){position:static;width:100%;max-width:none;margin:0}.primaris-mobile-guide .primaris-guide section{max-height:none;overflow:visible}.primaris-mobile-guide .primaris-guide summary{width:100%;justify-content:space-between}.public-hero .hero-content{gap:1.25rem}.orbital-ship{width:86%}}
+@media(prefers-reduced-motion:reduce){.orbital *{animation:none!important;transition:none!important}}
