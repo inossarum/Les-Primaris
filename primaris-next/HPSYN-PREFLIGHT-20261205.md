@@ -12,3 +12,11 @@ Base immuable : 443b34f908eef24fe12384fd14da5a7ba7fb0f41 (hangar couleur). Prév
 | A5 · Publication | Préversion protégée uniquement. La publication publique nécessite une décision distincte. |
 
 Skills appliquées : visual-regression-testing, responsive-layout-engineering, e2e-testing, failure-first, semantic-web-implementation et ui-ux, v1.0.0. Aucune certification de niveau AAA ; pas de benchmark réseau de production, pas de test d’espace membre.
+
+## A6 · Transmission facultative du scénario
+
+Reprise sur 5156732ef6ca36793187ce3b2ef21e541071d5e9. Creative Director V2 et Visual Accelerator V2 exécutés : conserver une seule action principale et afficher la confidentialité près du geste de copie. Freshness b6448603-e5f8-483a-995b-5e0c3ea322c3, lecture PASS, global UNKNOWN ; FAST PLAN_ONLY 14e9460159644174cca5154f1fe76dd88e82e2943fc2709ae36615b5a5de8659. Skills appliquées : failure-first, responsive-layout-engineering et e2e-testing.
+
+Deux actions : copie d’un brief texte ou du lien de scénario. Aucun envoi, aucune donnée de checklist sérialisée. Retour à la copie manuelle sélectionnée en cas de refus. Le lien ouvre le scénario au bon endroit, sans recopier l’état de l’expéditeur.
+
+Node 3/3 : liste d’identifiants, maintien de l’origine et exclusion des paramètres privés, texte sans données d’état. Chromium local à 320, 390 et 1440 px : presse-papiers autorisé, nouveau navigateur sans cases d’origine, repli manuel après refus, focus, largeur et lien ambigu. Aucun changement de production ni accès modifié.
