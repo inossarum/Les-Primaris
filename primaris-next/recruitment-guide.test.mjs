@@ -27,7 +27,7 @@ test("les quatre destinations existent, et chaque parcours ouvre le bon métier,
   const links=recruitmentRouteLinks(path);
   assert.equal(links.career,"#/carrieres?secteur=Civil&departement="+department+"&voie="+path);
   assert.equal(links.fleet,"#/flottes?vaisseau="+ship+"&voie="+path);
-  assert.equal(links.brief,"#/accueil?sortie="+ship);
+  assert.equal(links.brief,"#/briefing?sortie="+ship);
   assert.equal(recruitmentPathForBrief(ship),path);
   for(const [key,dest] of [["career","carrieres"],["fleet","flottes"],["operations","missions"],["community","communaute"]]){
    assert.equal(route(links[key]),dest);

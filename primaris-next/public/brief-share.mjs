@@ -1,7 +1,7 @@
 const validShips=new Set(['carrack','cutlass','prospector']);
 
 export function sharedScenario(hash){
- const m=/^#\/accueil\?([^#]*)$/.exec(String(hash));
+ const m=/^#\/(?:accueil|briefing)\?([^#]*)$/.exec(String(hash));
  if(!m)return '';
  const values=new URLSearchParams(m[1]).getAll('sortie');
  return values.length===1&&validShips.has(values[0])?values[0]:'';
@@ -13,7 +13,7 @@ export function scenarioLink(address,ship){
  if(source.protocol!=='https:'&&source.protocol!=='http:')return '';
  const clean=new URL(source.origin);
  clean.pathname=source.pathname;
- clean.hash='/accueil?sortie='+ship;
+ clean.hash='/briefing?sortie='+ship;
  return clean.href;
 }
 export function formatCrewBrief(scenario,link){

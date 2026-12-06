@@ -25,3 +25,9 @@
 3. Compléter la qualification Access/D1 sur une recette isolée. Autorisations serveur, confidentialité des MP, charge et reprise après effacement sont des critères de mise en service, pas des choix de menu. Le vocal reste coupé.
 
 Objectif : un déploiement, une identité visuelle et une seule connexion, mais des sous-parties testables et chargeables indépendamment.
+
+## Navigation du site
+
+Neuf onglets de navigation au-dessus du contenu sur mobile et ordinateur : Accueil, La corpo, Carrières, Flotte, Briefing, Opérations, Communauté, Rejoindre, Équipage. L’accueil garde seulement la présentation et les actions principales. La fenêtre orbitale appartient à Flotte, les scénarios et le brouillon à Briefing, l’histoire à La corpo et les consignes de candidature à Rejoindre. Les anciennes URL `#/accueil?sortie=…` continuent d’ouvrir le bon Briefing ; les liens nouvellement copiés utilisent `#/briefing?sortie=…`. Les rubriques ont de vraies ancres avec l’état courant, sans masquer les onglets sous un menu au format mobile. Aucune permission ni donnée de membre n’est déplacée côté serveur.
+
+HPSYN Freshness 0c2615b3-1417-44fb-b80c-211672c52ff4 ; skills Synestra UX, responsive et tests de bout en bout. Chromium 320/390/1440 px : neuf onglets visibles, clavier, absence de débordement, transfert Flotte → Briefing et ancien lien conservé.

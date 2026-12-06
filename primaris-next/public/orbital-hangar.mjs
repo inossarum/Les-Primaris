@@ -18,6 +18,7 @@ function show(root,index){
  const link=root.querySelector('[data-orbital-link]');
  link.setAttribute('href','#/flottes?vaisseau='+shipIds[index]);
  link.querySelector('[data-orbital-link-label]').textContent='Ouvrir la fiche : '+ship.name;
+ root.querySelector('[data-orbital-brief]')?.setAttribute('href','#/briefing?sortie='+shipIds[index]);
 }
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('button[data-orbital-select]'),root=btn?.closest('[data-orbital]');

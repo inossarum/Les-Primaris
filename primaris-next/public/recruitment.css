@@ -103,3 +103,19 @@ body[data-route="accueil"] .primaris-guide-dock{width:100%;max-width:var(--publi
 .zone-nav-group{display:grid;gap:.22rem}
 .zone-nav-group+.zone-nav-group{border-top:1px solid #405669;padding-top:.7rem;margin-top:.65rem}
 .zone-nav-group>p{margin:.4rem .8rem .26rem;line-height:1.35;color:#bad2de;font-size:.74rem;letter-spacing:.085em;text-transform:uppercase}
+
+/* Real page navigation is present above content at every width, including 320px. */
+.portal-tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;padding:0 clamp(.32rem,3vw,2rem);background:#0d1926;border-bottom:1px solid #53687a}
+.portal-tabs a{padding:.44rem .2rem;display:grid;place-items:center;min-height:44px;min-width:0;text-align:center;color:#cbd9e4;text-decoration:none;font-size:clamp(.65rem,1.3vw,.93rem);font-weight:730;overflow-wrap:anywhere;border-bottom:2px solid transparent}
+.portal-tabs a[aria-current="page"]{color:#f3d9a8;border-color:#e8c48a;background:#223344}
+.portal-tabs a:hover{background:#1b2c3d}
+.portal-tabs a:focus-visible{outline:2px solid #fff4d1;outline-offset:-3px}
+@media(max-width:850px){.portal-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:440px){.portal-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-tabs a{font-size:.77rem;min-height:44px}}
+body[data-route="accueil"] .public-hero{min-height:clamp(395px,60vh,570px)}
+body[data-route="accueil"] .public-hero .hero-content{grid-template-columns:1fr;padding-block:2.4rem 5.2rem}
+body[data-route="accueil"] .public-hero .hero-description{max-width:49ch}
+.fleet-orbital{display:grid;justify-items:center;margin-block:1rem}
+.fleet-orbital .orbital{width:min(100%,42rem)}
+body[data-route="briefing"] .recruit-roles .public-wrap{padding-inline:clamp(.75rem,4vw,2rem)}
+body[data-route="briefing"] section.preflight{padding-inline:0}

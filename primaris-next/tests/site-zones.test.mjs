@@ -21,3 +21,9 @@ test("la vitrine ne monte ni données membres ni commandes d’administration",(
  assert.deepEqual(ids(navigationFor("administration",NAV)),["administration","equipage"]);
  assert.equal(memberSurface("__proto__"),null);
 });
+test("l’ancien lien d’équipage ouvre toujours le Briefing, pas la page d’accueil",()=>{
+ assert.equal(route("#/accueil"),"accueil");
+ assert.equal(route("#/accueil?sortie=cutlass"),"briefing");
+ assert.equal(route("#/briefing?sortie=prospector"),"briefing");
+ assert.equal(route("#/accueil?sortie=cutlass&sortie=prospector"),"accueil");
+});

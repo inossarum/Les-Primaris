@@ -1,6 +1,6 @@
 /** UX/module boundaries only. Permissions remain verified by the server, not by this map. */
 export const zones=Object.freeze({
- public:Object.freeze({label:"Découvrir les Primaris",routes:Object.freeze(["accueil","organisation","carrieres","flottes","missions","communaute","encyclopedie","recrutement"])}),
+ public:Object.freeze({label:"Découvrir les Primaris",routes:Object.freeze(["accueil","organisation","carrieres","flottes","briefing","missions","communaute","encyclopedie","recrutement"])}),
  crew:Object.freeze({label:"Espace équipage",routes:Object.freeze(["equipage","operations-membres","canaux-membres","hangar","profil","marche"])}),
  admin:Object.freeze({label:"Administration",routes:Object.freeze(["administration"])})
 });

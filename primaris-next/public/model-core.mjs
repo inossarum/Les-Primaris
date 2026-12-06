@@ -1,3 +1,4 @@
+import {sharedScenario} from "./brief-share.mjs";
 import {SHIP_INDEX} from "./catalog-index.mjs";
 export const NAV = [
   [
@@ -56,6 +57,7 @@ export const NAV = [
     "11"
   ],
   ["recrutement","Rejoindre les Primaris","12"],
+  ["briefing","Briefing","16"],
   ["equipage","Espace équipage","13"],
   ["operations-membres","Opérations membres","14"],
   ["canaux-membres","Communications membres","15"]
@@ -199,7 +201,7 @@ export const MARKET = [
   }
 ];
 
-export function route(hash){const key=String(hash||"").replace(/^#\/?/,"").split(/[?\/]/)[0];return NAV.some(x=>x[0]===key)?key:"accueil";}
+export function route(hash){if(sharedScenario(hash))return "briefing";const key=String(hash||"").replace(/^#\/?/,"").split(/[?\/]/)[0];return NAV.some(x=>x[0]===key)?key:"accueil";}
 
 export function normalize(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
 

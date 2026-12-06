@@ -25,7 +25,7 @@ export function recruitmentRouteLinks(path){
  return {
   career:"#/carrieres?"+(selected.department?"secteur=Civil&departement="+selected.department+"&":"")+fragment,
   fleet:"#/flottes?"+(selected.brief?"vaisseau="+selected.brief+"&":"")+fragment,
-  brief:selected.brief?"#/accueil?sortie="+selected.brief:null,
+  brief:selected.brief?"#/briefing?sortie="+selected.brief:null,
   operations:"#/missions?"+fragment,
   community:"#/communaute?"+fragment
  };
@@ -80,7 +80,7 @@ export function mountRecruitmentGuide(root,route=location.hash){
   q("[data-recruit-duty]").textContent=selected.duty;
   q("[data-recruit-operations]").href=links.operations;
   q("[data-recruit-community]").href=links.community;
-  brief.hidden=!links.brief;brief.href=links.brief||"#/accueil";
+  brief.hidden=!links.brief;brief.href=links.brief||"#/briefing";
  };
  q(`input[value="${path}"]`).checked=true;paint();
  root.addEventListener("change",e=>{if(e.target.name==="recruit-branch"&&own(e.target.value)){path=e.target.value;status.textContent="";paint();}});
