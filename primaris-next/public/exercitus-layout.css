@@ -100,3 +100,6 @@ body[data-route="exercitus"][data-division=""] .exercitus-landing.public-hero {
   .exercitus-landing .hero-shade{background:linear-gradient(0deg,#000c 0%,#000a 20%,#0006 38%,transparent 65%)}
   .exercitus-landing.public-hero .exercitus-hero-copy h1{font-size:clamp(2.9rem,11.4vw,4.2rem)}
 }
+/* Controls sit over the copy panel, including when both overlap at 320px. */
+.exercitus-landing .hero-caption{z-index:5;pointer-events:none}
+.exercitus-landing .hero-caption :is(button,a){pointer-events:auto}
