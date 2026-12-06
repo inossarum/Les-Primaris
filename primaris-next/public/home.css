@@ -88,29 +88,30 @@ body[data-route="accueil"] .deck-tools [data-traffic-toggle] {min-height:44px;fo
 body[data-route="accueil"] .home-landing:not(:has(.station-backdrop[data-station-state="ready"])) .station-credit {display:none}
 body[data-route="accueil"] .home-landing .hero-caption>span{display:block;max-width:100%}
 
-/* Capture de Port Tressler en arrière-plan, sans nouveau bloc ni interaction. */
-body[data-route="accueil"] .public-hero.home-landing {background:var(--branch-deep)}
+/* Port Tressler en affiche, puis un vrai extrait vidéo sans filtre de couleur. */
+body[data-route="accueil"] .public-hero.home-landing {background:#08090b}
 body[data-route="accueil"] .home-landing .hero-scene {object-position:64% 51%}
+body[data-route="accueil"] .home-landing .home-video {
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 51%;
+ z-index:-1;opacity:0;pointer-events:none;
+}
+body[data-route="accueil"] .home-landing[data-video-visible] .home-video {opacity:1}
 body[data-route="accueil"] .home-landing .hero-shade {
- background:linear-gradient(90deg,rgba(13,7,9,.89) 0%,rgba(13,7,9,.76) 25%,rgba(13,7,9,.26) 52%,transparent 72%),
- linear-gradient(0deg,rgba(13,7,9,.74),transparent 25%);
+ background:linear-gradient(90deg,rgba(0,0,0,.91) 0%,rgba(0,0,0,.81) 28%,rgba(0,0,0,.17) 58%,transparent 73%);
 }
-body[data-route="accueil"] .home-landing .hero-brief h1 {
- text-shadow:0 .08em .3em rgba(12,5,7,.55);
-}
-body[data-route="accueil"] .home-landing .hero-caption {text-align:right;color:var(--muted)}
+body[data-route="accueil"] .home-landing .hero-brief h1 {text-shadow:0 .08em .3em #0009}
+body[data-route="accueil"] .home-landing .hero-caption {align-items:center;justify-content:space-between;gap:.45rem;letter-spacing:normal}
+body[data-route="accueil"] .home-landing .hero-caption a {color:var(--text);background:#08090b;padding:.16rem .35rem;text-decoration:underline;text-underline-offset:.2em;line-height:1.55;margin-left:auto}
+body[data-route="accueil"] .home-landing .hero-caption a[hidden],
+body[data-route="accueil"] .home-landing .home-video-toggle[hidden],
+body[data-route="accueil"] .deck-tools {display:none}
+body[data-route="accueil"] .home-landing .home-video-toggle {background:#08090b;color:var(--text);min-height:44px;white-space:nowrap;font:.74rem/1.35 var(--heading);padding:.5rem .75rem;border-radius:0}
+body[data-route="accueil"] .home-landing .home-video-toggle:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:560px){
- body[data-route="accueil"] .home-landing .hero-scene {object-position:69% 50%}
+ body[data-route="accueil"] .home-landing .hero-scene, body[data-route="accueil"] .home-landing .home-video {object-position:66% 50%}
  body[data-route="accueil"] .home-landing .hero-shade {
-  background:linear-gradient(0deg,rgba(13,7,9,.96) 0%,rgba(13,7,9,.76) 48%,rgba(13,7,9,.05) 87%),
-  linear-gradient(90deg,rgba(13,7,9,.26),transparent 75%);
+  background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.78) 28%,rgba(0,0,0,.54) 54%,transparent 77%);
  }
- body[data-route="accueil"] .home-landing .hero-content {align-items:end}
+ body[data-route="accueil"] .home-landing .hero-caption {left:.55rem;right:.55rem;padding-inline:.15rem;text-align:right}
+ body[data-route="accueil"] .home-landing .hero-content {padding-inline:1.42rem}
 }
-@media(min-width:850px) and (prefers-reduced-motion:no-preference){
- body[data-route="accueil"] .home-landing .hero-scene {transform:scale(1.025);animation:primaris-orbital-drift 52s ease-in-out infinite alternate;animation-play-state:paused}
- body[data-route="accueil"] .home-landing:has(.space-traffic:not([hidden])) .hero-scene {animation-play-state:running}
-}
-@keyframes primaris-orbital-drift {to{transform:scale(1.085) translate(-.5%,.35%)}}
-
-body[data-route="accueil"] .home-capture-credit{color:var(--text);background:var(--branch-deep);padding:.16rem .35rem;display:inline-block;text-decoration:underline;text-underline-offset:.2em;line-height:1.55;letter-spacing:normal}

@@ -178,7 +178,7 @@ export function mountSpaceTraffic(doc=document,win=window){
    else main.prepend(layer);
   }
   const enabled=trafficEnabled({paused,reduced:motion.matches,hidden:doc.hidden});
-  const plan=trafficPlan(route,compact.matches);
+  const plan=hero?.querySelector("[data-home-video]")?[]:trafficPlan(route,compact.matches);
   layer.hidden=!enabled||plan.length===0;layer.dataset.route=route||"";
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
