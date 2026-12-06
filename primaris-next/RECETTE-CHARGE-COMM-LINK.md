@@ -1,0 +1,29 @@
+# Comm-Link : charge avant ouverture et reprise après effacement
+
+## Mesure locale du 6 décembre 2026
+
+Révision évaluée : `529d60e0f603c7a1472df0573cc96eb33d5c3b02`. Workerd via Miniflare 4.20260730.0, les neuf migrations Primaris, 10 000 MP fictifs (environ 1 000 reçus ou envoyés par membre des 20 profils de charge, ~1/4 non lus, 1/13 retirés). Le test exécute le service de la branche et additionne les valeurs D1 `meta.rows_read` et `meta.rows_written`, y compris la relecture du rôle. Aucune base ni donnée distante n’est utilisée.
+
+| Requête d’actualisation, pour un membre | Instructions SQL | Lignes lues | Lignes écrites |
+|---|---:|---:|---:|
+| Boîte et non-lus | 3 | 6 350 | 0 |
+| Contacts | 2 | 71 | 0 |
+| Conversation ouverte | 5 | 3 936 | 0 |
+| Total par actualisation | 10 | 10 357 | 0 |
+
+À une actualisation toutes les 20 s lorsque l’onglet est visible, 20 membres pendant 2 h donnent **7 200 actualisations, 21 600 appels HTTP et environ 74,6 millions de lignes lues** dans ce scénario. C’est une extrapolation d’un test local, pas une mesure de trafic réel, pas une facture. Mettre les contacts en cache cinq minutes ne suffirait pas : la même extrapolation donne encore 74,1 millions. Passer simplement à une minute reste également trop coûteux pour le quota Free publié de 5 millions de lectures par jour. Ne pas ouvrir les MP en continu avant d’avoir changé le mode d’actualisation et mesuré à nouveau. Vérifier le forfait du compte et ses autres consommations avant le pilote.
+
+Ordre recommandé : vérifier les nouveautés via une lecture légère par membre ou par fil ; charger les données détaillées uniquement après une nouveauté ou à la demande ; limiter le coût d’une boîte active par agrégats/index mesurés. Rejouer aussi les écritures sur envoi, lecture et retrait. Mesurer un scénario silencieux et un scénario de rafale active ; le tableau ci-dessus ne mesure que l’actualisation sans mutation.
+
+## Restaurer sans faire réapparaître un MP retiré
+
+L’effacement remplace le texte en base active. Une restauration vers un état antérieur peut réintroduire ce texte, et une copie déjà faite par quelqu’un reste hors contrôle du site. D1 Time Travel peut revenir jusqu’à 7 jours sur Free ou 30 sur Paid. Aucune commande Time Travel n’a été exécutée.
+
+L’exercice local reconstruit un état synthétique antérieur avec un MP fictif : le destinataire le revoit, puis le service réapplique un reçu de retrait indépendant. Vérification finale : boîte vide, aucun non-lu, texte actif vide. Pour une restauration réelle : tenir l’API chat fermée, vérifier la liste des retraits arrivés après le point restauré et ne rouvrir qu’après réapplication vérifiée. Le journal de retrait durable indépendant des sauvegardes **n’existe pas encore** dans le déploiement et doit faire partie du plan de reprise ; le test utilise un reçu synthétique sans contenu du message.
+
+```sh
+PRIMARIS_QA_TOOLS=/chemin/de/recette node tests/comm-link-d1-load.mjs
+PRIMARIS_QA_TOOLS=/chemin/de/recette node tests/comm-link-restore-synthetic.mjs
+```
+
+[Tarifs D1](https://developers.cloudflare.com/d1/platform/pricing/) · [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/). Ce chantier ne change ni les accès, ni la production de Primaris, ni l’état du vocal.
