@@ -7,3 +7,10 @@ Montages muets (pas de piste audio) réalisés à partir d’extraits officiels 
 Les quatre médias sont servis localement. Les deux films se chargent au clic uniquement. Les affiches sont des images prélevées dans les films eux-mêmes.
  
 Recette : lecture native dans Chromium à 320/390/1440 px, clavier/Échap, restitution du focus, fermeture en changeant de page, accès aux sources en cas d’échec et vérification de la vidéo de fond en mouvement réduit. Les moteurs Synestra Creative Director et Visual Accelerator ont fourni le brief et le plan ; FFmpeg a produit les montages.
+
+## Montage long, 6 décembre 2026
+Les extraits précédents ont été remontés, pas mis en boucle. Civil : 71,54 s, 11 séquences et chapitres Embarquer, Préparer le fret, Extraire, Récupérer. Exercitus : 74,875 s, 11 séquences et chapitres Départ, Interception, Infanterie. Les durées et cartes de chapitre sont vérifiées dans les deux exports H.264 sans piste audio.
+
+Sources supplémentaires : [Cargo Empires](https://api.star-citizen.wiki/comm-links/19985) pour l’équipage, l’ascenseur de fret et les déplacements au quai ; [Alpha 3.19](https://api.star-citizen.wiki/comm-links/19250) pour les approches et l’infanterie ; [Wrecks to Riches](https://robertsspaceindustries.com/en/comm-link/transmission/19565-Star-Citizen-Alpha-322-Wrecks-To-Riches) pour le fret, le retour des vaisseaux, la récupération et, uniquement dans le film Exercitus, le combat au sol ; [Scorpius Antares](https://api.star-citizen.wiki/comm-links/18934) pour le départ et l’interception. Toutes les images appartiennent à leurs ayants droit. Le titrage a été ajouté par Les Primaris ; aucun plan n’a été généré.
+
+Après sélection d’un chapitre, le lecteur change de position sans charger le film de l’autre branche. Les lecteurs conservent leurs contrôles natifs. L’animation de fond d’accueil et les deux montages restent distincts.

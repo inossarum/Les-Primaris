@@ -27,3 +27,6 @@ dialog.branch-film-dialog::backdrop{background:#02060aeb}
 .branch-film-dialog summary{cursor:pointer;min-height:32px}
 .branch-film-dialog a{color:#b6dcff;text-decoration:underline}
 @media(max-width:600px){button.branch-film-feature{grid-template-columns:1fr}}
+.branch-film-chapters{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.branch-film-chapters[hidden]{display:none}
+.branch-film-chapters button{min-height:44px;padding:.42rem .65rem;font-size:.81rem}
