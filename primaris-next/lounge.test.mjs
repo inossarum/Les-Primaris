@@ -6,7 +6,7 @@ import {createMemberService} from "./server/member-service.mjs";
 const origin="https://example.invalid";
 function local() {
  const db=new DatabaseSync(":memory:");db.exec("PRAGMA foreign_keys=ON");
- for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat"])
+ for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat","0091_private_message_removal"])
   db.exec(readFileSync(new URL("./server/migrations/"+n+".sql",import.meta.url),"utf8"));
  for(const row of [["a","member","active","Aquila"],["b","member","active","Boreal"],["c","administrator","active","Commandement"],["d","candidate","pending","Candidat"],["e","member","suspended","Suspendu"]])
   db.prepare("INSERT INTO members(subject,role,status,callsign) VALUES (?,?,?,?)").run(...row);
@@ -72,9 +72,28 @@ check("L’historique d’un équipage reste accessible au-delà de la boîte r�
 check("Un identifiant de message ou de contact ne donne pas accès à un MP tiers",async(call,db)=>{
  const peer=(await call("a","/api/communication/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
  const {body:{id}}=await call("a","/api/communication/send",{to:peer,body:"privé"});
- assert.deepEqual((await call("c","/api/communication/thread",{peer,before:null})).body,{items:[],next:null});
+ assert.deepEqual((await call("c","/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:0});
  assert.equal((await call("c","/api/communication/thread",{peer,before:id})).status,404);
  assert.equal((await call("a","/api/communication/thread",{peer,before:null},"https://outside.invalid")).status,403);
  db.prepare("UPDATE members SET status='suspended' WHERE subject=?").run("a");
  assert.equal((await call("a","/api/communication/thread",{peer,before:null})).status,403);
+});
+check("Seul l’expéditeur peut effacer un MP ; son texte et le non-lu disparaissent des deux côtés",async(call,db)=>{
+ const b=(await call("a","/api/communication/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
+ const a=(await call("b","/api/communication/contacts")).body.items.find(x=>x.callsign==="Aquila").id;
+ const {body:{id}}=await call("a","/api/communication/send",{to:b,body:"texte à effacer"});
+ assert.equal((await call("b","/api/communication")).body.unread,1);
+ for(const who of ["b","c","d","e"])assert.equal((await call(who,"/api/communication/remove",{id})).status,403);
+ assert.equal((await call("a","/api/communication/remove",{id},"https://outside.invalid")).status,403);
+ assert.equal((await call("a","/api/communication/remove",{id})).status,200);
+ assert.equal((await call("a","/api/communication/remove",{id})).status,200);
+ assert.equal((await call("c","/api/communication/remove",{id})).status,403);
+ assert.equal((await call("b","/api/communication/read",{id})).status,403);
+ for(const [who,peer] of [["a",b],["b",a]]){
+  const r=await call(who,"/api/communication");
+  assert.equal(r.body.items.length,0);assert.equal(r.body.unread,0);
+  assert.deepEqual((await call(who,"/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:1});
+ }
+ const row=db.prepare("SELECT body,is_removed FROM communication_messages WHERE id=?").get(id);
+ assert.equal(row.body.trim(),"");assert.equal(row.is_removed,1);
 });

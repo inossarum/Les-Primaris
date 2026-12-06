@@ -41,16 +41,18 @@ export function mountCrewChat(root){
  const q=(s)=>root.querySelector(s),field=q("[data-peer]"), status=q("[data-chat-status]"), thread=q("[data-thread]"),form=q("[data-chat-form]"),input=q("textarea");
  let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
  let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
- let recent=[],older=[],nextOlder=null,threadReady=false;
- const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;};
+ let recent=[],older=[],nextOlder=null,threadReady=false,removalRevision=null;
+ const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;removalRevision=null;};
  const privateRows=()=>[...new Map([...older,...recent].map(x=>[x.id,x])).values()].sort((a,b)=>a.createdAt-b.createdAt||(a.id<b.id?-1:a.id>b.id?1:0));
  const currentRows=()=>mode==="dm"?privateRows():lobby?.items||[];
  async function readThread(who,before=null){
   const r=await communicationRequest("/thread",{peer:who,before});
-  if(!Array.isArray(r.items)||r.items.length>30||!r.items.every(p=>message(p)&&p.peerId===who)||!(r.next===null||(idOk(r.next)&&r.items.at(-1)?.id===r.next)))throw Error("response");
+  if(!Number.isSafeInteger(r.removed)||r.removed<0||!Array.isArray(r.items)||r.items.length>30||!r.items.every(p=>message(p)&&p.peerId===who)||!(r.next===null||(idOk(r.next)&&r.items.at(-1)?.id===r.next)))throw Error("response");
   return r;
  }
  function applyLatest(r){
+  if(removalRevision!==null&&r.removed!==removalRevision){older=[];recent=[];nextOlder=null;}
+  removalRevision=r.removed;
   if(threadReady&&recent.length&&r.items.length&&!r.items.some(p=>recent.some(x=>x.id===p.id)))older=[];
   if(older.length)older=[...new Map([...older,...recent].map(x=>[x.id,x])).values()].slice(-300);
   if(!older.length)nextOlder=r.next;
@@ -110,8 +112,8 @@ export function mountCrewChat(root){
    meta.append(node("strong",p.mine?"Vous":dm?p.senderName:p.authorName));
    const date=new Date(p.createdAt*1000);meta.append(node("span",Number.isFinite(date.getTime())?date.toLocaleString("fr-FR"):""));
    item.append(meta,node("p",p.body));
-   if((dm&&!p.mine&&p.readAt===null)||(!dm&&(p.mine||data.canModerate))){
-    const b=node("button",dm?"Marquer comme lu":"Retirer");b.type="button";b.className="outline";b.dataset.entry=p.id;b.dataset.action=dm?"read":"remove";item.append(b);
+   if((dm&&(p.mine||p.readAt===null))||(!dm&&(p.mine||data.canModerate))){
+    const b=node("button",dm?(p.mine?"Effacer pour tous":"Marquer comme lu"):"Retirer");b.type="button";b.className="outline";b.dataset.entry=p.id;b.dataset.action=dm&&!p.mine?"read":"remove";item.append(b);
    }
    content.append(item);
   }
@@ -156,6 +158,12 @@ export function mountCrewChat(root){
   try{
    const r=await readThread(who,nextOlder);
    if(mine!==requestNumber||!root.isConnected||peer!==who)return;
+   if(r.removed!==removalRevision){
+    recent=[];older=[];nextOlder=null;threadReady=false;render();
+    const latest=await readThread(who);
+    if(mine===requestNumber&&root.isConnected&&peer===who){applyLatest(latest);notice("Conversation actualisée après un effacement.");}
+    return;
+   }
    older=[...new Map([...older,...r.items].map(x=>[x.id,x])).values()];nextOlder=r.next;
    notice(r.items.length?"Messages précédents chargés.":"Plus de messages précédents.");
   }catch(err){
@@ -176,7 +184,11 @@ export function mountCrewChat(root){
    accepted=true;
    if(action==="send"){drafts.delete(key);if(key===draftKey())syncInput();}
    if(action==="read"){for(const list of [recent,older])for(const entry of list)if(entry.id===payload.id&&entry.readAt===null)entry.readAt=Math.floor(Date.now()/1000);}
-   outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?"Message retiré.":"Message marqué comme lu.";
+   if(action==="remove"){
+    if(requested==="dm"){recent=recent.filter(p=>p.id!==payload.id);older=older.filter(p=>p.id!==payload.id);}
+    else lobby={...lobby,items:lobby.items.filter(p=>p.id!==payload.id)};
+   }
+   outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?(requested==="dm"?"Message effacé pour les deux interlocuteurs.":"Message retiré."):"Message marqué comme lu.";
    if(root.isConnected&&mine===requestNumber)notice(outcomes[requested]);
   }catch(err){
    if(root.isConnected&&mine===requestNumber){
@@ -195,7 +207,11 @@ export function mountCrewChat(root){
   if(b.hasAttribute("data-load")){open=true;void refresh();return;}
   if(b.dataset.entry&&idOk(b.dataset.entry)){
    const a=b.dataset.action,entry=currentRows().find(x=>x.id===b.dataset.entry);
-   if(entry&&((mode==="dm"&&a==="read"&&!entry.mine&&entry.peerId===peer)||(mode==="lounge"&&a==="remove"&&(entry.mine||lobby.canModerate)&&window.confirm("Retirer ce message du salon ?"))))void mutate(a,{id:entry.id});
+   if(entry&&mode==="dm"&&entry.peerId===peer){
+    if(a==="read"&&!entry.mine)void mutate(a,{id:entry.id});
+    if(a==="remove"&&entry.mine&&!pending&&window.confirm("Effacer ce message chez vous et chez votre interlocuteur ? Cette action est définitive sur le site."))void mutate(a,{id:entry.id});
+   }
+   if(entry&&mode==="lounge"&&a==="remove"&&!pending&&(entry.mine||lobby.canModerate)&&window.confirm("Retirer ce message du salon ?"))void mutate(a,{id:entry.id});
   }
  });
  field.addEventListener("change",()=>{

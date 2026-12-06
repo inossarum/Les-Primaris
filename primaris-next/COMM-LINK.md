@@ -12,7 +12,7 @@
 
 ## Activation séparée du rendu
 
-La préversion privée Cloudflare ne possède pas de base D1 configurée. Elle présente l’interface sans envoyer de message réel. Aucun changement de production, de configuration Access ou de politique micro n’a été effectué. Avant activation pour des membres : appliquer `server/migrations/0090_lounge_chat.sql` dans une base de recette isolée, qualifier le domaine et l’audience Access de cette recette, puis vérifier deux comptes d’essai, révocation, rétention et retrait. Après accord, déployer sur l’origine de production admise, en conservant l’API inactive si les contrôles ne passent pas. La migration est additive, sans modification des messages existants.
+La préversion privée Cloudflare ne possède pas de base D1 configurée. Elle présente l’interface sans envoyer de message réel. Aucun changement de production, de configuration Access ou de politique micro n’a été effectué. Avant activation pour des membres : appliquer `server/migrations/0090_lounge_chat.sql` et `server/migrations/0091_private_message_removal.sql` dans une base de recette isolée, qualifier le domaine et l’audience Access de cette recette, puis vérifier deux comptes d’essai, révocation, rétention et retrait. Après accord, déployer sur l’origine de production admise, en conservant l’API inactive si les contrôles ne passent pas. La migration est additive, sans modification des messages existants.
 
 ## Vocal
 
@@ -21,3 +21,9 @@ Aucun micro demandé, aucun audio capturé ou stocké. Le site interdit actuelle
 La [recette détaillée du vocal](RECETTE-VOCAL.md) est préparée mais ne crée ni route ni service ; priorité à la validation du texte. HPSYN Freshness c3169dbb-d47a-4eff-8fe8-ec14985a66e7 : technique PASS, état global UNKNOWN. Skills failure-first, e2e-testing et semantic-web-implementation appliquées.
 
 Historique des MP : Chromium à 390 et 1440 px, vrai gestionnaire HTTP/jetons de recette, conversation de 35 messages occultée dans la boîte par un autre fil, passage au fil suivant et marquage de l’ancien message. Aucune base ni session de production utilisée.
+
+## Effacement volontaire des MP
+
+Après confirmation, « Effacer pour tous » retire uniquement un MP dont le membre actif est l’expéditeur. Ni le destinataire ni un administrateur tiers ne peuvent l’effacer. Le texte en base active est remplacé par un marqueur vide ; chronologie minimale et quota restent intacts. Le message et son non-lu disparaissent des deux côtés à l’actualisation, y compris si un ancien historique était ouvert. Les copies déjà faites et les sauvegardes antérieures ne sont pas effacées par cette action. Le retrait des messages du salon Général par leur auteur ou la modération est inchangé.
+
+18 contrôles Node, dont refus de suppression non autorisée, effacement du texte stocké et suppression du compteur. Chromium local avec deux comptes de test : annulation puis confirmation, disparition des deux côtés au rafraîchissement. HPSYN Freshness df3bc954-841c-4d4c-88b1-b733a1112281. Vocal non activé ; aucune migration Cloudflare ni suppression de vrais messages.
