@@ -6,7 +6,7 @@ import {createMemberService} from "./server/member-service.mjs";
 const origin="https://example.invalid";
 function local() {
  const db=new DatabaseSync(":memory:");db.exec("PRAGMA foreign_keys=ON");
- for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat","0091_private_message_removal","0092_comm_sync"])
+ for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat","0091_private_message_removal","0092_comm_sync","0093_comm_read_indexes"])
   db.exec(readFileSync(new URL("./server/migrations/"+n+".sql",import.meta.url),"utf8"));
  for(const row of [["a","member","active","Aquila"],["b","member","active","Boreal"],["c","administrator","active","Commandement"],["d","candidate","pending","Candidat"],["e","member","suspended","Suspendu"]])
   db.prepare("INSERT INTO members(subject,role,status,callsign) VALUES (?,?,?,?)").run(...row);

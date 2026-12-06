@@ -20,7 +20,14 @@ export async function communication(db,actor,path,method,b){
    const r=await db.prepare("SELECT r.id,r.entry_id AS entryId,r.reason,r.created_at AS createdAt,r.decision,r.resolved_at AS resolvedAt,e.body,"+name("m")+" AS authorName,e.hidden_at AS hiddenAt FROM community_reports r JOIN community_entries e ON e.id=r.entry_id JOIN members m ON m.subject=e.author WHERE "+mod+" ORDER BY (r.decision IS NOT NULL),r.created_at DESC,r.id LIMIT 101").bind(subject).all();
    return reply(200,{items:r.results.slice(0,100).map(x=>({...x})),truncated:r.results.length>100});
   }
-  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName,CASE WHEN x.sender=? THEN tc.id ELSE sc.id END AS peerId FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient JOIN communication_contacts sc ON sc.subject=x.sender JOIN communication_contacts tc ON tc.subject=x.recipient WHERE (x.sender=? OR x.recipient=?) AND x.is_removed=0 AND "+active+" ORDER BY x.created_at DESC,x.id DESC LIMIT 51").bind(subject,subject,subject,subject,subject).all();
+  const r=await db.prepare(`WITH recent AS (
+    SELECT * FROM (SELECT id,body,sender,recipient,created_at,read_at FROM communication_messages WHERE recipient=? AND is_removed=0 ORDER BY created_at DESC,id DESC LIMIT 51)
+    UNION ALL SELECT * FROM (SELECT id,body,sender,recipient,created_at,read_at FROM communication_messages WHERE sender=? AND is_removed=0 ORDER BY created_at DESC,id DESC LIMIT 51)
+   ), selected AS (SELECT * FROM recent ORDER BY created_at DESC,id DESC LIMIT 51)
+   SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,${name("s")} AS senderName,${name("t")} AS recipientName,
+    CASE WHEN x.sender=? THEN tc.id ELSE sc.id END AS peerId
+   FROM selected x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient JOIN communication_contacts sc ON sc.subject=x.sender JOIN communication_contacts tc ON tc.subject=x.recipient
+   WHERE ${active} ORDER BY x.created_at DESC,x.id DESC`).bind(subject,subject,subject,subject,subject).all();
   const n=await db.prepare("SELECT c.id AS peerId,count(*) AS count,SUM(count(*)) OVER () AS total FROM communication_messages x JOIN communication_contacts c ON c.subject=x.sender WHERE x.recipient=? AND x.read_at IS NULL AND x.is_removed=0 AND "+active+" GROUP BY c.id ORDER BY count DESC,c.id LIMIT 100").bind(subject,subject).all();
   return reply(200,{items:r.results.slice(0,50).map(x=>({...x,mine:Boolean(x.mine)})),unread:n.results[0]?.total??0,unreadByPeer:n.results.map(({peerId,count})=>({peerId,count})),truncated:r.results.length>50,canModerate});
  }
@@ -45,7 +52,14 @@ export async function communication(db,actor,path,method,b){
   }
   const last=b.before===null?await db.prepare("SELECT x.id,x.rowid AS sequence FROM communication_messages x WHERE "+pair+" AND x.is_removed=0 AND "+active+" ORDER BY x.rowid DESC LIMIT 1").bind(subject,peer,peer,subject,subject).first():null;
   const cursor=before?" AND (x.created_at<? OR (x.created_at=? AND x.id<?))":" AND x.rowid<=?";
-  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE "+pair+" AND x.is_removed=0 AND "+active+cursor+" ORDER BY x.created_at DESC,x.id DESC LIMIT 31").bind(subject,subject,peer,peer,subject,subject,...(before?[before.createdAt,before.createdAt,before.id]:[last?.sequence??0])).all();
+  const params=before?[before.createdAt,before.createdAt,before.id]:[last?.sequence??0];
+  const r=await db.prepare(`WITH recent AS (
+    SELECT * FROM (SELECT id,body,sender,recipient,created_at,read_at FROM communication_messages x WHERE x.sender=? AND x.recipient=? AND x.is_removed=0${cursor} ORDER BY x.created_at DESC,x.id DESC LIMIT 31)
+    UNION ALL SELECT * FROM (SELECT id,body,sender,recipient,created_at,read_at FROM communication_messages x WHERE x.sender=? AND x.recipient=? AND x.is_removed=0${cursor} ORDER BY x.created_at DESC,x.id DESC LIMIT 31)
+   ), selected AS (SELECT * FROM recent ORDER BY created_at DESC,id DESC LIMIT 31)
+   SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,${name("s")} AS senderName,${name("t")} AS recipientName
+   FROM selected x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE ${active} ORDER BY x.created_at DESC,x.id DESC`)
+   .bind(subject,peer,...params,peer,subject,...params,subject,subject).all();
   const items=r.results.slice(0,30).map(x=>({...x,mine:Boolean(x.mine),peerId:b.peer}));
   return reply(200,{items,next:r.results.length>30?items.at(-1).id:null,removed:revision.removed,readThrough:last?.id??null});
  }

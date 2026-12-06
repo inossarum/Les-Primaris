@@ -43,5 +43,5 @@ try{
  const read=await sql("SELECT id FROM communication_messages WHERE recipient=? AND read_at IS NULL AND is_removed=0 ORDER BY rowid DESC LIMIT 1",goal).first();
  await measure("/api/communication/read",{id:read.id});
  const changed=baseline[0].rows_read+baseline[2].rows_read;
- console.log(JSON.stringify({fixture:{syntheticMessages:created,members:20,messagesTouchedPerMember:1000,deletedFraction:"1/13",approxUnreadFraction:"1/4"},totals,projected:{refreshCycles:cycles,allRowsBefore:all*cycles,quietIncludingStartup:quiet.rows_read*cycles+all*starts,active5percent:quiet.rows_read*cycles+all*starts+changed*cycles*.05,active10percent:quiet.rows_read*cycles+all*starts+changed*cycles*.1}},null,2));
+ console.log(JSON.stringify({fixture:{syntheticMessages:created,members:20,messagesTouchedPerMember:1000,deletedFraction:"1/13",approxUnreadFraction:"1/4"},totals,projected:{refreshCycles:cycles,fullRefreshEveryTick:all*cycles,quietIncludingStartup:quiet.rows_read*cycles+all*starts,active5percent:quiet.rows_read*cycles+all*starts+changed*cycles*.05,active10percent:quiet.rows_read*cycles+all*starts+changed*cycles*.1}},null,2));
 }finally{await mf.dispose();}
