@@ -1,0 +1,62 @@
+/* One entry per subdivision. The video is scenery, not a feature tile. */
+body[data-route="exercitus"] .exercitus-landing.public-hero {
+  min-height:clamp(23rem,54svh,39rem);margin-bottom:clamp(1.2rem,2.4vw,2rem);
+}
+.exercitus-landing .hero-shade{
+  background:linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.65) 35%,transparent 73%);
+}
+.exercitus-landing .hero-content {padding-top:2rem;padding-bottom:4rem}
+.exercitus-landing.public-hero h1 {max-width:15ch;font-size:clamp(2.5rem,6.6vw,5.75rem)}
+.exercitus-sections > h2 {
+  margin:0 0 .7rem; font-size:clamp(1.15rem,2.2vw,1.55rem);letter-spacing:-.02em;color:var(--text);
+}
+.exercitus-sections .division-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.8vw,1.25rem)}
+.exercitus-sector.division-card {overflow:visible}
+.exercitus-sector-link {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(.6rem,1.5vw,1.25rem);min-height:9.25rem;height:100%;
+  padding:clamp(.85rem,2vw,1.5rem);color:var(--text);text-decoration:none;border-radius:inherit
+}
+.exercitus-sector-link:is(:hover,:focus-visible) {outline:2px solid var(--accent);outline-offset:3px}
+.exercitus-sector[data-division-style="infanterie"] .exercitus-sector-link{
+  background:var(--inf-sand) var(--inf-gradient);color:var(--inf-brown)
+}
+.exercitus-sector[data-division-style="infanterie"] .exercitus-sector-link:is(:hover,:focus-visible) {outline-color:var(--inf-snow)}
+.exercitus-sector .division-emblem,.exercitus-subdivision .division-emblem {padding:0}
+.exercitus-sector .division-emblem img {width:clamp(2.65rem,5.5vw,4.5rem);height:auto;display:block}
+.exercitus-sector-copy h3 {margin:.2rem 0 .32rem;font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.04}
+.exercitus-sector-copy p {margin:0;color:inherit;font-size:.88rem;line-height:1.38}
+.exercitus-sector-copy .eyebrow {color:var(--accent);font-size:.68rem}
+.exercitus-sector[data-division-style="infanterie"] .exercitus-sector-copy .eyebrow {color:var(--inf-brown)}
+.exercitus-sector-arrow {font-size:clamp(1.2rem,2.3vw,2rem);line-height:1}
+.military-shared{margin-top:.25rem}
+.military-shared a{min-height:44px;display:inline-flex;align-items:center}
+.exercitus-subdivision {
+  margin-bottom:clamp(1rem,2.8vw,2rem);border:1px solid var(--branch-edge);
+  border-left:4px solid var(--branch-edge);border-radius:var(--radius);
+  background:linear-gradient(126deg,var(--panel2),var(--panel) 65%,var(--branch-glow));padding:clamp(1rem,3vw,3rem);
+}
+.exercitus-subdivision-head {display:flex;align-items:center;gap:clamp(.65rem,2vw,1.55rem)}
+.exercitus-subdivision .division-emblem img{width:clamp(3.1rem,8vw,5.25rem);height:auto;display:block}
+.exercitus-subdivision h1 {font-size:clamp(2rem,5vw,4rem);line-height:1.03;margin:.15rem 0 .35rem;overflow-wrap:anywhere}
+.exercitus-subdivision p{margin:0;color:inherit}
+.exercitus-subdivision .actions {margin-top:1.1rem;gap:.55rem}
+.exercitus-subdivision .actions a {min-height:44px;display:inline-flex;align-items:center}
+body[data-division="infanterie"] .exercitus-subdivision{
+  background:var(--inf-sand) var(--inf-gradient);color:var(--inf-brown);border-color:var(--inf-steel)
+}
+body[data-division="infanterie"] .exercitus-subdivision :is(.eyebrow,h1,p){color:inherit}
+body[data-division="infanterie"] .exercitus-subdivision .actions a{
+  color:var(--inf-snow);background:var(--inf-dark);border-color:var(--inf-dark)
+}
+body[data-division="infanterie"] .exercitus-subdivision .actions a:focus-visible {outline:2px solid var(--inf-dark);outline-offset:3px}
+@media(max-width:680px){
+  .exercitus-sections .division-grid{grid-template-columns:1fr}
+  .exercitus-sector-link{min-height:6.25rem}
+}
+@media(max-width:560px){
+  body[data-route="exercitus"] .exercitus-landing.public-hero {min-height:clamp(18rem,37svh,25rem)}
+  .exercitus-landing .hero-shade{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.83) 28%,rgba(0,0,0,.43) 54%,transparent 83%)}
+  .exercitus-landing .hero-content{padding-bottom:4.25rem}
+  .exercitus-landing .hero-caption{bottom:.45rem}
+}

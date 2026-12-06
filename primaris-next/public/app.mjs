@@ -104,8 +104,8 @@ function appendCrewPath(){
  header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="${e(applicationHref)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
 }
 const divisions=Object.freeze({
- infanterie:{label:"Infanterie",dept:"infantryDepartment",desc:"Découvrez les métiers de l’infanterie de marine, la préparation des sorties au sol et le travail en équipe."},
- aerospatiale:{label:"Aérospatiale",dept:"aerospatialDepartment",desc:"Découvrez les métiers à bord, du pilotage à la coordination de l’équipage, ainsi que les vaisseaux de la flotte."}
+ infanterie:{label:"Infanterie",dept:"infantryDepartment",eyebrow:"DU CÔTÉ DU SOL",desc:"Infanterie de marine. Préparez votre sortie et trouvez votre place dans une escouade."},
+ aerospatiale:{label:"Aérospatiale",dept:"aerospatialDepartment",eyebrow:"DU CÔTÉ DU VOL",desc:"Du pilotage à la coordination à bord. Découvrez les postes et les vaisseaux de la flotte."}
 });
 const divisionLinks=[["","Exercitus"],...Object.entries(divisions).map(([id,d])=>[id,d.label])];
 const divisionHome=id=>"exercitus"+(id?"?division="+id:"");
@@ -118,7 +118,7 @@ function militaryLanding(id){
     <div class="hero-shade"></div>
     <div class="hero-content"><p class="public-kicker">Star Citizen · Branche militaire</p>
       <h1 id="exercitus-welcome">L’Exercitus Primaris</h1>
-      <p class="hero-description">Deux subdivisions. Choisissez où vous voulez embarquer.</p>
+      <p class="hero-description">Du pont d’envol au sol, à chacun son poste.</p>
     </div>
     <div class="hero-caption">
       <button class="home-video-toggle outline" type="button" data-home-video-toggle aria-controls="exercitus-film-video" hidden>Lire la vidéo</button>
@@ -126,15 +126,36 @@ function militaryLanding(id){
       <a class="home-video-credit" href="https://github.com/inossarum/Les-Primaris/blob/391c90a10aaad869ebb2d1a1dd1e4cd44b26627d/primaris-next/FILMS-PROVENANCE.md" target="_blank" rel="noopener noreferrer" hidden>Film Exercitus · sources · © CIG</a>
     </div>
   </section>`+
-  '<div class="division-grid">'+Object.entries(divisions).map(([key,d])=>'<article class="card division-card" data-division-style="'+key+'">'+divisionMark(d)+'<div class="card-body"><div class="eyebrow">EXERCITUS / SUBDIVISION</div><h2>'+e(d.label)+'</h2><p>'+e(d.desc)+'</p>'+link(divisionHome(key),"Entrer dans l’"+(key==="infanterie"?"Infanterie":"Aérospatiale"),"primary")+'</div></article>').join("")+'</div>'+
+  `<section class="exercitus-sections" aria-labelledby="exercitus-sections-title">
+    <h2 id="exercitus-sections-title">Choisissez votre subdivision</h2>
+    <div class="division-grid">${Object.entries(divisions).map(([key,d])=>`
+      <article class="card division-card exercitus-sector" data-division-style="${key}">
+        <a class="exercitus-sector-link" href="#/${divisionHome(key)}" aria-labelledby="sector-${key}" aria-describedby="sector-description-${key}">
+          ${divisionMark(d)}
+          <div class="exercitus-sector-copy"><p class="eyebrow">${e(d.eyebrow)}</p>
+            <h3 id="sector-${key}">${e(d.label)}</h3>
+            <p id="sector-description-${key}">${e(d.desc)}</p>
+          </div><span class="exercitus-sector-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>`).join("")}</div>
+  </section>`+
   '<div class="actions military-shared">'+link("menu-militaire","Menu militaire commun")+link("tableau-militaire","Tableau de l’Exercitus")+link("accueil","Revenir à l’accueil civil")+'</div>';
  const d=divisions[id];
  const branchCard=id==="aerospatiale"?{name:"Flotte de l’Exercitus",category:"VAISSEAUX",description:"Consultez les fiches du catalogue de la flotte.",actions:link("flottes?branche=exercitus&division="+id,"Voir la flotte")}:
   {name:"Préparer une sortie",category:"BRIEFING",description:"Répartissez les postes et préparez un plan local avec votre équipe.",actions:link("briefing?branche=exercitus&division="+id,"Ouvrir le briefing")};
- const intro=title("EXERCITUS / SUBDIVISION",d.label,d.desc)+
-  '<div class="division-banner">'+divisionMark(d)+'<div><div class="eyebrow">EXERCITUS</div><strong>Votre parcours '+e(d.label)+'</strong><div class="actions">'+link(departmentLink(id,d),"Découvrir les métiers","primary")+link("exercitus","Voir les deux subdivisions")+'</div></div></div>';
- return (id==="infanterie"?'<div class="division-intro">'+intro+'</div>':intro)+
-  cards([branchCard,{name:"Tableau de l’Exercitus",category:"COMMUN AUX DEUX SUBDIVISIONS",description:"Les annonces et les opérations restent communes. Les accès membres ne changent pas.",actions:link("tableau-militaire?division="+id,"Ouvrir le tableau")}].map(card).join(""));
+ const intro=`<section class="exercitus-subdivision" aria-labelledby="subdivision-title">
+    <div class="exercitus-subdivision-head">${divisionMark(d)}
+      <div><p class="eyebrow">Exercitus · ${e(d.eyebrow)}</p>
+        <h1 id="subdivision-title">${e(d.label)}</h1>
+        <p>${e(d.desc)}</p>
+      </div>
+    </div>
+    <div class="actions exercitus-subdivision-actions">${link(departmentLink(id,d),"Découvrir les métiers","primary")}${link("exercitus","Voir les deux subdivisions")}</div>
+  </section>`;
+ return intro+`<section class="exercitus-sections" aria-labelledby="subdivision-actions-title">
+    <h2 id="subdivision-actions-title">Préparer votre prochaine sortie</h2>
+    ${cards([branchCard,{name:"Tableau de l’Exercitus",category:"COMMUN AUX DEUX SUBDIVISIONS",description:"Retrouvez les annonces et les opérations de l’Exercitus.",actions:link("tableau-militaire?division="+id,"Ouvrir le tableau")}].map(card).join(""))}
+  </section>`;
 }
 function finishRouteChrome(){
  appendCrewPath();
