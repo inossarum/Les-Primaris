@@ -54,7 +54,8 @@ export const NAV = [
     "administration",
     "Administration",
     "11"
-  ]
+  ],
+  ["recrutement","Rejoindre les Primaris","12"]
 ];
 
 export const SECTORS = [

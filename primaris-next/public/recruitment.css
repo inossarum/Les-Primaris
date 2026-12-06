@@ -67,3 +67,28 @@
 .crew-chat-history-actions:has(> :not([hidden])) [data-older]{margin:0}
 .crew-chat-history-actions button{min-height:44px}
 .crew-chat-history-actions:not(:has(> :not([hidden]))){display:none}
+
+.recruit-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.recruit-guide-panel{padding:clamp(.88rem,3vw,1.9rem);border:1px solid #53687a;background:linear-gradient(145deg,#172633,#101a27);min-width:0}
+.recruit-guide-panel h2{color:#fff3dc;margin:.3rem 0 .65rem;font-size:clamp(1.48rem,3.8vw,2.4rem);line-height:1.04;letter-spacing:-.045em}
+.recruit-guide-panel p:not(.public-kicker){color:#c8d6e0;line-height:1.55}
+.recruit-guide-choices{margin:1rem 0 0;padding:0;display:grid;gap:.45rem;border:0;min-width:0}
+.recruit-guide-choices legend{margin:0 0 .45rem;font-weight:700}
+.recruit-guide-choices label{display:flex;align-items:center;gap:.6rem;min-height:44px;background:#0e1926;border:1px solid #567282;padding:.55rem .65rem;cursor:pointer}
+.recruit-guide-choices label:has(input:checked){border-color:#e8c48a;background:#28303a}
+.recruit-guide-choices input[type="radio"]{width:1rem;height:1rem;accent-color:#e8c48a;padding:0}
+.recruit-guide-choices label span{display:grid;gap:.12rem}
+.recruit-guide-choices small,.recruit-guide-panel label small{color:#b4cad8;font-size:.81em}
+.recruit-guide-panel form{display:grid;gap:.35rem;margin-top:1rem}
+.recruit-guide-panel form label{margin-top:.2rem;font-weight:675}
+.recruit-guide-panel form :is(input,textarea){width:100%;min-width:0;font:inherit;color:#f5f8fc;background:#0c1622;border:1px solid #637d90;padding:.5rem .65rem;min-height:43px}
+.recruit-guide-panel textarea[readonly]{resize:vertical;min-height:8.4rem}
+.recruit-guide-panel .actions{gap:.5rem;flex-wrap:wrap}
+.recruit-guide-panel .actions :is(button,a){min-height:44px}
+.recruit-guide-panel [hidden]{display:none!important}
+.recruit-guide-panel :focus-visible{outline:2px solid #f3d9a8;outline-offset:3px}
+.recruit-guide-panel [data-recruit-status],.recruit-guide-panel .recruit-guide-private{font-size:.875rem}
+.recruit-guide-panel [data-recruit-status]:empty{margin:0}
+.recruit-guide-rsi{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:1rem;background:linear-gradient(116deg,#263539,#21202b 65%,#322821);border-color:#8f7955}
+.recruit-guide-rsi .primary{max-width:100%;flex-shrink:0}
+@media(max-width:800px){.recruit-guide-grid{grid-template-columns:1fr}.recruit-guide-rsi{align-items:flex-start;flex-direction:column}}

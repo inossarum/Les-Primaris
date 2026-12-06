@@ -26,3 +26,9 @@ Node 3/3 : liste d’identifiants, maintien de l’origine et exclusion des para
 Reprise sur a98d35637ce0726e003870e354fb6b35ea38694f. Freshness 8d3fd87e-43da-4b78-bafd-2d8060895e1a : technique PASS, état global UNKNOWN. Creative Director V2 et Visual Accelerator V2 exécutés : brief et plan, sans rendu par ces moteurs. Skills ui-ux, responsive-layout-engineering et visual-regression-testing appliquées.
 
 La candidature RSI, les trois briefs et leur reprise sur sept rubriques sont intégrés aux vraies routes du site. Le salon Général et les MP s’appuient sur le contrôle d’accès existant, sans données simulées présentées comme réelles. Voir [COMM-LINK.md](COMM-LINK.md) pour les tests, les limites de la préversion et les conditions du vocal.
+
+## A8 · Préparation à la candidature RSI
+
+Nouvelle rubrique `#/recrutement` depuis l’accueil et les rubriques d’embarquement. Quatre options : exploration, transport, industrie et découverte. Les trois parcours métiers pointent vers leurs vraies fiches et les briefs existants, sans dupliquer les outils. Les champs du premier message sont facultatifs, conservés en mémoire uniquement jusqu’à la fermeture/au changement de page, et jamais envoyés ni ajoutés au lien RSI. La copie est volontaire, avec sélection manuelle de secours. La page conserve un lien direct vers la fiche EMGP, et ne modifie pas le système d’invitation ni l’accès membre.
+
+HPSYN Freshness 0c507d68-1b93-413e-8985-4aba671e590b : technique PASS, état global UNKNOWN. Creative Director V2 exécuté en brief uniquement ; scripts, rendus et preuves proviennent de l’intégration réelle et des tests Chromium. Skills ui-ux, responsive-layout-engineering et e2e-testing appliquées. Node 3/3 et Chromium 320/390/1440 px : navigation réelle, rôle préchoisi, liens, vrai presse-papiers, repli après refus, visite suivante sans brouillon, aucun POST ni donnée saisie dans une requête. Vocal, messagerie et production inchangés.
