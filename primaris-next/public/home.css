@@ -86,3 +86,4 @@ body[data-route="accueil"] .deck-tools [data-traffic-toggle] {min-height:44px;fo
  body[data-route="accueil"] .public-hero.home-landing .hero-content {padding-block:3rem}
 }
 body[data-route="accueil"] .home-landing:not(:has(.station-backdrop[data-station-state="ready"])) .station-credit {display:none}
+body[data-route="accueil"] .home-landing .hero-caption>span{display:block;max-width:100%}
