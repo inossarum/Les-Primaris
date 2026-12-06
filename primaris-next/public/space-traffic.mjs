@@ -1,3 +1,4 @@
+import {trafficLivery} from "./traffic-livery.mjs";
 // R27.27: exact flight-ready model IDs and source thumbnails, projected from the existing catalog.
 // External thumbnails only, no proprietary binaries or geometry admitted.
 export const TRAFFIC_SHIPS=Object.freeze([
@@ -147,10 +148,25 @@ export function mountSpaceTraffic(doc=document,win=window){
  function ship(item){
   if(pool.has(item.slug))return pool.get(item.slug);
   const el=doc.createElement("div");el.className="space-traffic-ship";el.dataset.ship=item.slug;el.dataset.shape=item.shape;el.dataset.modelId=item.id;el.dataset.image="pending";
-  const img=doc.createElement("img");img.alt="";img.width=500;img.height=500;img.decoding="async";img.referrerPolicy="no-referrer";img.hidden=true;
-  img.addEventListener("load",()=>{img.hidden=false;el.dataset.image="ready";});
-  img.addEventListener("error",()=>{img.hidden=true;el.dataset.image="unavailable";});
-  el.append(img);pool.set(item.slug,{el,img,requested:false});return pool.get(item.slug);
+  const entry={el,images:new Map(),direction:""};
+  pool.set(item.slug,entry);return entry;
+ }
+ function selectLivery(item,entry,direction){
+  entry.direction=direction;
+  let p=entry.images.get(direction);
+  if(!p){
+   const img=doc.createElement("img");
+   img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";img.hidden=true;
+   img.dataset.trafficSide=direction;
+   p={img,state:"pending"};entry.images.set(direction,p);entry.el.append(img);
+   const report=state=>{p.state=state;if(entry.direction===direction){img.hidden=state!=="ready";entry.el.dataset.image=state;}};
+   img.addEventListener("load",()=>report("ready"));
+   img.addEventListener("error",()=>report("unavailable"));
+   const url=trafficLivery(item.slug,direction);
+   if(url)img.src=url;else report("unavailable");
+  }
+  for(const [side,v] of entry.images)v.img.hidden=side!==direction||v.state!=="ready";
+  entry.el.dataset.image=p.state;
  }
  function sync(){
   const route=doc.body.dataset.route,hero=route==="accueil"?view.querySelector(".public-hero"):null;
@@ -167,7 +183,7 @@ export function mountSpaceTraffic(doc=document,win=window){
   toggle.hidden=false;toggle.disabled=motion.matches;toggle.setAttribute("aria-pressed",String(paused||motion.matches));
   toggle.textContent=motion.matches?"Trafic spatial : mouvement réduit":"Pause du trafic spatial";
   if(!enabled){sync3d(plan,[],false);return;}
-  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;const formation=formationFor(route,item,i,compact.matches);entry.el.dataset.direction=formation.direction;entry.el.dataset.formation=formation.kind;entry.el.dataset.slot=formation.slot;entry.el.dataset.hull=formation.hull;entry.el.dataset.maneuver=stationManeuver(route,item,i,compact.matches);if(imagesReady&&!entry.requested){entry.requested=true;entry.img.src=item.url;}return entry.el;});
+  const active=plan.map((item,i)=>{const entry=ship(item);entry.el.dataset.lane=String(i);const flight=flightProfile(item,i);entry.el.dataset.depth=flight.depth;const formation=formationFor(route,item,i,compact.matches);entry.el.dataset.direction=formation.direction;entry.el.dataset.formation=formation.kind;entry.el.dataset.slot=formation.slot;entry.el.dataset.hull=formation.hull;entry.el.dataset.maneuver=stationManeuver(route,item,i,compact.matches);if(imagesReady)selectLivery(item,entry,formation.direction);return entry.el;});
   if(active.length!==layer.children.length||active.some((el,i)=>layer.children[i]!==el))layer.replaceChildren(...active);
   sync3d(plan,active,enabled);
  }

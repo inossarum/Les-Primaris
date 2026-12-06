@@ -1,0 +1,31 @@
+// Exact coloured FleetYards/CIG side views. Bow inspected: port left, starboard right. No decal mirroring.
+const sources=Object.freeze({
+  "anvl-carrack": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjAwOGQzZWYzLTA2MDYtNDEwOC05OGFkLTFiOWJjMjIyYjNmNCIsInB1ciI6ImJsb2JfaWQifX0=--ea956d8fb6457b3fab2b498974e433eab6b571ef/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjY5NmYzODM1LTZmZTctNDkyMi1iNjA3LTM3Nzc4NmJhYjhmMyIsInB1ciI6ImJsb2JfaWQifX0=--659c887919f61ac32b71580ade33a743a265ea18/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  },
+  "drak-cutlass-black": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImIyNjFkNzVhLTY0N2QtNDRhZC1hM2UwLTQyYmZjY2E4NDg1MCIsInB1ciI6ImJsb2JfaWQifX0=--6f14962b95e1c62213fd3a2477d2f99e1344a4f8/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjRmMWI5ODVmLWE0NzAtNGM2ZS1hNWExLWMzMmM1Y2NmZWIzOSIsInB1ciI6ImJsb2JfaWQifX0=--c9bfd9c49753beee4b172f6e6c8963608707dad9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  },
+  "anvl-f7c-hornet-mk-ii": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImM1MWZhZjIzLTIwNGYtNGFjMi05NTljLTAyM2M5YmE1MDE3MSIsInB1ciI6ImJsb2JfaWQifX0=--1cd90a6aec3ddcac9798b9f9dfc7fcd1bf87d7e9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjRiODMzOGM2LWQ2YzgtNDJlOC05NzI4LWI5ODRjODAzYjUyZSIsInB1ciI6ImJsb2JfaWQifX0=--3dbc1547aa849c671fb92e78eb224edb8864ece3/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  },
+  "rsi-constellation-mk-iv-andromeda": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImU4YWEwODRhLTRlNjEtNGRjOS1iZDdmLWQ1Nzg5OGYwMWM3NyIsInB1ciI6ImJsb2JfaWQifX0=--f81dc2e24b43fc7714557df69b70286ebd319b99/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImVmYmYwNGUyLWU2NzUtNGY5NC05MzkyLTJiYTVjM2U5YjA3NiIsInB1ciI6ImJsb2JfaWQifX0=--00acb42c5c007d810a305fba8e491b9de47238ee/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  },
+  "misc-prospector": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjA1ZDhlOGY1LWY2NjEtNGE3Yy04NjViLWMzNjIxNzJjMWU2OCIsInB1ciI6ImJsb2JfaWQifX0=--685604b63601af87d127c50e35d04c5d2c747f1a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjBiN2ZjY2FmLTI1NjAtNDM1MC05OGRjLTkwMmQwMGI3ZDEzMCIsInB1ciI6ImJsb2JfaWQifX0=--53cb64cd29a696027d2cdb63bd0b41a1eb925c31/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  },
+  "orig-600i-explorer": {
+    "left": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Ijc0YzM1MGFiLTA1YjEtNDY3My1iMDU2LTljNjM0MWU4NDA0MCIsInB1ciI6ImJsb2JfaWQifX0=--4634d25c24ca415d339154cc38c35d74ed8bc0cb/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_port_colored.webp/",
+    "right": "https://api.fleetyards.net/files/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6ImMwYjdiMjY5LWMxOTQtNDA1MS1hMzMwLTFjOTQ0MjFmOTczNiIsInB1ciI6ImJsb2JfaWQifX0=--811d923978d65435626668d893bb6e0a8d6dde71/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2xpbWl0IjpbNTAwLDUwMF0sInNhdmVyIjp7InF1YWxpdHkiOjgwfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--011157baae893c5ba6b4c93ee39e13a3f828513f/flight_starboard_colored.webp/"
+  }
+});
+export function trafficLivery(slug,direction){
+ if(!Object.hasOwn(sources,slug)||!["left","right"].includes(direction))return "";
+ return sources[slug][direction];
+}

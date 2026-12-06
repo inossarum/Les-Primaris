@@ -181,3 +181,8 @@ main>.space-traffic{position:fixed;inset:82px 0 0 0}
  .public-hero>.space-traffic .space-traffic-ship[data-formation="convoy"][data-slot="wing"][data-direction="left"]{left:-40px}
  .public-hero>.space-traffic .space-traffic-ship[data-formation="convoy"][data-slot="lead"][data-hull="large"][data-image="ready"] img{filter:none}
 }
+
+/* The selected side and the horizontal travel direction share one source of truth. */
+.space-traffic-ship[data-direction="left"]{animation-direction:reverse}
+.space-traffic-ship[data-direction="right"]{animation-direction:normal}
+.space-traffic-ship img[hidden]{display:none!important}
