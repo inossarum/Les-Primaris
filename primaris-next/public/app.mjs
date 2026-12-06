@@ -2,7 +2,7 @@ import {crewDraft} from "./preflight.mjs";
 import {navigationFor,routeZone} from "./site-zones.mjs";
 import {memberSurface} from "./member-surfaces.mjs";
 import {legacyBranch,legacyLinks,legacyTarget,scopeLegacyLinks} from "./legacy-navigation.mjs";
-import {linkedRecruitmentChoice,recruitmentPathForBrief,recruitmentRouteLinks} from "./recruitment-guide.mjs";
+import {linkedRecruitmentChoice,recruitmentRouteLinks} from "./recruitment-guide.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
@@ -92,11 +92,12 @@ const crewPrompts=Object.freeze({
 function appendCrewPath(){
  if(!Object.hasOwn(crewPrompts,current)||view.querySelector("[data-crew-path]"))return;
  const [heading,description]=crewPrompts[current],d=crewDraft();
- const selected=linkedRecruitmentChoice(location.hash),path=selected||recruitmentPathForBrief(d.id);
- const briefHref=selected?recruitmentRouteLinks(path).brief||"#/briefing":"#/briefing?sortie="+d.id;
+ const selected=linkedRecruitmentChoice(location.hash);
+ const applicationHref=selected?"#/recrutement?voie="+selected:"#/recrutement";
+ const briefHref=selected?recruitmentRouteLinks(selected).brief||"#/briefing":"#/briefing?sortie="+d.id;
  const copy=selected?"Ouvrir mon brief":d.checked?"Reprendre · "+d.title+" ("+d.checked+"/3)":"Ouvrir mon brief · "+d.title;
  const header=view.querySelector(".page-title");if(!header)return;
- header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="#/recrutement?voie=${e(path)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
+ header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="${e(applicationHref)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
 }
 function finishRouteChrome(){
  appendCrewPath();

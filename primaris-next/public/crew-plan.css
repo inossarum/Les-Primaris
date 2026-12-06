@@ -9,3 +9,5 @@
 .crew-work-actions{display:flex;flex-wrap:wrap;gap:.5rem}.crew-work [data-crew-storage]{font-size:.875rem;color:#b9ccd8}.crew-work [data-crew-status]{color:#d8e6e9}
 .crew-work :is(button,input,textarea,summary):focus-visible{outline:2px solid #f3d9a8;outline-offset:3px}
 .crew-work [data-crew-readiness]{padding:.55rem .65rem;border-inline-start:2px solid #6c98a9;background:#081621;color:#dfebf1;overflow-wrap:anywhere}
+.crew-work .crew-work-share-option{grid-template-columns:1.25rem 1fr;align-items:center;gap:.65rem;min-block-size:44px;cursor:pointer}
+.crew-work [data-crew-callsigns]{inline-size:1.15rem;block-size:1.15rem;min-block-size:0;margin:0;padding:0;accent-color:#e4c995}

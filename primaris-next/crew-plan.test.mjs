@@ -22,3 +22,15 @@ test("la progression indique les champs manquants sans exposer les indicatifs",(
  assert.doesNotMatch(JSON.stringify(r),/Alpha|Beta/);
  assert.equal(crewPlanReadiness("alien",{}),null);
 });
+
+test("le plan copié masque les indicatifs sauf choix explicite, sans changer l’attribution",()=>{
+ const data={assigned:["INDICATIF_ALPHA","","INDICATIF_BETA"],place:"À la rampe",time:"20 h UTC"};
+ const standard=crewPlanBrief("cutlass",data);
+ assert.doesNotMatch(standard,/INDICATIF_/);
+ assert.match(standard,/Pilote : attribué \(indicatif masqué\)/);
+ assert.match(standard,/Manutention : à pourvoir/);
+ assert.match(standard,/À la rampe/);
+ assert.match(crewPlanBrief("cutlass",data,{includeCallsigns:true}),/Pilote : INDICATIF_ALPHA/);
+ assert.doesNotMatch(crewPlanBrief("cutlass",data,{includeCallsigns:"true"}),/INDICATIF_/);
+ assert.equal(crewPlanDraft("cutlass",data).assigned[0],"INDICATIF_ALPHA");
+});

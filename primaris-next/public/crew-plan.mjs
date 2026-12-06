@@ -28,10 +28,10 @@ export function readCrewPlans(storage){
  try{const x=JSON.parse(storage.getItem(CREW_PLAN_KEY));return Object.fromEntries(Object.keys(roles).filter(id=>Object.hasOwn(x,id)).map(id=>[id,crewPlanDraft(id,x[id])]));}
  catch{return {};}
 }
-export function crewPlanBrief(ship,x){
+export function crewPlanBrief(ship,x,{includeCallsigns=false}={}){
  const d=crewPlanDraft(ship,x);if(!d)return "";
  const gear=d.gear.split("\n").map(v=>v.trim()).filter(Boolean);
- return ["PRIMARIS | Brouillon de sortie Star Citizen",roles[ship][0],"","Rendez-vous en jeu : "+(d.place||"à convenir"),"Horaire et fuseau : "+(d.time||"à convenir"),"","Postes :",...roles[ship].slice(1).map((r,i)=>"- "+r+" : "+(d.assigned[i]||"à pourvoir")),"","Matériel :",...(gear.length?gear.map(x=>"- "+x):["- À définir"]),"","Brouillon d’équipage : ni opération publiée, ni inscription."].join("\n");
+ return ["PRIMARIS | Brouillon de sortie Star Citizen",roles[ship][0],"","Rendez-vous en jeu : "+(d.place||"à convenir"),"Horaire et fuseau : "+(d.time||"à convenir"),"","Postes :",...roles[ship].slice(1).map((r,i)=>"- "+r+" : "+(d.assigned[i]?(includeCallsigns===true?d.assigned[i]:"attribué (indicatif masqué)"):"à pourvoir")),"","Matériel :",...(gear.length?gear.map(x=>"- "+x):["- À définir"]),"","Brouillon d’équipage : ni opération publiée, ni inscription."].join("\n");
 }
 function grabStorage(){try{return window.localStorage;}catch{return null;}}
 let session;let counter=0;
@@ -49,35 +49,40 @@ export function mountCrewPlan(root,ship,{storage=grabStorage(),clipboard=()=>nav
  <form autocomplete="off"><fieldset><legend>Postes à répartir</legend><div class="crew-work-fields">${roles[ship].slice(1).map((label,i)=>`<label for="${ident}-role-${i}">${label}<input id="${ident}-role-${i}" data-crew-role maxlength="48" placeholder="À pourvoir"></label>`).join("")}</div></fieldset>
  <div class="crew-work-fields"><label>Rendez-vous en jeu <input data-crew-place maxlength="100"></label><label>Horaire et fuseau <input data-crew-time maxlength="64"></label></div>
  <label>Matériel, un élément par ligne <textarea data-crew-gear maxlength="360" rows="3"></textarea></label>
+ <fieldset><legend>Partage du briefing</legend><label class="crew-work-share-option"><input type="checkbox" data-crew-callsigns aria-describedby="${ident}-share-hint"> <span>Inclure les indicatifs dans le texte copié</span></label><p id="${ident}-share-hint">Seuls les champs de poste sont masqués. Vérifiez le rendez-vous et les notes de matériel avant de partager.</p></fieldset>
  <div class="crew-work-actions"><button class="outline" type="button" data-crew-copy>Copier le plan d’équipage</button><button class="outline" type="button" data-crew-clear>Vider ce brouillon</button></div>
  </form>
  <details data-crew-review><summary>Relire ce qui sera copié</summary><label>Plan à partager <textarea data-crew-output readonly rows="8"></textarea></label></details>
  <p data-crew-storage>Sur cet appareil uniquement. Rien n’est placé dans un lien ni envoyé par le site.</p><p data-crew-status role="status" aria-live="polite"></p>
  </div></details>`;
- const q=x=>root.querySelector(x), role=[...root.querySelectorAll("[data-crew-role]")],place=q("[data-crew-place]"),time=q("[data-crew-time]"),gear=q("[data-crew-gear]"),output=q("[data-crew-output]"),status=q("[data-crew-status]");
+ const q=x=>root.querySelector(x), role=[...root.querySelectorAll("[data-crew-role]")],place=q("[data-crew-place]"),time=q("[data-crew-time]"),gear=q("[data-crew-gear]"),output=q("[data-crew-output]"),status=q("[data-crew-status]"),callsigns=q("[data-crew-callsigns]");
  let version=0;
  const showReadiness=d=>{
   const r=crewPlanReadiness(ship,d), field=q("[data-crew-readiness]");
   const message=r.missing.length?"Brouillon : "+r.filled+"/"+r.total+" champs renseignés. À compléter : "+r.missing.join(", ")+".":"Brouillon : 6/6 champs renseignés. Relisez le plan avant de le partager.";
   if(field.textContent!==message)field.textContent=message;
  };
- const paint=(d=crewPlanDraft(ship,session[ship]))=>{place.value=d.place;time.value=d.time;gear.value=d.gear;role.forEach((v,i)=>{v.value=d.assigned[i];});output.value=crewPlanBrief(ship,d);showReadiness(d);};
+ const updateOutput=d=>{output.value=crewPlanBrief(ship,d,{includeCallsigns:callsigns.checked});};
+ const paint=(d=crewPlanDraft(ship,session[ship]))=>{place.value=d.place;time.value=d.time;gear.value=d.gear;role.forEach((v,i)=>{v.value=d.assigned[i];});updateOutput(d);showReadiness(d);};
  const fallback=()=>{q("[data-crew-storage]").textContent="Le navigateur ne permet pas l’enregistrement local. Le brouillon reste en mémoire pendant cette visite.";};
  if(!storage)fallback();
  const save=()=>{
   version++;status.textContent="";
   const d=crewPlanDraft(ship,{place:place.value,time:time.value,gear:gear.value,assigned:role.map(v=>v.value)});
-  session[ship]=d;output.value=crewPlanBrief(ship,d);showReadiness(d);
+  session[ship]=d;updateOutput(d);showReadiness(d);
   try{if(!storage)throw Error("unavailable");storage.setItem(CREW_PLAN_KEY,JSON.stringify(session));}catch{fallback();}
  };
  paint();
  q("form").addEventListener("submit",e=>e.preventDefault());
- q("form").addEventListener("input",save);
+ q("form").addEventListener("input",e=>{
+  if(e.target!==callsigns){save();return;}
+  version++;status.textContent="";updateOutput(session[ship]);
+ });
  q("[data-crew-example]").addEventListener("click",()=>{[place,time,gear].forEach((el,i)=>{if(!el.value.trim())el.value=ex[i];});save();status.textContent="Exemple repris dans les champs vides. Adaptez-le avant de le partager.";});
- q("[data-crew-clear]").addEventListener("click",()=>{if(!window.confirm("Vider ce brouillon d’équipage ?"))return;paint(crewPlanDraft(ship));save();status.textContent="Brouillon vidé.";place.focus();});
+ q("[data-crew-clear]").addEventListener("click",()=>{if(!window.confirm("Vider ce brouillon d’équipage ?"))return;callsigns.checked=false;paint(crewPlanDraft(ship));save();status.textContent="Brouillon vidé.";place.focus();});
  q("[data-crew-copy]").addEventListener("click",async()=>{
   const attempt=++version,live=()=>attempt===version&&root.isConnected&&root.dataset.crewPlanShip===ship;
-  try{await clipboard().writeText(output.value);if(live())status.textContent="Plan copié. Il n’a été envoyé à personne.";}
+  try{await clipboard().writeText(output.value);if(live())status.textContent=callsigns.checked?"Plan copié avec les indicatifs. Rien n’a été envoyé.":"Plan copié sans les indicatifs. Rien n’a été envoyé.";}
   catch{if(live()){q("[data-crew-review]").open=true;output.focus();output.select();status.textContent="Copie automatique indisponible. Le plan est sélectionné : copiez-le manuellement.";}}
  });
 }
