@@ -138,3 +138,8 @@ body .nav-console{display:none}
 @media(max-width:560px){
  body .portal-tabs a{font-family:var(--heading);font-size:clamp(.61rem,2.52vw,.68rem);overflow-wrap:normal;padding-inline:.1rem}
 }
+@media(max-width:360px){
+ body .portal-tabs.legacy-context{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body .portal-tabs.legacy-context a{grid-column:span 2;font-size:.73rem}
+ body .portal-tabs.legacy-context a:nth-child(n+4){grid-column:span 3}
+}

@@ -5,7 +5,7 @@
 .preflight-deck{background:#0b1722;border:1px solid #416477;box-shadow:0 12px 40px #0005}
 .preflight-header{display:flex;justify-content:space-between;align-items:end;gap:1.25rem;padding:clamp(.9rem,3vw,2rem);border-bottom:1px solid #2c4c5d;background:linear-gradient(135deg,#102c3b,#0b1722 78%)}
 .preflight-kicker{font:650 .7rem/1.35 var(--mono,monospace);letter-spacing:.14em;color:var(--brief-accent);margin:0 0 .45rem}
-.preflight h2{margin:0;font-size:clamp(1.95rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.05em;max-width:13ch}
+.preflight #preflight-heading{margin:0;font-size:clamp(1.95rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.05em;max-width:13ch}
 .preflight-header>p{margin:0;color:#c5d7df;max-width:38ch;line-height:1.55}
 .preflight-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:.7rem clamp(.75rem,2.4vw,1.3rem);background:#09141e}
 .preflight-tabs button{min-height:48px;background:#102332;color:#d9e8ed;border:1px solid #426575;font-weight:650;cursor:pointer;line-height:1.15;padding:.38rem .2rem;overflow-wrap:anywhere}
