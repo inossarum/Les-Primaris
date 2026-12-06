@@ -100,3 +100,6 @@ body[data-route="accueil"] .primaris-guide-dock{width:100%;max-width:var(--publi
 .primaris-guide-dock .primaris-guide [data-guide-panel]{position:static;max-height:none;overflow:visible}
 .primaris-guide-dock .primaris-guide summary{justify-content:space-between}
 @media(max-width:720px){.primaris-guide-dock .primaris-guide,.primaris-guide-dock .primaris-guide:not([open]){width:100%}}
+.zone-nav-group{display:grid;gap:.22rem}
+.zone-nav-group+.zone-nav-group{border-top:1px solid #405669;padding-top:.7rem;margin-top:.65rem}
+.zone-nav-group>p{margin:.4rem .8rem .26rem;line-height:1.35;color:#bad2de;font-size:.74rem;letter-spacing:.085em;text-transform:uppercase}
