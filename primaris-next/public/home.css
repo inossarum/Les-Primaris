@@ -52,3 +52,37 @@ body[data-route="accueil"] .shell{display:block;max-width:none}body[data-route="
  .career-job p{overflow-wrap:anywhere}
  .career-job button{margin-left:auto;min-height:44px}
 }
+
+/* Accueil cinématique : le visuel porte la page, les rubriques vivent dans leur espace. */
+body[data-route="accueil"] .public-hero.home-landing {
+ min-height:clamp(30rem,75svh,51rem);
+}
+body[data-route="accueil"] .home-landing.public-hero::after {display:none}
+body[data-route="accueil"] .public-hero.home-landing .hero-content {
+ display:flex;align-items:center;padding-block:clamp(3rem,8vw,7.5rem);
+}
+body[data-route="accueil"] .home-landing .hero-brief {max-width:37rem}
+body[data-route="accueil"] .home-landing .hero-brief h1 {
+ font:760 clamp(3.2rem,7.3vw,7.4rem)/.97 var(--heading);
+ letter-spacing:-.066em;text-transform:none;text-wrap:balance;margin:.55rem 0 1rem;
+}
+body[data-route="accueil"] .home-landing .home-signature {
+ margin:0;color:var(--accent);font:650 clamp(.67rem,1.3vw,.83rem)/1.4 var(--mono);
+ letter-spacing:.11em;text-transform:uppercase;
+}
+body[data-route="accueil"] .home-landing .hero-description {
+ color:var(--text);font-size:clamp(1rem,2.1vw,1.35rem);
+}
+body[data-route="accueil"] .home-landing .hero-caption {justify-content:flex-end}
+body[data-route="accueil"] .deck-tools {display:flex;justify-content:flex-end;padding-block:.4rem;border:0}
+body[data-route="accueil"] .deck-tools .notice {font-size:0;background:transparent}
+body[data-route="accueil"] .deck-tools .notice>span,
+body[data-route="accueil"] .deck-tools [data-traffic-3d-toggle],
+body[data-route="accueil"] .deck-tools .primaris-guide-dock {display:none}
+body[data-route="accueil"] .deck-tools [data-traffic-toggle] {min-height:44px;font-size:.73rem}
+@media(max-width:560px){
+ body[data-route="accueil"] .public-hero.home-landing {min-height:clamp(26rem,66svh,36rem)}
+ body[data-route="accueil"] .home-landing .hero-brief h1 {font-size:clamp(3rem,12.4vw,4.2rem)}
+ body[data-route="accueil"] .public-hero.home-landing .hero-content {padding-block:3rem}
+}
+body[data-route="accueil"] .home-landing:not(:has(.station-backdrop[data-station-state="ready"])) .station-credit {display:none}
