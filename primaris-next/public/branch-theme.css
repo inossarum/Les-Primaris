@@ -1,0 +1,74 @@
+/* Branch identity. Colours follow the existing Civil / Exercitus route state.
+   The original emblems and ship artwork are never altered. */
+body, .branch-card.branch-civil {
+  --bg:#0e0b0f; --panel:#1a121e; --panel2:#26182c; --line:#624866;
+  --text:#faf2e8; --muted:#c8b9c9; --accent:#f0cb82; --gold:var(--accent);
+  --branch-ink:#241708; --branch-metal:#ffe1a0; --branch-rgb:100 44 108;
+  --branch-nav:#151018; --branch-active:#34203a; --branch-deep:#0e0b0f;
+  --branch-edge:#946c90; --branch-glow:#40254a; --branch-scrim:#160e1b;
+}
+body[data-branch="exercitus"], .branch-card.branch-military {
+  --bg:#09131e; --panel:#142333; --panel2:#20354b; --line:#4f6880;
+  --text:#edf5ff; --muted:#bfcedf; --accent:#c2d5ea; --gold:var(--accent);
+  --branch-ink:#0c1a29; --branch-metal:#e9f2ff; --branch-rgb:43 91 141;
+  --branch-nav:#101c29; --branch-active:#243a53; --branch-deep:#09131e;
+  --branch-edge:#718aa5; --branch-glow:#253e58; --branch-scrim:#0d1926;
+}
+body {background:radial-gradient(ellipse at 82% 0,rgb(var(--branch-rgb)/.18),transparent 46rem),var(--bg)}
+body .topbar {
+  background:linear-gradient(110deg,var(--branch-nav),var(--branch-active) 60%,var(--branch-nav));
+  border-bottom-color:var(--branch-edge);
+}
+body .brand .brand-logo--exercitus,
+body[data-branch="exercitus"] .brand .brand-logo--civil {display:none}
+body[data-branch="exercitus"] .brand .brand-logo--exercitus {display:block}
+body .legacy-nav,body .portal-tabs,body .legacy-switch {
+  background:var(--branch-nav); border-color:var(--line);
+}
+body .portal-tabs a,body .legacy-switch a {color:var(--muted)}
+body .portal-tabs a:hover,body .legacy-switch a:hover {background:var(--panel2);color:var(--text)}
+body .portal-tabs a[aria-current="page"],body .legacy-switch a[aria-current="true"] {
+  color:var(--accent);border-color:var(--accent);background:var(--branch-active);
+}
+body .portal-tabs a:focus-visible,body .legacy-switch a:focus-visible,
+body .recruit-primary:focus-visible,body .crew-work :focus-visible {outline-color:var(--accent)}
+body .sidebar nav a:hover,body .sidebar nav a[aria-current] {
+  background:var(--panel2);color:var(--text);border-color:var(--line);
+}
+body .card:hover,body .recruit-role:hover {border-color:var(--branch-edge)}
+body .public-hero .hero-shade {
+  background:linear-gradient(90deg,var(--branch-deep) 0%,color-mix(in srgb,var(--branch-scrim) 89%,transparent) 32%,color-mix(in srgb,var(--branch-active) 33%,transparent) 72%,transparent),
+             linear-gradient(0deg,var(--bg) 2%,transparent 42%);
+}
+body .public-hero .hero-lead em,body .hero-period {color:var(--accent)}
+body :is(.primary,.recruit-primary):is(:link,:visited),body button.primary {
+  background:var(--accent);color:var(--branch-ink);border-color:var(--accent);
+}
+body :is(.primary,.recruit-primary):is(:hover,:focus-visible) {
+  background:var(--branch-metal);color:var(--branch-ink);border-color:var(--branch-metal);
+}
+body .public-hero .outline,body .branch-card .outline,body .public-join .outline {
+  background:var(--branch-nav);color:var(--text);border-color:var(--branch-edge);
+}
+body .branch-card {border-color:var(--branch-edge)}
+body .branch-overlay {
+  background:linear-gradient(0deg,var(--branch-deep) 1%,color-mix(in srgb,var(--branch-scrim) 90%,transparent) 42%,color-mix(in srgb,var(--branch-glow) 27%,transparent) 100%);
+}
+body .branch-card .public-kicker {color:var(--accent)}
+body .department-emblem {background:radial-gradient(ellipse at center,var(--branch-glow),var(--panel) 70%)}
+body .crew-path,body .recruit-guide-panel,body .recruit-role,body .preflight-deck,body .crew-work {
+  background:linear-gradient(135deg,var(--panel2),var(--panel) 62%);border-color:var(--line);
+}
+body .crew-path strong,body .recruit-guide-choices label:has(input:checked) {color:var(--accent)}
+body .recruit-guide-choices label:has(input:checked),body .preflight-tabs button[aria-pressed="true"] {
+  border-color:var(--accent);background:var(--branch-active);color:var(--text);
+}
+body .crew-work input[data-crew-callsigns],body .recruit-guide-choices input[type="radio"] {accent-color:var(--accent)}
+body .page-title[data-scene] {
+  --scene-accent:var(--accent);
+  background:linear-gradient(105deg,var(--panel2),var(--panel) 66%,var(--branch-nav));
+}
+body .page-title-links a,body .primaris-guide summary,body .primaris-guide [data-guide-panel] {
+  background:var(--panel2);color:var(--text);border-color:var(--branch-edge);
+}
+body .primaris-guide summary::after {color:var(--accent)}
