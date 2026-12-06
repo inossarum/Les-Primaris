@@ -1,18 +1,27 @@
 /* Branch identity. Colours follow the existing Civil / Exercitus route state.
    The original emblems and ship artwork are never altered. */
 body, .branch-card.branch-civil {
-  --bg:#0e0b0f; --panel:#1a121e; --panel2:#26182c; --line:#624866;
-  --text:#faf2e8; --muted:#c8b9c9; --accent:#f0cb82; --gold:var(--accent);
-  --branch-ink:#241708; --branch-metal:#ffe1a0; --branch-rgb:100 44 108;
-  --branch-nav:#151018; --branch-active:#34203a; --branch-deep:#0e0b0f;
-  --branch-edge:#946c90; --branch-glow:#40254a; --branch-scrim:#160e1b;
+  --bg:#10090b; --panel:#211015; --panel2:#38151e; --line:#77414c;
+  --text:#faf2e8; --muted:#d6bdc2; --accent:#f0cb82; --gold:var(--accent);
+  --branch-ink:#241708; --branch-metal:#ffe1a0; --branch-rgb:122 24 48;
+  --branch-nav:#1b0e12; --branch-active:#421823; --branch-deep:#10090b;
+  --branch-edge:#a86773; --branch-glow:#51212a; --branch-scrim:#1e0e14;
 }
-body[data-branch="exercitus"], .branch-card.branch-military {
+body[data-branch="exercitus"], .branch-card.branch-military,
+.division-card[data-division-style="aerospatiale"] {
   --bg:#09131e; --panel:#142333; --panel2:#20354b; --line:#4f6880;
   --text:#edf5ff; --muted:#bfcedf; --accent:#c2d5ea; --gold:var(--accent);
   --branch-ink:#0c1a29; --branch-metal:#e9f2ff; --branch-rgb:43 91 141;
   --branch-nav:#101c29; --branch-active:#243a53; --branch-deep:#09131e;
   --branch-edge:#718aa5; --branch-glow:#253e58; --branch-scrim:#0d1926;
+}
+body[data-branch="exercitus"][data-division="infanterie"],
+.division-card[data-division-style="infanterie"] {
+  --bg:#181910; --panel:#2b281d; --panel2:#343b27; --line:#697066;
+  --text:#f7f7ef; --muted:#d7d9c8; --accent:#e7d2a5; --gold:var(--accent);
+  --branch-ink:#241c10; --branch-metal:#faf7ec; --branch-rgb:103 109 66;
+  --branch-nav:#23261c; --branch-active:#3c432d; --branch-deep:#181910;
+  --branch-edge:#89928b; --branch-glow:#514131; --branch-scrim:#221e16;
 }
 body {background:radial-gradient(ellipse at 82% 0,rgb(var(--branch-rgb)/.18),transparent 46rem),var(--bg)}
 body .topbar {
@@ -72,3 +81,24 @@ body .page-title-links a,body .primaris-guide summary,body .primaris-guide [data
   background:var(--panel2);color:var(--text);border-color:var(--branch-edge);
 }
 body .primaris-guide summary::after {color:var(--accent)}
+
+.military-subnav {
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;
+  padding:.25rem .55rem .5rem;background:var(--branch-nav);border-top:1px solid var(--line);
+}
+.military-subnav[hidden] {display:none}
+.military-subnav a {display:grid;place-items:center;min-height:44px;padding:.3rem .66rem;border:1px solid var(--line);border-radius:3px;color:var(--muted);font:700 .82rem/1.3 var(--heading)}
+.military-subnav a:is(:hover,[aria-current="true"]) {color:var(--accent);border-color:var(--accent);background:var(--branch-active)}
+.military-subnav a:focus-visible {outline-color:var(--branch-metal)}
+.division-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:var(--gap);margin:0 0 1.2rem}
+.division-card,.division-banner {background:linear-gradient(125deg,var(--panel2),var(--panel) 64%,var(--branch-glow));color:var(--text);border:1px solid var(--branch-edge);border-radius:var(--radius)}
+.division-card .card-body {padding-block-start:.42rem}
+.division-card h2 {margin:.3rem 0;font-size:clamp(1.45rem,3vw,2rem)}
+.division-card p {margin-block:.45rem 1rem}
+.division-card .eyebrow,.division-banner .eyebrow {color:var(--accent)}
+.division-emblem {padding:1.15rem 1.15rem .24rem}
+.division-emblem img {width:72px;height:72px;object-fit:contain;display:block}
+.division-banner {display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;padding:1rem;margin:0 0 1.25rem}
+.division-banner .division-emblem {padding:0}
+.division-banner strong {display:block;margin:.2rem 0 .45rem;font-size:1.16rem}
+.division-banner .actions,.military-shared {display:flex;flex-wrap:wrap;gap:.5rem}

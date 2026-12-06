@@ -1,7 +1,7 @@
 import {crewDraft} from "./preflight.mjs";
 import {navigationFor,routeZone} from "./site-zones.mjs";
 import {memberSurface} from "./member-surfaces.mjs";
-import {legacyBranch,legacyLinks,legacyTarget,scopeLegacyLinks} from "./legacy-navigation.mjs";
+import {legacyBranch,legacyLinks,legacyTarget,militaryDivision,scopeLegacyLinks} from "./legacy-navigation.mjs";
 import {linkedRecruitmentChoice,recruitmentRouteLinks} from "./recruitment-guide.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
@@ -99,14 +99,35 @@ function appendCrewPath(){
  const header=view.querySelector(".page-title");if(!header)return;
  header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="${e(applicationHref)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
 }
+const divisions=Object.freeze({
+ infanterie:{label:"Infanterie",dept:"infantryDepartment",desc:"Découvrez les métiers de l’infanterie de marine, la préparation des sorties au sol et le travail en équipe."},
+ aerospatiale:{label:"Aérospatiale",dept:"aerospatialDepartment",desc:"Découvrez les métiers à bord, du pilotage à la coordination de l’équipage, ainsi que les vaisseaux de la flotte."}
+});
+const divisionLinks=[["","Exercitus"],...Object.entries(divisions).map(([id,d])=>[id,d.label])];
+const divisionHome=id=>"exercitus"+(id?"?division="+id:"");
+const departmentLink=(id,d)=>"carrieres?secteur=Militaire&departement="+d.dept;
+const divisionMark=d=>'<div class="division-emblem"><img src="./brand/'+d.dept+'.webp" width="72" height="72" alt=""></div>';
+function militaryLanding(id){
+ if(!id)return title("EXERCITUS","L’Exercitus Primaris","Deux subdivisions. Choisissez où vous voulez embarquer.")+
+  '<div class="division-grid">'+Object.entries(divisions).map(([key,d])=>'<article class="card division-card" data-division-style="'+key+'">'+divisionMark(d)+'<div class="card-body"><div class="eyebrow">EXERCITUS / SUBDIVISION</div><h2>'+e(d.label)+'</h2><p>'+e(d.desc)+'</p>'+link(divisionHome(key),"Entrer dans l’"+(key==="infanterie"?"Infanterie":"Aérospatiale"),"primary")+'</div></article>').join("")+'</div>'+
+  '<div class="actions military-shared">'+link("menu-militaire","Menu militaire commun")+link("tableau-militaire","Tableau de l’Exercitus")+link("accueil","Revenir à l’accueil civil")+'</div>';
+ const d=divisions[id];
+ const branchCard=id==="aerospatiale"?{name:"Flotte de l’Exercitus",category:"VAISSEAUX",description:"Consultez les fiches du catalogue de la flotte.",actions:link("flottes?branche=exercitus&division="+id,"Voir la flotte")}:
+  {name:"Préparer une sortie",category:"BRIEFING",description:"Répartissez les postes et préparez un plan local avec votre équipe.",actions:link("briefing?branche=exercitus&division="+id,"Ouvrir le briefing")};
+ return title("EXERCITUS / SUBDIVISION",d.label,d.desc)+
+  '<div class="division-banner">'+divisionMark(d)+'<div><div class="eyebrow">EXERCITUS</div><strong>Votre parcours '+e(d.label)+'</strong><div class="actions">'+link(departmentLink(id,d),"Découvrir les métiers","primary")+link("exercitus","Voir les deux subdivisions")+'</div></div></div>'+
+  cards([branchCard,{name:"Tableau de l’Exercitus",category:"COMMUN AUX DEUX SUBDIVISIONS",description:"Les annonces et les opérations restent communes. Les accès membres ne changent pas.",actions:link("tableau-militaire?division="+id,"Ouvrir le tableau")}].map(card).join(""));
+}
 function finishRouteChrome(){
  appendCrewPath();
- const branch=legacyBranch(current,location.hash);document.body.dataset.branch=branch;
- scopeLegacyLinks(view,branch);scopeLegacyLinks(nav,branch);
+ const branch=legacyBranch(current,location.hash),division=militaryDivision(current,location.hash);document.body.dataset.branch=branch;document.body.dataset.division=division;
+ scopeLegacyLinks(view,branch,division);scopeLegacyLinks(nav,branch,division);
+ const subdiv=document.querySelector(".military-subnav");
+ if(subdiv){subdiv.hidden=branch!=="exercitus";if(!subdiv.hidden)subdiv.innerHTML=divisionLinks.map(([id,label])=>`<a href="#/${divisionHome(id)}" ${id===division?'aria-current="true"':""}>${label}</a>`).join("");}
  for(const a of document.querySelectorAll("[data-legacy-branch]"))a.dataset.legacyBranch===branch?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");
  const selected=current==="exercitus"||current==="accueil"?"home":current==="menu-militaire"||current==="carrieres"?"menu":current==="encyclopedie"?"atlas":current==="contact"?"contact":routeZone(current)!=="public"?"account":null;
  const bar=document.querySelector(".legacy-context");
- if(bar)bar.innerHTML=legacyLinks(branch).map(([id,path,label])=>`<a href="${path}" ${id===selected?'aria-current="page"':""}>${label}</a>`).join("");
+ if(bar)bar.innerHTML=legacyLinks(branch,division).map(([id,path,label])=>`<a href="${path}" ${id===selected?'aria-current="page"':""}>${label}</a>`).join("");
  document.title=current==="accueil"?"Les Primaris | Trouvez votre équipage dans Star Citizen":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");
  sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");
 }
@@ -128,11 +149,7 @@ if(needShips||needCareers){const hash=location.hash;view.innerHTML=(current==="h
 const surface=memberSurface(current,location.hash);
 if(current==="accueil"){view.innerHTML=dashboard();}
 else if(current==="briefing"){view.innerHTML=tabMarkup("briefing");}
-else if(current==="exercitus"){view.innerHTML=title("EXERCITUS","L’Exercitus Primaris","L’autre branche des Primaris. Découvrez son organisation, les fonctions d’équipage et ses parcours de formation.")+cards([
- {name:"Menu militaire",category:"EXERCITUS",description:"Départements, grades et accès aux rubriques de l’Exercitus.",actions:link("menu-militaire","Ouvrir le menu militaire","primary")},
- {name:"Flotte de l’Exercitus",category:"FLOTTE",description:"Retrouvez le catalogue et les fiches de vaisseaux.",actions:link("flottes?branche=exercitus","Voir la flotte")},
- {name:"La branche civile",category:"LES PRIMARIS",description:"Retrouvez l’accueil civil et ses départements.",actions:link("accueil","Revenir à l’accueil civil")}
- ].map(card).join(""));}
+else if(current==="exercitus"){view.innerHTML=militaryLanding(militaryDivision(current,location.hash));}
 else if(current==="menu-militaire"){
  const showRanks=new URLSearchParams((location.hash.split("?")[1]||"")).get("section")==="grades";
  view.innerHTML=title("EXERCITUS","Menu militaire","La navigation de l’Exercitus reprend l’organisation du site d’origine.")+cards([
@@ -193,7 +210,7 @@ document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close
 document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||dialog.open||!sidebar.classList.contains("open"))return;ev.preventDefault();sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.focus();});
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();document.querySelector("#main").focus();});
 document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("img[data-ship-image]"))return;const figure=img.closest("figure");if(!figure||img.hidden)return;img.hidden=true;const fallback=document.createElement("div");fallback.className="ship-unavailable";fallback.textContent="Visuel momentanément indisponible";figure.prepend(fallback);const credit=figure.querySelector("figcaption");if(credit)credit.textContent="Source : FleetYards";},true);
-new MutationObserver(()=>scopeLegacyLinks(view,legacyBranch(current,location.hash))).observe(view,{childList:true,subtree:true});
+new MutationObserver(()=>scopeLegacyLinks(view,legacyBranch(current,location.hash),militaryDivision(current,location.hash))).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
 window.addEventListener("hashchange",()=>{openedShipRoute="";if(dialog.open)dialog.close();render();window.scrollTo(0,0);if(!dialog.open)document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 mountSpaceTraffic();
 })();

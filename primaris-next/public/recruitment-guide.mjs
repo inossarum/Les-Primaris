@@ -1,4 +1,4 @@
-import {scopeLegacyLinks} from "./legacy-navigation.mjs";
+import {militaryDivision,scopeLegacyLinks} from "./legacy-navigation.mjs";
 const paths=Object.freeze({
  exploration:Object.freeze({name:"Exploration",ship:"Carrack",duty:"Au poste de navigation, tu prépares la route avec le pilote et notes les points d’intérêt à partager au retour.",image:"Cartographier la frontière",brief:"carrack",department:"explorationDepartment",intro:"J’aimerais explorer en équipage, participer à la navigation et ramener des relevés utiles aux prochaines sorties."}),
  transport:Object.freeze({name:"Transport & commerce",ship:"Cutlass Black",duty:"Avant le départ, tu répartis le chargement avec l’équipage ; en route, tu suis la cargaison jusqu’à la livraison.",image:"Relier deux stations",brief:"cutlass",department:"tradingDepartment",intro:"J’aimerais organiser des convois, prendre ma part du chargement et livrer avec l’équipage."}),
@@ -41,10 +41,10 @@ export function resumeRecruitmentChoice(hash,storage){
  return (/^#\/recrutement(?:\?|$)/.test(String(hash))?linkedRecruitmentChoice(hash):null)
    ||rememberedRecruitmentChoice(storage,recruitmentMemoryBranch(hash))||"decouvrir";
 }
-export function recruitmentChoiceHash(branch,id){
+export function recruitmentChoiceHash(branch,id,division=""){
  const pairs=[];
  if(own(id))pairs.push("voie="+encodeURIComponent(id));
- if(branch==="exercitus")pairs.push("branche=exercitus");
+ if(branch==="exercitus"){pairs.push("branche=exercitus");if(["infanterie","aerospatiale"].includes(division))pairs.push("division="+division);}
  return "#/recrutement"+(pairs.length?"?"+pairs.join("&"):"");
 }
 function browserRecruitmentStorage(){
@@ -105,13 +105,13 @@ export function mountRecruitmentGuide(root,route=location.hash){
  const q=x=>root.querySelector(x);
  const copy=q("[data-recruit-copy]"),clear=q("[data-recruit-clear]"),status=q("[data-recruit-status]"),form=q("[data-recruit-form]");
  const output=q("#recruit-draft"),pseudo=q("#recruit-rsi-handle"),reason=q("#recruit-reason"),career=q("[data-recruit-career]"),brief=q("[data-recruit-brief]");
- const storage=browserRecruitmentStorage(),branch=recruitmentMemoryBranch(route);
+ const storage=browserRecruitmentStorage(),branch=recruitmentMemoryBranch(route),division=militaryDivision("recrutement",route);
  const forget=q("[data-recruit-forget]"),memoryStatus=q("[data-recruit-memory]");
  const replaceChoiceHash=(id)=>{
   // replaceState avoids unmounting the form on a radio change; no draft data goes into the URL.
   try{
-   if(location.hash!==recruitmentChoiceHash(branch,id)){
-    history.replaceState(history.state,"",recruitmentChoiceHash(branch,id));
+   if(location.hash!==recruitmentChoiceHash(branch,id,division)){
+    history.replaceState(history.state,"",recruitmentChoiceHash(branch,id,division));
    }
   }catch{}
  };
@@ -132,7 +132,7 @@ export function mountRecruitmentGuide(root,route=location.hash){
   q("[data-recruit-community]").href=links.community;
   brief.hidden=!links.brief;
   brief.href=links.brief?(links.brief+(branch==="exercitus"?"&branche=exercitus":"")):"#/briefing";
-  scopeLegacyLinks(root,branch);
+  scopeLegacyLinks(root,branch,division);
  };
  q(`input[value="${path}"]`).checked=true;paint();
  root.addEventListener("change",e=>{
