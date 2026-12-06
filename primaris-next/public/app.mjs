@@ -114,8 +114,9 @@ function militaryLanding(id){
  const d=divisions[id];
  const branchCard=id==="aerospatiale"?{name:"Flotte de l’Exercitus",category:"VAISSEAUX",description:"Consultez les fiches du catalogue de la flotte.",actions:link("flottes?branche=exercitus&division="+id,"Voir la flotte")}:
   {name:"Préparer une sortie",category:"BRIEFING",description:"Répartissez les postes et préparez un plan local avec votre équipe.",actions:link("briefing?branche=exercitus&division="+id,"Ouvrir le briefing")};
- return title("EXERCITUS / SUBDIVISION",d.label,d.desc)+
-  '<div class="division-banner">'+divisionMark(d)+'<div><div class="eyebrow">EXERCITUS</div><strong>Votre parcours '+e(d.label)+'</strong><div class="actions">'+link(departmentLink(id,d),"Découvrir les métiers","primary")+link("exercitus","Voir les deux subdivisions")+'</div></div></div>'+
+ const intro=title("EXERCITUS / SUBDIVISION",d.label,d.desc)+
+  '<div class="division-banner">'+divisionMark(d)+'<div><div class="eyebrow">EXERCITUS</div><strong>Votre parcours '+e(d.label)+'</strong><div class="actions">'+link(departmentLink(id,d),"Découvrir les métiers","primary")+link("exercitus","Voir les deux subdivisions")+'</div></div></div>';
+ return (id==="infanterie"?'<div class="division-intro">'+intro+'</div>':intro)+
   cards([branchCard,{name:"Tableau de l’Exercitus",category:"COMMUN AUX DEUX SUBDIVISIONS",description:"Les annonces et les opérations restent communes. Les accès membres ne changent pas.",actions:link("tableau-militaire?division="+id,"Ouvrir le tableau")}].map(card).join(""));
 }
 function finishRouteChrome(){

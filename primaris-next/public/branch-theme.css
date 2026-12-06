@@ -112,7 +112,7 @@ body[data-branch="exercitus"][data-division="infanterie"],
   --inf-sand-highlight:#edd6ac;
   --inf-steel:#929c98;
   --inf-dark:#252b22;
-  --inf-brown:#3c2b16;
+  --inf-brown:#2d2117;
 }
 body[data-branch="exercitus"][data-division="infanterie"] .page-title[data-scene] {
   --scene-accent:var(--inf-brown);
@@ -145,4 +145,39 @@ body[data-branch="exercitus"][data-division="infanterie"] .division-banner :is(.
 }
 body[data-branch="exercitus"][data-division="infanterie"] .military-subnav a[aria-current="true"] {
   background:var(--inf-sand);border-color:var(--inf-sand);color:var(--inf-dark);
+}
+
+/* Continuous material gradient: brown → olive → sand → snow; steel is the trim. */
+body[data-branch="exercitus"][data-division="infanterie"],
+.division-card[data-division-style="infanterie"] {
+  --inf-marron:#b39273;
+  --inf-kaki:#aeb591;
+  --inf-gradient:linear-gradient(151deg,var(--inf-marron) 0%,var(--inf-kaki) 27%,var(--inf-sand) 54%,var(--inf-snow) 90%);
+}
+body[data-branch="exercitus"][data-division="infanterie"] .division-intro {
+  position:relative;
+  border:1px solid var(--inf-steel);
+  border-left:5px solid var(--inf-steel);
+  border-radius:var(--radius);
+  background:var(--inf-sand) var(--inf-gradient);
+  margin:0 0 1.25rem;
+  color:var(--inf-dark);
+}
+body[data-branch="exercitus"][data-division="infanterie"] .page-title[data-scene],
+.division-card[data-division-style="infanterie"] .card-body {
+  background:var(--inf-sand) var(--inf-gradient);
+  border-bottom-color:var(--inf-steel);
+}
+body[data-branch="exercitus"][data-division="infanterie"] .division-intro :is(.page-title[data-scene],.division-banner) {
+  background:none;
+  border:0;
+  border-radius:0;
+  margin:0;
+}
+body[data-branch="exercitus"][data-division="infanterie"] .division-intro .page-title[data-scene] {
+  border-bottom:1px solid rgb(64 73 66 / 35%);
+}
+body[data-branch="exercitus"][data-division="infanterie"] .military-subnav a[aria-current="true"] {
+  background:var(--inf-sand) var(--inf-gradient);
+  border-color:var(--inf-steel);
 }
