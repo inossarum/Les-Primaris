@@ -6,7 +6,7 @@ import {createMemberService} from "./server/member-service.mjs";
 const origin="https://example.invalid";
 function local() {
  const db=new DatabaseSync(":memory:");db.exec("PRAGMA foreign_keys=ON");
- for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat","0091_private_message_removal"])
+ for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat","0091_private_message_removal","0092_comm_sync"])
   db.exec(readFileSync(new URL("./server/migrations/"+n+".sql",import.meta.url),"utf8"));
  for(const row of [["a","member","active","Aquila"],["b","member","active","Boreal"],["c","administrator","active","Commandement"],["d","candidate","pending","Candidat"],["e","member","suspended","Suspendu"]])
   db.prepare("INSERT INTO members(subject,role,status,callsign) VALUES (?,?,?,?)").run(...row);
@@ -119,4 +119,34 @@ check("Les non-lus par fil survivent à la limite du flux récent, et la lecture
  assert.equal(after.unreadByPeer.find(x=>x.peerId===b).count,1);
  assert.equal(after.unreadByPeer.find(x=>x.peerId===c).count,53);
  assert.equal(db.prepare("SELECT read_at FROM communication_messages WHERE id=?").get(mk(1)).read_at,null);
+});
+check("Les marqueurs ne relisent pas les messages et n’invalident que les canaux concernés",async(call,db)=>{
+ const root="/api/communication";
+ const b=(await call("a",root+"/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
+ const c=(await call("a",root+"/contacts")).body.items.find(x=>x.callsign==="Commandement").id;
+ const a=(await call("b",root+"/contacts")).body.items.find(x=>x.callsign==="Aquila").id;
+ const sync=async(user,peer)=>{const s=await call(user,root+"/sync",{peer});assert.equal(s.status,200);return s.body;};
+ const own=await sync("a",b),other=await sync("a",c),receiver=await sync("b",a),staff=await sync("c",b);
+ assert.equal(own.thread,0);
+ assert.deepEqual(await sync("a",b),own);
+ const sent=await call("a",root+"/send",{to:b,body:"test"});
+ assert.equal(sent.status,201);
+ const updated=await sync("a",b);
+ assert.deepEqual(updated,{...own,thread:1,inbox:1});
+ assert.deepEqual(await sync("a",c),{...other,inbox:1});
+ assert.deepEqual(await sync("b",a),{...receiver,thread:1,inbox:1});
+ assert.deepEqual(await sync("c",b),staff);
+ await call("b",root+"/read",{id:sent.body.id});
+ assert.deepEqual(await sync("b",a),{...receiver,thread:2,inbox:2});
+ await call("a",root+"/remove",{id:sent.body.id});
+ assert.deepEqual(await sync("a",b),{...updated,thread:3,inbox:2});
+ await call("a","/api/lounge/send",{body:"salon"});
+ assert.equal((await sync("a",null)).lounge,1);
+ assert.equal((await sync("a",null)).thread,null);
+ db.prepare("UPDATE members SET callsign=? WHERE subject=?").run("Renommé","b");
+ assert.equal((await sync("a",b)).contacts,own.contacts+1);
+ db.prepare("UPDATE members SET status=? WHERE subject=?").run("suspended","b");
+ assert.equal((await call("b",root+"/sync",{peer:a})).status,403);
+ assert.equal((await call(null,root+"/sync",{peer:a})).status,401);
+ assert.equal((await call("a",root+"/sync",{peer:b},"https://other.invalid")).status,403);
 });

@@ -26,6 +26,15 @@ export function conversationList(items,contacts,totals=[]){
  return rows.map(p=>({...p,unread:unread.get(p.id)||0,label:p.name+(duplicates.get(p.name)>1?" · "+p.id.slice(0,8):"")}));
 }
 
+const natural=x=>Number.isSafeInteger(x)&&x>=0;
+export function chatSyncPlan(mode,peer,current,version,force=false){
+ if(!version||!natural(version.contacts)||!natural(version.lounge)||!natural(version.inbox)||!(peer?natural(version.thread):version.thread===null))throw Error("response");
+ if(mode==="lounge")return {lounge:force||current.lounge!==version.lounge||current.loungeContacts!==version.contacts};
+ const contacts=force||current.contacts!==version.contacts;
+ return {contacts,inbox:force||current.inbox!==version.inbox||current.inboxContacts!==version.contacts,
+  thread:Boolean(peer&&(force||current.threadPeer!==peer||current.thread!==version.thread||current.threadContacts!==version.contacts))};
+}
+
 export function mountCrewChat(root){
  if(!root)return;
  root.innerHTML=`<header class="crew-chat-head"><div class="eyebrow">COMM-LINK / PRIMARIS</div><h2>Fréquence d’équipage</h2><p>Un salon pour les membres actifs et des conversations visibles seulement par leurs interlocuteurs. Pas de chiffrement de bout en bout.</p></header>
@@ -43,6 +52,7 @@ export function mountCrewChat(root){
  let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
  let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
  let recent=[],older=[],nextOlder=null,threadReady=false,removalRevision=null,readThrough=null;
+ let currentVersions={};
  const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;removalRevision=null;readThrough=null;};
  const privateRows=()=>[...new Map([...older,...recent].map(x=>[x.id,x])).values()].sort((a,b)=>a.createdAt-b.createdAt||(a.id<b.id?-1:a.id>b.id?1:0));
  const currentRows=()=>mode==="dm"?privateRows():lobby?.items||[];
@@ -66,7 +76,7 @@ export function mountCrewChat(root){
  const allowedPeer=()=>contacts.some(p=>p.id===peer);
  const node=(name,value)=>{const a=document.createElement(name);a.textContent=value;return a;};
  const notice=(v)=>{if(status.textContent!==v)status.textContent=v;};
- const clearLive=()=>{lobby=null;inbox=null;contacts=[];clearThread();q("[data-staff]").replaceChildren();staffMounted=false;stamp="";};
+ const clearLive=()=>{lobby=null;inbox=null;contacts=[];clearThread();currentVersions={};q("[data-staff]").replaceChildren();staffMounted=false;stamp="";};
  function syncInput(){input.value=drafts.get(draftKey())||"";}
  input.addEventListener("input",()=>drafts.set(draftKey(),input.value));
  function render(force=false){
@@ -125,21 +135,29 @@ export function mountCrewChat(root){
   if(nearBottom||force)thread.scrollTop=thread.scrollHeight;else thread.scrollTop=priorTop;
   if(focusId){const replacement=[...thread.querySelectorAll("[data-entry]")].find(x=>x.dataset.entry===focusId);if(replacement)replacement.focus({preventScroll:true});else thread.focus({preventScroll:true});}
  }
- async function refresh({quiet=false}={}){
+ async function refresh({quiet=false,force=false}={}){
   if(!root.isConnected||pending)return;
   const mine=++requestNumber, requested=mode, who=peer;pending=true;render();
   if(!quiet)notice("Lecture du canal…");
   try{
-   if(requested==="lounge"){
+   const choice=requested==="dm"&&who?who:null;
+   const version=await communicationRequest("/sync",{peer:choice});
+   const changes=chatSyncPlan(requested,choice,currentVersions,version,force||!activeData());
+   if(requested==="lounge"&&changes.lounge){
     const r=await loungeRequest();if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(loungeEntry))throw Error("response");
-    if(mine===requestNumber)lobby=r;
-   }else{
-    const c=await Promise.all([communicationRequest(),communicationRequest("/contacts")]),[r,people]=c;
-    if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!Number.isSafeInteger(r.unread)||r.unread<0||!Array.isArray(r.unreadByPeer)||r.unreadByPeer.length>100||!r.unreadByPeer.every(x=>x&&idOk(x.peerId)&&Number.isSafeInteger(x.count)&&x.count>0&&x.count<=r.unread)||!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact))throw Error("response");
-    if(mine===requestNumber){inbox=r;contacts=people.items;}
-    if(who&&mine===requestNumber&&root.isConnected){
-     const latest=await readThread(who);
-     if(mine===requestNumber&&root.isConnected&&peer===who)applyLatest(latest);
+    if(mine===requestNumber){lobby=r;currentVersions={...currentVersions,lounge:version.lounge,loungeContacts:version.contacts};}
+   }else if(requested==="dm"){
+    const [r,people,latest]=await Promise.all([
+     changes.inbox?communicationRequest():null,
+     changes.contacts?communicationRequest("/contacts"):null,
+     changes.thread?readThread(who):null
+    ]);
+    if(r&&(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!natural(r.unread)||!Array.isArray(r.unreadByPeer)||r.unreadByPeer.length>100||!r.unreadByPeer.every(x=>x&&idOk(x.peerId)&&Number.isSafeInteger(x.count)&&x.count>0&&x.count<=r.unread)))throw Error("response");
+    if(people&&(!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact)))throw Error("response");
+    if(mine===requestNumber&&root.isConnected){
+     if(r){inbox=r;currentVersions.inbox=version.inbox;currentVersions.inboxContacts=version.contacts;}
+     if(people){contacts=people.items;currentVersions.contacts=version.contacts;}
+     if(latest&&peer===who){applyLatest(latest);currentVersions.thread=version.thread;currentVersions.threadContacts=version.contacts;currentVersions.threadPeer=who;}
     }
    }
    if(mine!==requestNumber||!root.isConnected)return;
@@ -209,7 +227,7 @@ export function mountCrewChat(root){
   if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
   if(b.hasAttribute("data-read-thread")){const through=readThrough;if(mode==="dm"&&through&&idOk(peer))void mutate("thread/read",{peer,through});return;}
   if(b.hasAttribute("data-older")){void loadPrevious();return;}
-  if(b.hasAttribute("data-load")){open=true;void refresh();return;}
+  if(b.hasAttribute("data-load")){open=true;void refresh({force:true});return;}
   if(b.dataset.entry&&idOk(b.dataset.entry)){
    const a=b.dataset.action,entry=currentRows().find(x=>x.id===b.dataset.entry);
    if(entry&&mode==="dm"&&entry.peerId===peer){
@@ -221,7 +239,7 @@ export function mountCrewChat(root){
  });
  field.addEventListener("change",()=>{
   if(pending)return;
-  peer=idOk(field.value)?field.value:"";clearThread();syncInput();render(true);
+  peer=idOk(field.value)?field.value:"";clearThread();currentVersions.threadPeer=null;syncInput();render(true);
   if(peer)void refresh().then(()=>{if(root.isConnected&&document.activeElement===document.body)field.focus({preventScroll:true});});
  });
  form.addEventListener("submit",ev=>{

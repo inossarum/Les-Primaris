@@ -27,3 +27,11 @@ PRIMARIS_QA_TOOLS=/chemin/de/recette node tests/comm-link-restore-synthetic.mjs
 ```
 
 [Tarifs D1](https://developers.cloudflare.com/d1/platform/pricing/) · [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/). Ce chantier ne change ni les accès, ni la production de Primaris, ni l’état du vocal.
+
+## Après ajout de marqueurs de mise à jour
+
+Même instance Workerd et même historique synthétique (10 000 MP). Une relève sans changement : **1 requête HTTP, 2 instructions SQL, 6 lignes lues, 0 écrite**. Boîte, contacts, conversation et salon ne sont rechargés qu’en cas de changement, ou d’actualisation volontaire. Un retrait invalide le fil ; la suspension est vérifiée à chaque sondage. Les marqueurs ne contiennent aucun message.
+
+Projection identique (20 membres × 2 h), chargement initial inclus : **250 340 lignes lues à vide**, contre **74 570 400** auparavant. À 5 % de relèves qui changent à la fois boîte et fil, projection **3 953 300** ; à 10 %, **7 656 260**. Ce sont des modèles de lecture, pas une consommation observée en production, et ils excluent le reste de l’usage du compte. Les écritures et lectures par action dans cette mesure sont : envoi MP 7 / 7, envoi salon 5 / 7, retrait MP 4 / 4, marquage d’un MP 3 / 4 (écritures / lectures). Ne pas ouvrir avant validation du forfait, de la marge et des profils réels de charge.
+
+Le moteur D1 compte aussi les écritures des déclencheurs : la confirmation utilise les lignes retournées par la mutation, pas le compteur global de changements. Tests Workerd sur invitation, inscription, profil, changement de rôle et révocation, en plus de la messagerie. Recette de restauration avec [rejeu local des reçus](RESTORE-RUNBOOK.md), sans journal distant ni réouverture.

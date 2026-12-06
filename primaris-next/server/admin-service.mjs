@@ -30,9 +30,9 @@ export async function administerMembers(db,actor,method,b){
  // Both statements have exactly the same authorization and revision predicate and execute in one D1 transaction.
  const results=await db.batch([
   db.prepare("INSERT INTO membership_audit(actor_subject,target_subject,action) SELECT ?,subject,? FROM members WHERE "+guard).bind(id,audit,...where),
-  db.prepare("UPDATE members SET role=?,status=?,assigned_department=?,rank_id=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE "+guard).bind(b.role,b.status,b.assignedDepartment,b.rankId,...where)
+  db.prepare("UPDATE members SET role=?,status=?,assigned_department=?,rank_id=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE "+guard+" RETURNING revision").bind(b.role,b.status,b.assignedDepartment,b.rankId,...where)
  ]);
- const counts=results.map(x=>x.meta?.changes);
+ const counts=[results[0]?.meta?.changes,results[1]?.results?.length];
  if(counts[0]===0&&counts[1]===0)return reply(409,{error:"conflict_or_membership_changed"});
  if(counts[0]!==1||counts[1]!==1)return reply(503,{error:"transaction_unconfirmed"});
  return reply(200,{revision:b.revision+1});

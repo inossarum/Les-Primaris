@@ -27,13 +27,21 @@ try{
   const proxy={prepare(q){return {bind(...args){const stmt=db.prepare(q).bind(...args);return {first:run("first",stmt),all:run("all",stmt),run:run("run",stmt)};}};}};
   const origin="https://primaris-test.invalid",service=createMemberService({db:proxy,origin,verifyIdentity:async()=>({subject:goal})});
   const r=await service({path,body,origin,method:body?"PUT":"GET"});
-  assert.equal(r.status,200,JSON.stringify(r.body));
+  assert.ok([200,201].includes(r.status),JSON.stringify(r.body));
   totals.push({path,statements:log.length,rows_read:log.reduce((a,b)=>a+b.rows_read,0),rows_written:log.reduce((a,b)=>a+b.rows_written,0),items:r.body.items?.length});
  };
  await measure("/api/communication");
  await measure("/api/communication/contacts");
  await measure("/api/communication/thread",{peer,before:null});
- const all=totals.reduce((a,b)=>a+b.rows_read,0);
- const noContacts=totals.filter(x=>!x.path.endsWith("contacts")).reduce((a,b)=>a+b.rows_read,0);
- console.log(JSON.stringify({fixture:{syntheticMessages:created,members:20,messagesTouchedPerMember:1000,deletedFraction:"1/13",approxUnreadFraction:"1/4"},totals,projected:{refreshCycles:20*2*180,allRows:all*20*2*180,cachedContacts5min:noContacts*20*2*180+totals.find(x=>x.path.endsWith("contacts")).rows_read*20*2*12}},null,2));
+ const baseline=[...totals],all=baseline.reduce((a,b)=>a+b.rows_read,0);
+ await measure("/api/communication/sync",{peer});
+ const quiet=totals.at(-1),cycles=20*2*180,starts=20;
+ await measure("/api/communication/send",{to:peer,body:"test après mesure"});
+ await measure("/api/lounge/send",{body:"test de mesure"});
+ const newest=await sql("SELECT id FROM communication_messages WHERE sender=? AND recipient=? ORDER BY rowid DESC LIMIT 1",goal,target).first();
+ await measure("/api/communication/remove",{id:newest.id});
+ const read=await sql("SELECT id FROM communication_messages WHERE recipient=? AND read_at IS NULL AND is_removed=0 ORDER BY rowid DESC LIMIT 1",goal).first();
+ await measure("/api/communication/read",{id:read.id});
+ const changed=baseline[0].rows_read+baseline[2].rows_read;
+ console.log(JSON.stringify({fixture:{syntheticMessages:created,members:20,messagesTouchedPerMember:1000,deletedFraction:"1/13",approxUnreadFraction:"1/4"},totals,projected:{refreshCycles:cycles,allRowsBefore:all*cycles,quietIncludingStartup:quiet.rows_read*cycles+all*starts,active5percent:quiet.rows_read*cycles+all*starts+changed*cycles*.05,active10percent:quiet.rows_read*cycles+all*starts+changed*cycles*.1}},null,2));
 }finally{await mf.dispose();}

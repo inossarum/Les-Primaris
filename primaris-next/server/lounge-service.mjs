@@ -15,13 +15,13 @@ export async function lounge(db,actor,path,method,payload){
  if(path===LOUNGE_PATHS[1]){
   if(!only(payload,"body")||payload.body.length>1000||!payload.body.trim())return result(400,{error:"invalid_message"});
   const id=crypto.randomUUID();
-  const r=await db.prepare("INSERT INTO lounge_chat(id,author,body,created_at) SELECT ?,?,?,? WHERE "+active+" AND (SELECT COUNT(*) FROM lounge_chat WHERE author=? AND created_at>=?)<12").bind(id,subject,payload.body.trim(),now,subject,subject,now-60).run();
-  return r.meta?.changes===1?result(201,{id}):result(429,{error:"rate_limited"});
+  const r=await db.prepare("INSERT INTO lounge_chat(id,author,body,created_at) SELECT ?,?,?,? WHERE "+active+" AND (SELECT COUNT(*) FROM lounge_chat WHERE author=? AND created_at>=?)<12 RETURNING id").bind(id,subject,payload.body.trim(),now,subject,subject,now-60).first();
+  return Boolean(r?.id)?result(201,{id}):result(429,{error:"rate_limited"});
  }
  if(path===LOUNGE_PATHS[2]){
   if(!only(payload,"id")||!/^[a-f0-9-]{36}$/.test(payload.id))return result(400,{error:"invalid_id"});
-  const r=await db.prepare("UPDATE lounge_chat SET body=NULL WHERE id=? AND body IS NOT NULL AND "+active+" AND (author=? OR EXISTS (SELECT 1 FROM members m WHERE m.subject=? AND m.status='active' AND m.role IN ('moderator','administrator')))").bind(payload.id,subject,subject,subject).run();
-  return r.meta?.changes===1?result(200,{ok:true}):result(403,{error:"remove_denied"});
+  const r=await db.prepare("UPDATE lounge_chat SET body=NULL WHERE id=? AND body IS NOT NULL AND "+active+" AND (author=? OR EXISTS (SELECT 1 FROM members m WHERE m.subject=? AND m.status='active' AND m.role IN ('moderator','administrator'))) RETURNING id").bind(payload.id,subject,subject,subject).first();
+  return Boolean(r?.id)?result(200,{ok:true}):result(403,{error:"remove_denied"});
  }
  return result(404,{error:"not_found"});
 }

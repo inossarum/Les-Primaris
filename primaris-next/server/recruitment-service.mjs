@@ -11,8 +11,8 @@ export async function recruitment(db,identity,actor,path,b){
  if(path==="/api/recruitment"){
   if(!exact(b,["code"])||typeof b.code!=="string"||! /^[a-f0-9]{64}$/.test(b.code))return reply(400,{error:"invalid_invitation"});
   const email=emailOf(identity.email);if(!email||actor)return reply(403,{error:"invitation_denied"});
-  const result=await db.prepare("UPDATE recruitment_invites SET claimed_subject=? WHERE code_hash=? AND email_hash=? AND expires_at>? AND revoked_at IS NULL AND claimed_subject IS NULL AND NOT EXISTS (SELECT 1 FROM members WHERE subject=?) AND EXISTS (SELECT 1 FROM members a WHERE a.subject=recruitment_invites.created_by AND a.role='administrator' AND a.status='active')").bind(id,await codeHash(b.code),await emailHash(b.code,email),now,id).run();
-  return result.meta?.changes===1?reply(201,{status:"pending",role:"candidate"}):reply(403,{error:"invitation_denied"});
+  const result=await db.prepare("UPDATE recruitment_invites SET claimed_subject=? WHERE code_hash=? AND email_hash=? AND expires_at>? AND revoked_at IS NULL AND claimed_subject IS NULL AND NOT EXISTS (SELECT 1 FROM members WHERE subject=?) AND EXISTS (SELECT 1 FROM members a WHERE a.subject=recruitment_invites.created_by AND a.role='administrator' AND a.status='active') RETURNING claimed_subject").bind(id,await codeHash(b.code),await emailHash(b.code,email),now,id).first();
+  return result?.claimed_subject===id?reply(201,{status:"pending",role:"candidate"}):reply(403,{error:"invitation_denied"});
  }
  if(actor?.role!=="administrator"||actor.status!=="active")return reply(403,{error:"forbidden"});
  if(path==="/api/admin/invitations"){

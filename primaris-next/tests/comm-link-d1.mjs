@@ -29,7 +29,7 @@ export async function makeFixture(){
   }
   for(const row of [["qa-a","member","active","Aquila"],["qa-b","member","active","Boréal"],["qa-c","administrator","active","Commandement"],["qa-d","candidate","pending","Candidat"],["qa-s","member","suspended","Suspendu"]])
    await db.prepare("INSERT INTO members(subject,role,status,callsign) VALUES (?,?,?,?)").bind(...row).run();
-  const call=(who,path,body,from=origin)=>createMemberService({db,origin,verifyIdentity:async()=>who?{subject:who}:null})({path,body,origin:from,method:body?"PUT":"GET"});
+  const call=(who,path,body,from=origin)=>createMemberService({db,origin,verifyIdentity:async()=>who?{subject:who,email:who+"@example.invalid"}:null})({path,body,origin:from,method:body?"PUT":"GET"});
   return {mf,db,call};
  }catch(e){await mf.dispose();throw e;}
 }
@@ -60,7 +60,17 @@ async function run(){
   assert.equal((await call("qa-s",msg)).status,403);
   assert.equal((await call(null,room)).status,401);
   assert.equal((await call(A,room+"/send",{body:"hors origine"},"https://outside.invalid")).status,403);
-  console.log("D1 local (workerd) : migrations complètes, MP, non-lus, effacement, salon, permissions et origine validés.");
+  const inv=await call(C,"/api/admin/invitations",{email:"qa-new@example.invalid"});
+  assert.equal(inv.status,201);
+  assert.equal((await call("qa-new","/api/recruitment",{code:inv.body.code})).status,201);
+  assert.equal((await call("qa-new",room)).status,403);
+  const admin={target:"qa-new",status:"active",role:"member",assignedDepartment:null,rankId:null,revision:0};
+  assert.equal((await call(C,"/api/admin/members",admin)).status,200);
+  assert.equal((await call("qa-new",room)).status,200);
+  assert.equal((await call("qa-new","/api/me",{profile:{callsign:"Indigo",rpName:"",department:"",bio:""},revision:1})).status,200);
+  assert.equal((await call(C,"/api/admin/members",{...admin,status:"suspended",revision:2})).status,200);
+  assert.equal((await call("qa-new",msg+"/sync",{peer:null})).status,403);
+  console.log("D1 local (workerd) : MP, salon, non-lus, effacement, invitation, inscription, profil et révocation validés.");
  }finally{await mf.dispose();}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await run();
