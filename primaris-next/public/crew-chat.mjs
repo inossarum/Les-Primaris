@@ -1,0 +1,168 @@
+import {communicationRequest,describeCommunicationError,mountCommunication} from "./communication-client.mjs";
+
+const idOk=x=>typeof x==="string"&&/^[a-f0-9-]{36}$/.test(x);
+const common=p=>p&&idOk(p.id)&&typeof p.body==="string"&&p.body.length<=2000&&typeof p.mine==="boolean"&&Number.isSafeInteger(p.createdAt);
+const message=p=>common(p)&&idOk(p.peerId)&&typeof p.senderName==="string"&&typeof p.recipientName==="string"&&(p.readAt===null||Number.isSafeInteger(p.readAt));
+const loungeEntry=p=>common(p)&&typeof p.authorName==="string";
+const contact=p=>p&&idOk(p.id)&&typeof p.callsign==="string"&&typeof p.rpName==="string";
+const label=p=>p?.callsign||p?.rpName||"Sans indicatif";
+
+async function loungeRequest(path="",body){
+ const r=await fetch("/api/lounge"+path,{method:body?"PUT":"GET",credentials:"same-origin",redirect:"error",cache:"no-store",headers:body?{"Content-Type":"application/json","Accept":"application/json"}:{"Accept":"application/json"},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});
+ if(!r.ok||r.headers.get("content-type")?.split(";")[0]!=="application/json")throw Error(String(r.status));
+ return await r.json();
+}
+
+export function conversationList(items,contacts){
+ const people=new Map(),unread=new Map();
+ for(const p of items){
+  if(!people.has(p.peerId))people.set(p.peerId,{id:p.peerId,name:p.mine?p.recipientName:p.senderName,active:false});
+  if(!p.mine&&p.readAt===null)unread.set(p.peerId,(unread.get(p.peerId)||0)+1);
+ }
+ for(const p of contacts) people.set(p.id,{id:p.id,name:label(p),active:true});
+ const rows=[...people.values()], duplicates=new Map();
+ for(const p of rows)duplicates.set(p.name,(duplicates.get(p.name)||0)+1);
+ return rows.map(p=>({...p,unread:unread.get(p.id)||0,label:p.name+(duplicates.get(p.name)>1?" · "+p.id.slice(0,8):"")}));
+}
+
+export function mountCrewChat(root){
+ if(!root)return;
+ root.innerHTML=`<header class="crew-chat-head"><div class="eyebrow">COMM-LINK / PRIMARIS</div><h2>Fréquence d’équipage</h2><p>Un salon pour les membres actifs et des conversations visibles seulement par leurs interlocuteurs. Pas de chiffrement de bout en bout.</p></header>
+ <div class="crew-chat-tabs" role="group" aria-label="Canal"><button type="button" class="outline" data-mode="lounge" aria-pressed="true">Salon Général</button><button type="button" class="outline" data-mode="dm" aria-pressed="false">Messages privés <span data-unread hidden></span></button></div>
+ <div class="crew-chat-workspace">
+  <div class="crew-chat-tools"><div><h3 data-title>Salon Général</h3><span data-meta>Réservé aux membres actifs</span></div><div class="actions"><button type="button" class="outline" data-load>Ouvrir le salon</button><a class="outline" href="/api/me" target="_blank" rel="noopener noreferrer">Connexion sécurisée ↗</a></div></div>
+  <div data-peer-field hidden><label for="crew-chat-peer">Conversation avec</label><select id="crew-chat-peer" data-peer><option value="">Choisir un membre</option></select></div>
+  <p data-chat-status role="status" aria-live="polite"></p>
+  <section class="crew-chat-thread" aria-label="Messages de la conversation" tabindex="0" data-thread hidden></section>
+  <form data-chat-form hidden><label for="crew-chat-draft" data-draft-label>Message au salon Général</label><textarea id="crew-chat-draft" name="body" maxlength="1000" rows="3" required></textarea><button type="submit" class="primary">Envoyer</button></form>
+  <details data-chat-staff hidden><summary>Signalements du fil communautaire</summary><section data-staff></section></details>
+ </div>`;
+ const q=(s)=>root.querySelector(s),field=q("[data-peer]"), status=q("[data-chat-status]"), thread=q("[data-thread]"),form=q("[data-chat-form]"),input=q("textarea");
+ let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
+ let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
+ const drafts=new Map();
+ const draftKey=()=>mode==="dm"?"dm:"+peer:"lounge";
+ const activeData=()=>mode==="lounge"?lobby:inbox;
+ const allowedPeer=()=>contacts.some(p=>p.id===peer);
+ const node=(name,value)=>{const a=document.createElement(name);a.textContent=value;return a;};
+ const notice=(v)=>{if(status.textContent!==v)status.textContent=v;};
+ const clearLive=()=>{lobby=null;inbox=null;contacts=[];q("[data-staff]").replaceChildren();staffMounted=false;stamp="";};
+ function syncInput(){input.value=drafts.get(draftKey())||"";}
+ input.addEventListener("input",()=>drafts.set(draftKey(),input.value));
+ function render(force=false){
+  if(!root.isConnected)return;
+  const dm=mode==="dm", data=activeData(), online=open&&!blocked&&!!data;
+  for(const button of root.querySelectorAll("[data-mode]"))button.setAttribute("aria-pressed",String(mode===button.dataset.mode));
+  q("[data-title]").textContent=dm?"Messagerie privée":"Salon Général";
+  q("[data-meta]").textContent=online?"Actualisation toutes les 20 secondes si l’onglet est visible":"Réservé aux membres actifs";
+  const load=q("[data-load]");load.textContent=open&&!blocked?"Actualiser":dm?"Ouvrir ma boîte":"Ouvrir le salon";load.disabled=pending;
+  q("[data-peer-field]").hidden=!(dm&&online);
+  const unread=q("[data-unread]");unread.textContent=inbox?.unread?String(inbox.unread)+" non lus":"";unread.hidden=!inbox?.unread;
+  const people=dm&&data?conversationList(data.items,contacts):[];
+  const options=JSON.stringify(people.map(({id,label,unread})=>[id,label,unread]));
+  if(dm&&field.dataset.options!==options){
+   field.replaceChildren(new Option("Choisir un membre",""),...people.map(p=>new Option(p.label+(p.unread?" ("+p.unread+" non lu"+(p.unread>1?"s":"")+")":""),p.id)));
+   field.dataset.options=options;
+  }
+  field.value=peer;
+  const currentPerson=people.find(p=>p.id===peer);
+  q("[data-draft-label]").textContent=dm?"Message privé à "+(currentPerson?.label||"un membre"):"Message au salon Général";
+  input.maxLength=dm?2000:1000;
+  form.hidden=!online||(dm&&!allowedPeer());
+  form.querySelector("button").disabled=pending||!!failedDraft&&failedDraft===draftKey();
+  const staff=q("[data-chat-staff]");staff.hidden=!data?.canModerate||!online;
+  if(staff.hidden)staff.open=false;
+  const rows=online?(dm?data.items.filter(x=>x.peerId===peer).slice().reverse():data.items):[];
+  const shouldShow=online&&(!dm||!!currentPerson);
+  const next=JSON.stringify([shouldShow,mode,peer,rows,data?.truncated,data?.canModerate]);
+  thread.hidden=!shouldShow;
+  if(stamp===next&&!force)return;
+  stamp=next;
+  const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<38;
+  const priorTop=thread.scrollTop, focusId=document.activeElement?.dataset?.entry;
+  const content=document.createDocumentFragment();
+  if(shouldShow&&data.truncated)content.append(node("p",dm?"Les conversations sont limitées aux 50 derniers messages de la boîte.":"50 derniers messages du salon."));
+  if(shouldShow&&!rows.length)content.append(node("p","Aucun message pour le moment."));
+  for(const p of rows){
+   const item=node("article","");item.className=p.mine?"crew-message is-mine":"crew-message";
+   const meta=node("div","");meta.className="crew-message-meta";
+   meta.append(node("strong",p.mine?"Vous":dm?p.senderName:p.authorName));
+   const date=new Date(p.createdAt*1000);meta.append(node("span",Number.isFinite(date.getTime())?date.toLocaleString("fr-FR"):""));
+   item.append(meta,node("p",p.body));
+   if((dm&&!p.mine&&p.readAt===null)||(!dm&&(p.mine||data.canModerate))){
+    const b=node("button",dm?"Marquer comme lu":"Retirer");b.type="button";b.className="outline";b.dataset.entry=p.id;b.dataset.action=dm?"read":"remove";item.append(b);
+   }
+   content.append(item);
+  }
+  thread.replaceChildren(content);
+  if(nearBottom||force)thread.scrollTop=thread.scrollHeight;else thread.scrollTop=priorTop;
+  if(focusId){const replacement=[...thread.querySelectorAll("[data-entry]")].find(x=>x.dataset.entry===focusId);if(replacement)replacement.focus({preventScroll:true});else thread.focus({preventScroll:true});}
+ }
+ async function refresh({quiet=false}={}){
+  if(!root.isConnected||pending)return;
+  const mine=++requestNumber, requested=mode;pending=true;render();
+  if(!quiet)notice("Lecture du canal…");
+  try{
+   if(requested==="lounge"){
+    const r=await loungeRequest();if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(loungeEntry))throw Error("response");
+    if(mine===requestNumber)lobby=r;
+   }else{
+    const c=await Promise.all([communicationRequest(),communicationRequest("/contacts")]),[r,people]=c;
+    if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!Number.isSafeInteger(r.unread)||r.unread<0||!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact))throw Error("response");
+    if(mine===requestNumber){inbox=r;contacts=people.items;}
+   }
+   if(mine!==requestNumber||!root.isConnected)return;
+   blocked=false;
+   if(!quiet||status.textContent.startsWith("Actualisation"))notice(outcomes[mode]||"Canal chargé.");
+   if(!quiet&&failedDraft===draftKey()){
+    failedDraft="";notice("Vérifiez la conversation avant de renvoyer le brouillon.");
+   }
+  }catch(err){
+   if(mine!==requestNumber||!root.isConnected)return;
+   if(["401","403","503"].includes(err?.message)){clearLive();blocked=true;drafts.clear();syncInput();}
+   notice((quiet?"Actualisation interrompue. ":"")+describeCommunicationError(err,"Ce canal est temporairement indisponible."));
+  }finally{if(mine===requestNumber){pending=false;render();}}
+ }
+ async function mutate(action,payload){
+  if(!root.isConnected||pending||blocked||!activeData())return;
+  const requested=mode,mine=++requestNumber,key=draftKey();
+  pending=true;render();notice("Envoi au serveur…");
+  let accepted=false;
+  try{
+   const r=await (requested==="lounge"?loungeRequest:communicationRequest)("/"+action,payload);
+   if(action==="send"?!idOk(r.id):r.ok!==true)throw Error("response");
+   accepted=true;
+   if(action==="send"){drafts.delete(key);if(key===draftKey())syncInput();}
+   outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?"Message retiré.":"Message marqué comme lu.";
+   if(root.isConnected&&mine===requestNumber)notice(outcomes[requested]);
+  }catch(err){
+   if(root.isConnected&&mine===requestNumber){
+    if(["401","403","503"].includes(err?.message)){clearLive();blocked=true;drafts.clear();syncInput();}
+    else if(action==="send"&&!/^[45][0-9]{2}$/.test(err?.message||""))failedDraft=key;
+    notice((failedDraft===key?"Envoi non confirmé. Actualisez avant de réessayer. ":"")+describeCommunicationError(err,"Destinataire indisponible ou limite d’envoi atteinte."));
+   }
+  }finally{
+   if(mine===requestNumber){pending=false;render();if(accepted)await refresh({quiet:true});}
+  }
+ }
+ root.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
+  if(b.hasAttribute("data-load")){open=true;void refresh();return;}
+  if(b.dataset.entry&&idOk(b.dataset.entry)){
+   const a=b.dataset.action,entry=activeData()?.items.find(x=>x.id===b.dataset.entry);
+   if(entry&&((mode==="dm"&&a==="read"&&!entry.mine&&entry.peerId===peer)||(mode==="lounge"&&a==="remove"&&(entry.mine||lobby.canModerate)&&window.confirm("Retirer ce message du salon ?"))))void mutate(a,{id:entry.id});
+  }
+ });
+ field.addEventListener("change",()=>{peer=idOk(field.value)?field.value:"";syncInput();render(true);});
+ form.addEventListener("submit",ev=>{
+  ev.preventDefault();const body=input.value.trim();
+  if(!body||body.length>input.maxLength||form.hidden||failedDraft===draftKey())return;
+  void mutate("send",mode==="lounge"?{body}:{to:peer,body});
+ });
+ q("[data-chat-staff]").addEventListener("toggle",e=>{
+  if(e.target.open&&!e.target.hidden&&!staffMounted){staffMounted=true;mountCommunication(q("[data-staff]"),{moderationOnly:true});}
+ });
+ timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);drafts.clear();return;}if(document.visibilityState==="visible"&&open&&!pending&&!blocked)void refresh({quiet:true});},20000);
+ render();
+}

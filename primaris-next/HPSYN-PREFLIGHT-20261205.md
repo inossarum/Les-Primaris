@@ -20,3 +20,9 @@ Reprise sur 5156732ef6ca36793187ce3b2ef21e541071d5e9. Creative Director V2 et Vi
 Deux actions : copie d’un brief texte ou du lien de scénario. Aucun envoi, aucune donnée de checklist sérialisée. Retour à la copie manuelle sélectionnée en cas de refus. Le lien ouvre le scénario au bon endroit, sans recopier l’état de l’expéditeur.
 
 Node 3/3 : liste d’identifiants, maintien de l’origine et exclusion des paramètres privés, texte sans données d’état. Chromium local à 320, 390 et 1440 px : presse-papiers autorisé, nouveau navigateur sans cases d’origine, repli manuel après refus, focus, largeur et lien ambigu. Aucun changement de production ni accès modifié.
+
+## A7 · Recrutement de bout en bout et communications
+
+Reprise sur a98d35637ce0726e003870e354fb6b35ea38694f. Freshness 8d3fd87e-43da-4b78-bafd-2d8060895e1a : technique PASS, état global UNKNOWN. Creative Director V2 et Visual Accelerator V2 exécutés : brief et plan, sans rendu par ces moteurs. Skills ui-ux, responsive-layout-engineering et visual-regression-testing appliquées.
+
+La candidature RSI, les trois briefs et leur reprise sur sept rubriques sont intégrés aux vraies routes du site. Le salon Général et les MP s’appuient sur le contrôle d’accès existant, sans données simulées présentées comme réelles. Voir [COMM-LINK.md](COMM-LINK.md) pour les tests, les limites de la préversion et les conditions du vocal.

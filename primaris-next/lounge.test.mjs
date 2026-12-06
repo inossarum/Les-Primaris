@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createMemberService} from "./server/member-service.mjs";
+const origin="https://example.invalid";
+function local() {
+ const db=new DatabaseSync(":memory:");db.exec("PRAGMA foreign_keys=ON");
+ for(const n of ["0001_members","0006_community","0007_communication","0090_lounge_chat"])
+  db.exec(readFileSync(new URL("./server/migrations/"+n+".sql",import.meta.url),"utf8"));
+ for(const row of [["a","member","active","Aquila"],["b","member","active","Boreal"],["c","administrator","active","Commandement"],["d","candidate","pending","Candidat"],["e","member","suspended","Suspendu"]])
+  db.prepare("INSERT INTO members(subject,role,status,callsign) VALUES (?,?,?,?)").run(...row);
+ const binding={prepare(sql){return {bind(...args){const s=db.prepare(sql);return {first:async()=>s.get(...args)??null,all:async()=>({results:s.all(...args)}),run:async()=>({meta:{changes:Number(s.run(...args).changes)}})}}}}};
+ const call=(who,path,body,from=origin)=>createMemberService({db:binding,origin,verifyIdentity:async()=>who?{subject:who}:null})({path,body,origin:from,method:body?"PUT":"GET"});
+ return {db,call};
+}
+const check=(name,fn)=>test(name,async()=>{const {db,call}=local();try{await fn(call,db);}finally{db.close();}});
+check("Salon commun distinct du fil communautaire et de la messagerie",async(call)=>{
+ const msg=await call("a","/api/lounge/send",{body:"  À bord  "});assert.equal(msg.status,201);
+ const read=await call("b","/api/lounge");assert.deepEqual(read.body.items.map(x=>[x.body,x.authorName,x.mine]),[["À bord","Aquila",false]]);
+ assert.equal((await call("a","/api/lounge")).body.items[0].mine,true);
+ assert.equal((await call("b","/api/community")).body.items.length,0);
+ assert.equal((await call("b","/api/communication")).body.items.length,0);
+});
+check("Candidat, membre suspendu et visiteur exclus des deux canaux",async(call)=>{
+ for(const [who,status] of [["d",403],["e",403],[null,401]]){
+  for(const path of ["/api/lounge","/api/communication"])assert.equal((await call(who,path)).status,status);
+  assert.equal((await call(who,"/api/lounge/send",{body:"non"})).status,status);
+ }
+ assert.equal((await call("a","/api/lounge/send",{body:"non"},"https://outside.invalid")).status,403);
+ assert.equal((await call("a","/api/lounge/send",{body:"",author:"b"})).status,400);
+});
+check("Un autre membre ne peut pas retirer ; un modérateur le peut",async(call,db)=>{
+ const {body:{id}}=await call("a","/api/lounge/send",{body:"test"});
+ assert.equal((await call("b","/api/lounge/remove",{id})).status,403);
+ assert.equal((await call("c","/api/lounge/remove",{id})).status,200);
+ assert.equal((await call("b","/api/lounge")).body.items.length,0);
+ assert.equal(db.prepare("SELECT body FROM lounge_chat WHERE id=?").get(id).body,null);
+});
+check("La limite d’envoi couvre aussi les messages retirés",async(call)=>{
+ for(let i=0;i<12;i++){
+  const {status,body:{id}}=await call("a","/api/lounge/send",{body:"texte "+i});
+  assert.equal(status,201);assert.equal((await call("a","/api/lounge/remove",{id})).status,200);
+ }
+ assert.equal((await call("a","/api/lounge/send",{body:"limite"})).status,429);
+});
+check("Les conversations privées utilisent des identifiants opaques, sans accès administrateur",async(call)=>{
+ const peers=await call("a","/api/communication/contacts");
+ const target=peers.body.items.find(x=>x.callsign==="Boreal");
+ const sent=await call("a","/api/communication/send",{to:target.id,body:"pour toi"});assert.equal(sent.status,201);
+ const after=await call("a","/api/communication");const recipient=await call("b","/api/communication");
+ assert.equal(after.body.items[0].peerId,target.id);
+ assert.notEqual(recipient.body.items[0].peerId,"a");
+ assert.ok(!("subject" in recipient.body.items[0]));
+ assert.equal((await call("c","/api/communication")).body.items.length,0);
+});

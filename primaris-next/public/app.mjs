@@ -1,3 +1,4 @@
+import {crewDraft} from "./preflight.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
@@ -72,7 +73,23 @@ function mountAtlas(){
  const load=v.mode==="trade"?()=>Promise.all([import("./trade.mjs"),loadShips()]).then(([m])=>m):["resources","shops"].includes(v.mode)?()=>import("./economy.mjs"):()=>import("./atlas-celestial.mjs");
  mountDeferred("results",load,(m)=>{if(location.hash!==hash)return;atlasContent={hash,trade:v.mode==="trade"?m:null,render:(query,hangar)=>v.mode==="trade"?m.renderTrade(hangar):v.mode==="resources"?m.renderResources(query):v.mode==="shops"?m.renderShops(query):m.renderCelestial(v.mode,v.code,query,v.obj)};listResults();});
 }
-function finishRouteChrome(){document.title=current==="accueil"?"Les Primaris":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
+const crewPrompts=Object.freeze({
+ organisation:["Une corporation, des rôles concrets","Passez des départements à votre première sortie."],
+ carrieres:["Essayez un rôle en équipage","Votre brief transforme un métier en sortie à préparer."],
+ flottes:["À quels postes monterez-vous ?","Revenez à la préparation de votre équipage."],
+ missions:["Préparez le prochain départ","Essayez le brief hors inscription, avant une opération."],
+ encyclopedie:["Des archives à la passerelle","Transformez vos découvertes en idée de sortie."],
+ marche:["Du fret à l’équipage","Explorez le jeu en groupe à partir d’un exemple."],
+ communaute:["Trouvez votre équipage","Les transmissions réelles sont réservées aux membres actifs."]
+});
+function appendCrewPath(){
+ if(!Object.hasOwn(crewPrompts,current)||view.querySelector("[data-crew-path]"))return;
+ const [heading,description]=crewPrompts[current],d=crewDraft();
+ const copy=d.checked?"Reprendre · "+d.title+" ("+d.checked+"/3)":"Ouvrir mon brief · "+d.title;
+ const header=view.querySelector(".page-title");if(!header)return;
+ header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="#/accueil?sortie=${e(d.id)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="https://robertsspaceindustries.com/en/orgs/EMGP" target="_blank" rel="noopener noreferrer">Rejoindre sur RSI <span aria-hidden="true">↗</span><span class="recruit-sr"> (nouvel onglet)</span></a></div></aside>`);
+}
+function finishRouteChrome(){appendCrewPath();document.title=current==="accueil"?"Les Primaris | Trouvez votre équipage dans Star Citizen":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
 let openedShipRoute="";
 function openLinkedShip(){
  if(current!=="flottes"||!shipModule)return;
@@ -98,7 +115,7 @@ else if(current==="profil"){view.innerHTML=title("DOSSIER PERSONNEL","Espace per
 else if(current==="administration"){view.innerHTML=title("ACCÈS RESTREINT","Administration","Gestion des membres, des grades et des affectations officielles.")+'<section class="trade-panel remote-member" id="admin-member"></section><section class="trade-panel" id="recruit-admin"></section>'+cards([["Modération","Forum privé et suivi des signalements."],["Documents","Règlement, procédures, archives et dossiers."]].map(x=>card({name:x[0],category:"À développer",description:x[1]})).join(""));}
 if(current==="administration"){mountDeferred("admin-member",()=>import("./admin-client.mjs"),(m,r)=>m.mountAdmin(r));mountDeferred("recruit-admin",()=>import("./recruitment-client.mjs"),(m,r)=>m.mountRecruitment(r,true));}
 if(current==="profil")mountDeferred("recruit-candidate",()=>import("./recruitment-client.mjs"),(m,r)=>m.mountRecruitment(r));
-if(current==="communaute"){mountDeferred("community-live",()=>import("./community-client.mjs"),(m,r)=>m.mountCommunity(r));mountDeferred("communication-live",()=>import("./communication-client.mjs"),(m,r)=>m.mountCommunication(r));}
+if(current==="communaute"){mountDeferred("community-live",()=>import("./community-client.mjs"),(m,r)=>m.mountCommunity(r));mountDeferred("communication-live",()=>import("./crew-chat.mjs"),(m,r)=>m.mountCrewChat(r));}
 if(current==="missions"){mountDeferred("operations-live",()=>import("./operations-client.mjs"),(m,r)=>m.mountOperations(r));mountDeferred("academy-live",()=>import("./academy-client.mjs"),(m,r)=>m.mountAcademy(r));}
 if(current==="profil"||current==="hangar"){const mode=current==="hangar"?"hangar":"profile";mountDeferred("remote-member",()=>import("./member-client.mjs"),(m,r)=>m.mountRemoteMember(r,mode));}
 finishRouteChrome();openLinkedShip();}
@@ -116,3 +133,4 @@ document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("im
 window.addEventListener("hashchange",()=>{openedShipRoute="";if(dialog.open)dialog.close();render();window.scrollTo(0,0);if(!dialog.open)document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 mountSpaceTraffic();
 })();
+

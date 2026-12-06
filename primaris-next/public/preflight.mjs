@@ -21,6 +21,11 @@ function read(){
  return clean;
 }
 let state=read();
+export function crewDraft(){
+ const id=state.ship,checked=state.checks[id].filter(Boolean).length;
+ return {id, title:scenarios[id].kind, checked};
+}
+
 let lastSharedHash='';
 let clipboardSequence=0;
 function jumpToBrief(root){
@@ -90,6 +95,11 @@ function render(){
  });
 }
 document.addEventListener('click',ev=>{
+ const role=ev.target.closest('a.recruit-role[href]');
+ if(role&&!ev.defaultPrevented&&ev.button===0&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&role.hash===location.hash){
+  const root=document.querySelector('[data-preflight]'), linked=sharedScenario(role.hash);
+  if(root&&linked){ev.preventDefault();state.ship=linked;paint(root);jumpToBrief(root);return;}
+ }
  const btn=ev.target.closest('button');
  if(!btn)return;
  const root=document.querySelector('[data-preflight]');
@@ -112,7 +122,7 @@ document.addEventListener('change',ev=>{
  if(!root||!Number.isInteger(i)||i<0||i>2)return;
  state.checks[state.ship][i]=input.checked;paint(root);write(root,'Liste enregistrée sur cet appareil.');
 });
-window.addEventListener('hashchange',()=>{lastSharedHash='';render();});
+window.addEventListener('hashchange',()=>{lastSharedHash='';setTimeout(render,0);});
 render();
 const view=document.getElementById('view');
 if(view)new MutationObserver(render).observe(view,{childList:true});
