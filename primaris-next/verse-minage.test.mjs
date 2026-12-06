@@ -8,6 +8,7 @@ test("l'instantané LIVE garde les 33 ressources, 228 lieux et 2513 associations
  assert.equal(d.version,"4.10.3-LIVE.13165946");
  assert.equal(d.resources.length,33);assert.equal(d.sites.length,228);assert.equal(d.deposits.length,2513);
  const rows=findDeposits(d,{q:"Daymar Quantainium",system:"Stanton",method:"Vaisseau"});
+ assert.equal(d.resources[rows[0][0]][1],"quantainium-raw");
  assert(rows.some(([r,l,m])=>d.resources[r][1]==="quantainium-raw"&&d.sites[l][0]==="Daymar"&&m==="Vaisseau"));
  assert.equal(findDeposits(d,{q:"Daymar Quantainium",system:"Pyro"}).length,0);
  assert(findDeposits(d,{q:"Daymar",method:"À pied"}).some(([r])=>d.resources[r][1]==="hadanite"));

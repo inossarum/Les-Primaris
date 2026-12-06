@@ -11,11 +11,17 @@ function getData(){
 }
 export function normalize(s=""){return String(s).normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().trim();}
 function matches(hay,q){return normalize(q).split(/\s+/).every(token=>normalize(hay).includes(token));}
+function primaryDepositTerms(data,[ri,li]){
+ const r=data.resources[ri],l=data.sites[li];
+ return [r[0],l[0],l[1],l[2],l[3]].join(" ");
+}
 export function findDeposits(data,{q="",system="",method=""}={}){
- return data.deposits.filter(([ri,li,m,rocks])=>{
-  const r=data.resources[ri],l=data.sites[li];
-  return (!system||system===l[1])&&(!method||method===m)&&matches([r[0],l[0],l[1],l[2],l[3],rocks.flatMap(a=>a[5]).join(" ")].join(" "),q);
+ const rows=data.deposits.filter(row=>{
+  const [,li,m,rocks]=row,l=data.sites[li];
+  return (!system||system===l[1])&&(!method||method===m)&&matches(primaryDepositTerms(data,row)+" "+rocks.flatMap(a=>a[5]).join(" "),q);
  });
+ if(!normalize(q))return rows;
+ return rows.sort((a,b)=>Number(matches(primaryDepositTerms(data,b),q))-Number(matches(primaryDepositTerms(data,a),q)));
 }
 export function findSignatures(data,rs,{system="",method=""}={}){
  const raw=String(rs??"").trim().replace(/[\s\u00a0\u202f]/g,"");
@@ -49,9 +55,11 @@ const notes={
  raffineries:"Les bonus sont les valeurs déclarées à UEX. Les méthodes sont comparées sur une échelle relative de 1 à 3, pas en minutes ni en aUEC.",
  materiel:"Caractéristiques du patch LIVE. Pour une configuration de vaisseau, vérifiez la taille des emplacements ; les effets ne sont pas additionnés automatiquement."
 };
-function renderDeposit(d,[ri,si,method,rocks]){
- const r=d.resources[ri],l=d.sites[si];
- return '<article class="verse-result"><p class="eyebrow">'+esc(l[1]+' · '+method)+'</p><h3>'+esc(r[0])+'</h3><p>'+esc(l[0])+(l[3]&&l[3]!==l[0]?' · '+esc(l[3]):"")+'</p><details><summary>Voir les profils de dépôt</summary><ul>'+rocks.map(([name,lo,hi,qlo,qhi,extras])=>'<li><strong>'+esc(name)+'</strong><br>Qualité : '+range(qlo,qhi)+(lo!=null&&hi!=null?' · poids relatif du preset : '+range(lo,hi)+' %':'')+(extras.length?'<br>Associations possibles : '+esc(extras.join(", ")):"")+'</li>').join("")+'</ul><p>'+link(source(d,r[1]),"Source de la ressource")+'</p></details></article>';
+function renderDeposit(d,row,q){
+ const [ri,si,method,rocks]=row,r=d.resources[ri],l=d.sites[si];
+ const relates=q&&!matches(primaryDepositTerms(d,row),q);
+
+ return '<article class="verse-result"><p class="eyebrow">'+esc(l[1]+' · '+method)+'</p><h3>'+esc(r[0])+'</h3>'+(relates?'<p class="verse-note">Correspondance dans les ressources associées</p>':'')+'<p>'+esc(l[0])+(l[3]&&l[3]!==l[0]?' · '+esc(l[3]):"")+'</p><details><summary>Voir les profils de dépôt</summary><ul>'+rocks.map(([name,lo,hi,qlo,qhi,extras])=>'<li><strong>'+esc(name)+'</strong><br>Qualité : '+range(qlo,qhi)+(lo!=null&&hi!=null?' · poids relatif du preset : '+range(lo,hi)+' %':'')+(extras.length?'<br>Associations possibles : '+esc(extras.join(", ")):"")+'</li>').join("")+'</ul><p>'+link(source(d,r[1]),"Source de la ressource")+'</p></details></article>';
 }
 function renderRefinery([commodity,place,sys,bonus,date]){
  return '<article class="verse-result"><p class="eyebrow">'+esc(sys||"Système non renseigné")+'</p><h3>'+esc(place)+'</h3><p>'+esc(commodity)+' · <strong>'+percent(bonus)+'</strong></p><p class="verse-note">Relevé UEX : '+esc(date||"date non renseignée")+'</p></article>';
@@ -83,7 +91,7 @@ export function mountVerseMinage(container,mode="minage"){
   status.textContent=mode==="scanner"&&!f.rs?"Saisissez une signature pour voir les candidats.":found(rows.length,"résultat","résultats")+" · "+d.version+" · instantané "+d.snapshot;
   let markup="";
   if(mode==="scanner") markup=rows.map(r=>'<article class="verse-result"><p class="eyebrow">RS '+number(r[2])+'</p><h3>'+esc(r[0])+'</h3><p>'+esc(r[3].join(" / "))+'</p>'+link(source(d,r[1]),"Voir les zones et la source")+'</article>').join("");
-  else if(mode==="minage") markup=rows.slice(skip,skip+lim).map(r=>renderDeposit(d,r)).join("");
+  else if(mode==="minage") markup=rows.slice(skip,skip+lim).map(r=>renderDeposit(d,r,f.q)).join("");
   else if(mode==="raffineries") markup=rows.slice(skip,skip+lim).map(renderRefinery).join("");
   else markup=rows.slice(skip,skip+lim).map(e=>renderEquipment(d,e,selected)).join("");
   const refMethods=mode==="raffineries"?'<details class="verse-methods"><summary>Comparer les neuf méthodes</summary><p class="verse-note">Notes relatives telles que fournies par UEX, de 1 à 3. Aucun temps ni coût exact n’est déduit de ces notes.</p><div class="verse-table-wrap"><table><thead><tr><th>Méthode</th><th>Rendement</th><th>Coût</th><th>Vitesse</th></tr></thead><tbody>'+d.methods.map(m=>'<tr>'+m.map((v,i)=>i===0?'<th scope="row">'+esc(v)+'</th>':'<td>'+esc(v)+'/3</td>').join("")+'</tr>').join("")+'</tbody></table></div></details>':"";
