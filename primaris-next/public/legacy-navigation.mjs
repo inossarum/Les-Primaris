@@ -40,3 +40,24 @@ export function legacyLinks(branch){
   ["account","#/equipage"+query,"Compte"]
  ];
 }
+
+/** Preserve navigation chrome only. These query parameters never grant a permission. */
+const contextualRoutes=new Set([
+ "encyclopedie","flottes","contact","recrutement","missions","communaute",
+ "equipage","operations-membres","canaux-membres","hangar","profil","marche"
+]);
+export function legacyContextHref(href,branch){
+ if(branch!=="exercitus"||typeof href!=="string")return href;
+ const match=/^#\/([a-z-]+)(?:\?([^#]*))?$/.exec(href);
+ if(!match||!contextualRoutes.has(match[1]))return href;
+ if(new URLSearchParams(match[2]||"").has("branche"))return href;
+ return "#/"+match[1]+"?"+(match[2]?match[2]+"&":"")+"branche=exercitus";
+}
+export function scopeLegacyLinks(root,branch){
+ if(branch!=="exercitus"||!root?.querySelectorAll)return;
+ for(const link of root.querySelectorAll('a[href^="#/"]')){
+  const current=link.getAttribute("href"), next=legacyContextHref(current,branch);
+  if(current!==next)link.setAttribute("href",next);
+ }
+}
+

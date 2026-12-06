@@ -1,7 +1,7 @@
 import {crewDraft} from "./preflight.mjs";
 import {navigationFor,routeZone} from "./site-zones.mjs";
 import {memberSurface} from "./member-surfaces.mjs";
-import {legacyBranch,legacyLinks,legacyTarget} from "./legacy-navigation.mjs";
+import {legacyBranch,legacyLinks,legacyTarget,scopeLegacyLinks} from "./legacy-navigation.mjs";
 import {linkedRecruitmentChoice,recruitmentPathForBrief,recruitmentRouteLinks} from "./recruitment-guide.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
@@ -101,6 +101,7 @@ function appendCrewPath(){
 function finishRouteChrome(){
  appendCrewPath();
  const branch=legacyBranch(current,location.hash);document.body.dataset.branch=branch;
+ scopeLegacyLinks(view,branch);scopeLegacyLinks(nav,branch);
  for(const a of document.querySelectorAll("[data-legacy-branch]"))a.dataset.legacyBranch===branch?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");
  const selected=current==="exercitus"||current==="accueil"?"home":current==="menu-militaire"||current==="carrieres"?"menu":current==="encyclopedie"?"atlas":current==="contact"?"contact":routeZone(current)!=="public"?"account":null;
  const bar=document.querySelector(".legacy-context");
@@ -191,6 +192,7 @@ document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close
 document.addEventListener("keydown",ev=>{if(ev.key!=="Escape"||dialog.open||!sidebar.classList.contains("open"))return;ev.preventDefault();sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.focus();});
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();document.querySelector("#main").focus();});
 document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("img[data-ship-image]"))return;const figure=img.closest("figure");if(!figure||img.hidden)return;img.hidden=true;const fallback=document.createElement("div");fallback.className="ship-unavailable";fallback.textContent="Visuel momentanément indisponible";figure.prepend(fallback);const credit=figure.querySelector("figcaption");if(credit)credit.textContent="Source : FleetYards";},true);
+new MutationObserver(()=>scopeLegacyLinks(view,legacyBranch(current,location.hash))).observe(view,{childList:true,subtree:true});
 window.addEventListener("hashchange",()=>{openedShipRoute="";if(dialog.open)dialog.close();render();window.scrollTo(0,0);if(!dialog.open)document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 mountSpaceTraffic();
 })();

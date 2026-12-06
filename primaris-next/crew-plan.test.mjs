@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CREW_PLAN_KEY,crewPlanDraft,crewPlanBrief,readCrewPlans} from "./public/crew-plan.mjs";
+import {CREW_PLAN_KEY,crewPlanDraft,crewPlanBrief,readCrewPlans,crewPlanReadiness} from "./public/crew-plan.mjs";
 test("pas de rôle arbitraire et aucun faux renseignement ajouté au brouillon",()=>{
  assert.equal(crewPlanDraft("__proto__",{}),null);
  assert.deepEqual(crewPlanDraft("carrack"),{place:"",time:"",gear:"",assigned:["","",""]});
@@ -15,4 +15,10 @@ test("les brouillons enregistrés restent séparés entre scénarios et les donn
  const result=readCrewPlans({getItem:key=>{assert.equal(key,CREW_PLAN_KEY);return JSON.stringify({carrack:{place:"A"},cutlass:{place:"B"},autre:{place:"C"}});}});
  assert.deepEqual(Object.keys(result),["carrack","cutlass"]);assert.equal(result.carrack.place,"A");assert.equal(result.cutlass.place,"B");
  assert.deepEqual(readCrewPlans({getItem(){throw Error("bloqué");}}),{});
+});
+test("la progression indique les champs manquants sans exposer les indicatifs",()=>{
+ const r=crewPlanReadiness("cutlass",{assigned:["Alpha"," ","Beta"],time:"21 h UTC",gear:"\n\r\n"});
+ assert.deepEqual(r,{filled:3,total:6,missing:["poste : Manutention","rendez-vous","matériel"]});
+ assert.doesNotMatch(JSON.stringify(r),/Alpha|Beta/);
+ assert.equal(crewPlanReadiness("alien",{}),null);
 });

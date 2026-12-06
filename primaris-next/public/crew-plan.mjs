@@ -16,6 +16,14 @@ export function crewPlanDraft(ship,input={}){
  const x=input&&typeof input==="object"?input:{};
  return {place:trim(x.place,100),time:trim(x.time,64),gear:trim(x.gear,360,true),assigned:roles[ship].slice(1).map((_,i)=>trim(x.assigned?.[i],48))};
 }
+export function crewPlanReadiness(ship,input){
+ const d=crewPlanDraft(ship,input);if(!d)return null;
+ const missing=roles[ship].slice(1).filter((_,i)=>!d.assigned[i]).map(label=>"poste : "+label);
+ if(!d.place)missing.push("rendez-vous");
+ if(!d.time)missing.push("horaire et fuseau");
+ if(!d.gear)missing.push("matériel");
+ return {filled:6-missing.length,total:6,missing};
+}
 export function readCrewPlans(storage){
  try{const x=JSON.parse(storage.getItem(CREW_PLAN_KEY));return Object.fromEntries(Object.keys(roles).filter(id=>Object.hasOwn(x,id)).map(id=>[id,crewPlanDraft(id,x[id])]));}
  catch{return {};}
@@ -37,6 +45,7 @@ export function mountCrewPlan(root,ship,{storage=grabStorage(),clipboard=()=>nav
  root.innerHTML=`<details class="crew-work"${opened?" open":""}><summary>Répartir les postes et le matériel</summary><div class="crew-work-body">
  <p><strong>Brouillon local · ${title}</strong><br>Préparez votre équipage sans publier d’opération. N’indiquez que des pseudonymes de jeu.</p>
  <details class="crew-work-example"><summary>Voir un exemple fictif</summary><p>${ex[0]} · ${ex[1]}<br>${ex[2].replace(/\n/g,", ")}</p><button class="outline" type="button" data-crew-example>Remplir les champs vides avec cet exemple</button></details>
+ <p data-crew-readiness role="status" aria-live="polite"></p>
  <form autocomplete="off"><fieldset><legend>Postes à répartir</legend><div class="crew-work-fields">${roles[ship].slice(1).map((label,i)=>`<label for="${ident}-role-${i}">${label}<input id="${ident}-role-${i}" data-crew-role maxlength="48" placeholder="À pourvoir"></label>`).join("")}</div></fieldset>
  <div class="crew-work-fields"><label>Rendez-vous en jeu <input data-crew-place maxlength="100"></label><label>Horaire et fuseau <input data-crew-time maxlength="64"></label></div>
  <label>Matériel, un élément par ligne <textarea data-crew-gear maxlength="360" rows="3"></textarea></label>
@@ -47,13 +56,18 @@ export function mountCrewPlan(root,ship,{storage=grabStorage(),clipboard=()=>nav
  </div></details>`;
  const q=x=>root.querySelector(x), role=[...root.querySelectorAll("[data-crew-role]")],place=q("[data-crew-place]"),time=q("[data-crew-time]"),gear=q("[data-crew-gear]"),output=q("[data-crew-output]"),status=q("[data-crew-status]");
  let version=0;
- const paint=(d=crewPlanDraft(ship,session[ship]))=>{place.value=d.place;time.value=d.time;gear.value=d.gear;role.forEach((v,i)=>{v.value=d.assigned[i];});output.value=crewPlanBrief(ship,d);};
+ const showReadiness=d=>{
+  const r=crewPlanReadiness(ship,d), field=q("[data-crew-readiness]");
+  const message=r.missing.length?"Brouillon : "+r.filled+"/"+r.total+" champs renseignés. À compléter : "+r.missing.join(", ")+".":"Brouillon : 6/6 champs renseignés. Relisez le plan avant de le partager.";
+  if(field.textContent!==message)field.textContent=message;
+ };
+ const paint=(d=crewPlanDraft(ship,session[ship]))=>{place.value=d.place;time.value=d.time;gear.value=d.gear;role.forEach((v,i)=>{v.value=d.assigned[i];});output.value=crewPlanBrief(ship,d);showReadiness(d);};
  const fallback=()=>{q("[data-crew-storage]").textContent="Le navigateur ne permet pas l’enregistrement local. Le brouillon reste en mémoire pendant cette visite.";};
  if(!storage)fallback();
  const save=()=>{
   version++;status.textContent="";
   const d=crewPlanDraft(ship,{place:place.value,time:time.value,gear:gear.value,assigned:role.map(v=>v.value)});
-  session[ship]=d;output.value=crewPlanBrief(ship,d);
+  session[ship]=d;output.value=crewPlanBrief(ship,d);showReadiness(d);
   try{if(!storage)throw Error("unavailable");storage.setItem(CREW_PLAN_KEY,JSON.stringify(session));}catch{fallback();}
  };
  paint();

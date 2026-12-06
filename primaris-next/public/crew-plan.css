@@ -8,3 +8,4 @@
 .crew-work .crew-work-example{margin-block:.7rem;padding:.1rem .7rem .6rem;border:1px solid #476475;border-radius:8px}.crew-work .crew-work-example summary,.crew-work [data-crew-review] summary{padding-inline:0;color:#d4e4ee}
 .crew-work-actions{display:flex;flex-wrap:wrap;gap:.5rem}.crew-work [data-crew-storage]{font-size:.875rem;color:#b9ccd8}.crew-work [data-crew-status]{color:#d8e6e9}
 .crew-work :is(button,input,textarea,summary):focus-visible{outline:2px solid #f3d9a8;outline-offset:3px}
+.crew-work [data-crew-readiness]{padding:.55rem .65rem;border-inline-start:2px solid #6c98a9;background:#081621;color:#dfebf1;overflow-wrap:anywhere}
