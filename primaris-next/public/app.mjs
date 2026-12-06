@@ -123,7 +123,7 @@ function render(){atlasContent=null;current=route(location.hash);document.body.d
 const needShips=(current==="flottes"||(current==="hangar"&&state.hangar.length>0))&&!shipModule;
 const needCareers=current==="carrieres"&&!careerModule;
 if(needShips||needCareers){const hash=location.hash;view.innerHTML=(current==="hangar"?title("ESPACE MEMBRE","Mon hangar","Gérez le registre serveur ou préparez vos sélections locales indépendantes."):title(...headings[current]))+'<section id="catalog-content"></section>';finishRouteChrome();mountDeferred("catalog-content",needShips?loadShips:loadCareers,()=>{if(location.hash===hash)render();});return;}
-const surface=memberSurface(current);
+const surface=memberSurface(current,location.hash);
 if(current==="accueil"){view.innerHTML=dashboard();}
 else if(current==="briefing"){view.innerHTML=tabMarkup("briefing");}
 else if(current==="exercitus"){view.innerHTML=title("EXERCITUS","L’Exercitus Primaris","L’autre branche des Primaris. Découvrez son organisation, les fonctions d’équipage et ses parcours de formation.")+cards([
@@ -151,11 +151,11 @@ else if(current==="contact"){const context=legacyBranch(current,location.hash)==
 else if(current==="tableau-civil"||current==="tableau-militaire"){
  const military=current==="tableau-militaire";
  view.innerHTML=title("TABLEAU D’AFFICHAGE","Tableau d’affichage "+(military?"militaire":"civil"),"Entrée héritée du site d’origine. Les vraies opérations et annonces restent dans les rubriques membres.")+cards([
- {name:"Opérations membres",category:"INSCRIPTIONS ET ÉQUIPAGES",description:"Accès soumis à la vérification du compte et des rôles.",actions:link("operations-membres"+(military?"?branche=exercitus":""),"Ouvrir les opérations membres","primary")},
+ {name:"Opérations membres",category:"INSCRIPTIONS ET ÉQUIPAGES",description:"Accès soumis à la vérification du compte et des rôles.",actions:link("operations-membres?branche="+(military?"exercitus":"civil"),military?"Ouvrir les opérations de l’Exercitus":"Ouvrir les opérations civiles","primary")},
  {name:"Annonces de la corporation",category:"COMMUNICATIONS",description:"Le fil réel est distinct de la vitrine.",actions:link("canaux-membres"+(military?"?branche=exercitus":""),"Ouvrir le fil membre")}
- ].map(card).join(""));
+ ].map(card).join(""))+heading("EXEMPLES FICTIFS","À quoi ressemble une sortie ?")+cards(MISSIONS.filter(m=>m.category===(military?"Militaire":"Civil")).slice(0,3).map(missionCard).join(""));
 }
-else if(surface){view.innerHTML=title("ESPACE ÉQUIPAGE",surface.title,surface.description)+surface.html;surface.launch(mountDeferred);}
+else if(surface){view.innerHTML=title("ESPACE ÉQUIPAGE",surface.title,surface.description)+surface.html;surface.launch(mountDeferred,location.hash);}
 else if(current==="equipage"){view.innerHTML=title("ESPACE ÉQUIPAGE","Votre espace équipage","Retrouvez vos opérations, vos communications et votre dossier RP.")+cards([
  {name:"Communications membres",category:"SALON ET MP",description:"Discussions réservées aux membres actifs.",actions:link("canaux-membres","Ouvrir les communications","primary")},
  {name:"Opérations membres",category:"SORTIES ET RÔLES",description:"Inscriptions, affectations et suivi des équipages.",actions:link("operations-membres","Ouvrir les opérations","primary")},

@@ -39,3 +39,9 @@ La référence est le code React importé d’Inos (`src/components/Navbar/NavBa
 Les liens compatibles sont mappés selon une liste explicite ; l’ancien backend Firebase n’est pas chargé, les droits et données Cloudflare restent tels quels. Les pages historiques Battlefield et Diablo IV ne sont pas présentées comme rétablies. Les brevets et tenues historiques ne sont pas réactivés ; aucun galon n’a été redessiné. Les fonctionnalités nouvelles, dont Briefing et le brouillon de candidature, restent des pages accessibles sans encombrer le menu principal. Production, messagerie et vocal inchangés.
 
 HPSYN Freshness 63a418f5-1432-4ed3-ad80-2914f35b6b36, technique PASS ; skills Synestra UX, responsive et E2E consultées. Tests Node 5/5 et Chromium à 320, 390 et 1440 px : navigation Civil/Exercitus, sous-pages, séparation des accès et interprétation locale de l’ancienne URL.
+
+### Tableaux distincts Civil / Exercitus
+
+Chaque tableau présente les exemples explicitement fictifs de sa branche et mène au registre membre correspondant. Les lectures serveur filtrent le secteur **avant** la limite des 100 résultats : une branche très active ne masque plus les opérations de l’autre. Les inscriptions, l’historique personnel et les permissions du serveur sont inchangés. Le filtre est un choix de navigation, pas une barrière d’autorisation par faction. L’administrateur qui crée une opération depuis une vue de branche utilise son secteur ; la vue générale conserve le choix des deux. Aucun exemple n’est publié dans le registre.
+
+Tests D1 locaux : plus de 100 opérations Exercitus fictives, opération civile encore visible dans sa branche, accès visiteur/candidat/suspendu refusé et inscription dans la bonne vue. Chromium à 320/390/1440 px, clavier et affichage des bonnes données. HPSYN Freshness 9a7bcfeb-05c1-4054-bf4b-bd8368845491 ; skills Synestra UX, HTML sémantique et E2E consultées. Aucune modification du site d’origine, de la production ou du vocal.

@@ -10,9 +10,10 @@ export async function operations(db,actor,path,method,b){
  if(!actor||actor.status!=="active"||!["member","moderator","administrator"].includes(actor.role))return reply(403,{error:"forbidden"});
  const subject=actor.subject,now=Math.floor(Date.now()/1000),canManage=actor.role==="administrator";
  if(CREW_PATHS.includes(path))return crews(db,actor,path,method,b);
- if(path==="/api/operations"){
+ if(["/api/operations","/api/operations/civil","/api/operations/exercitus"].includes(path)){
+  const sector=path.endsWith("/civil")?"Civil":path.endsWith("/exercitus")?"Militaire":null;
   if(method!=="GET")return reply(405,{error:"method_not_allowed"});
-  const r=await db.prepare("SELECT o.id,o.title,o.sector,o.kind,o.location,o.description,o.starts_at AS startsAt,o.capacity,o.status,o.revision,(SELECT count(*) FROM operation_participants p WHERE p.operation_id=o.id) AS participants, EXISTS (SELECT 1 FROM operation_participants p WHERE p.operation_id=o.id AND p.subject=?) AS joined FROM operations o WHERE "+active+" ORDER BY CASE WHEN o.starts_at>=? THEN 0 ELSE 1 END,CASE WHEN o.starts_at>=? THEN o.starts_at ELSE -o.starts_at END LIMIT 101").bind(subject,subject,now,now).all();
+  const r=await db.prepare("SELECT o.id,o.title,o.sector,o.kind,o.location,o.description,o.starts_at AS startsAt,o.capacity,o.status,o.revision,(SELECT count(*) FROM operation_participants p WHERE p.operation_id=o.id) AS participants, EXISTS (SELECT 1 FROM operation_participants p WHERE p.operation_id=o.id AND p.subject=?) AS joined FROM operations o WHERE "+active+(sector?" AND o.sector=?":"")+" ORDER BY CASE WHEN o.starts_at>=? THEN 0 ELSE 1 END,CASE WHEN o.starts_at>=? THEN o.starts_at ELSE -o.starts_at END,o.id LIMIT 101").bind(subject,subject,...(sector?[sector]:[]),now,now).all();
   return reply(200,{items:r.results.slice(0,100).map(x=>({...x,joined:Boolean(x.joined)})),truncated:r.results.length>100,canManage});
  }
  if(method!=="PUT")return reply(405,{error:"method_not_allowed"});
