@@ -1,6 +1,6 @@
-import {esc,parseState,SHIPS,MISSIONS} from "./model.mjs";
+import {esc,parseState,MISSIONS} from "./model-core.mjs";
+import {SHIP_INDEX as SHIPS,DEPARTMENT_INDEX as DEPARTMENTS} from "./catalog-index.mjs";
 import {sanitizePlan,FLEETS} from "./fleet.mjs";
-import {DEPARTMENTS} from "./careers.mjs";
 export const MEMBER_KEY="primaris-member-preview-v1";
 const e=esc;
 const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;

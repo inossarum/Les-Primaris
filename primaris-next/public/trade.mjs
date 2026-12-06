@@ -1,7 +1,7 @@
 import {TERMINALS,QUOTES,TRADE_META} from "./trade-data.mjs";
 import {SHIP_CATALOG} from "./catalog.mjs";
 import {COMMODITIES} from "./economy.mjs";
-import {esc} from "./model.mjs";
+import {esc} from "./model-core.mjs";
 const e=esc;
 const finite=(x)=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1e12;
 export function calculateTrade({capacity,budget,buy,sell,fees=0}){if(![capacity,budget,buy,sell,fees].every(finite)||buy<=0||sell<=0||budget<fees)return null;const quantity=Math.min(Math.floor(capacity),Math.floor((budget-fees)/buy));const cost=quantity*buy,revenue=quantity*sell,profit=revenue-cost-fees;if(![cost,revenue,profit].every(Number.isFinite))return null;return {quantity,cost,revenue,fees,profit,roi:cost+fees>0?profit/(cost+fees)*100:null};}

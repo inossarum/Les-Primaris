@@ -1,4 +1,3 @@
-import {answerGuide} from "./guide.mjs";
 const examples=["Comment rejoindre les Primaris ?","Carrières civiles","Carrières militaires","Comment obtenir un diplôme ?","Mon hangar","Calculateur commercial"];
 const labels={"documentary":"Recherche documentaire","local-ai":"IA locale — sélection de fiches vérifiées","unknown":"Réponse non documentée","restricted":"Accès limité"};
 export function mountGuide(root){
@@ -25,7 +24,7 @@ export function mountGuide(root){
   ev.preventDefault();if(busy)return;const question=input.value.trim();if(!question)return;
   busy=true;controller=new AbortController();const current=controller,signal=AbortSignal.any([current.signal,AbortSignal.timeout(12000)]);
   const submit=form.querySelector("button[type=submit]");submit.disabled=true;status.textContent="Recherche dans les fiches Primaris…";output.replaceChildren();
-  try{const r=await answerGuide(question,{useAI:supported&&ai.checked,languageModel:supported?globalThis.LanguageModel:undefined,signal});if(!current.signal.aborted&&root.open){render(r);status.textContent=r.mode==="documentary"&&ai.checked?"IA locale indisponible ou réponse non validée ; recherche documentaire utilisée.":"Recherche terminée.";}}
+  try{const {answerGuide}=await import("./guide.mjs");if(signal.aborted)return;const r=await answerGuide(question,{useAI:supported&&ai.checked,languageModel:supported?globalThis.LanguageModel:undefined,signal});if(!current.signal.aborted&&root.open){render(r);status.textContent=r.mode==="documentary"&&ai.checked?"IA locale indisponible ou réponse non validée ; recherche documentaire utilisée.":"Recherche terminée.";}}
   catch{if(root.open)status.textContent="Recherche indisponible. Réessayez sans IA locale.";}
   finally{busy=false;controller=null;submit.disabled=false;input.focus({preventScroll:true});}
  });

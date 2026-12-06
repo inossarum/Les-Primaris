@@ -1,7 +1,7 @@
 import {cleanProfile} from "./member.mjs";
-import {esc,SHIPS} from "./model.mjs";
+import {esc} from "./model-core.mjs";
+import {SHIP_INDEX as SHIPS,DEPARTMENT_INDEX as DEPARTMENTS} from "./catalog-index.mjs";
 import {FLEETS} from "./fleet.mjs";
-import {DEPARTMENTS} from "./careers.mjs";
 const roles={administrator:"Administrateur",moderator:"Modérateur",member:"Membre",candidate:"Candidat"};
 const error=code=>Object.assign(new Error(code),{code});
 const exact=(x,keys)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));

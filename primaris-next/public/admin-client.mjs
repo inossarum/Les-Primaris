@@ -1,5 +1,5 @@
-import {esc} from "./model.mjs";
-import {DEPARTMENTS,RANK_GROUPS} from "./careers.mjs";
+import {esc} from "./model-core.mjs";
+import {DEPARTMENT_INDEX as DEPARTMENTS,RANK_INDEX as RANK_GROUPS} from "./catalog-index.mjs";
 const path="/api/admin/members";
 const roles={candidate:"Candidat",member:"Membre",moderator:"Modérateur",administrator:"Administrateur"};
 const states={pending:"En attente",active:"Actif",suspended:"Suspendu"};

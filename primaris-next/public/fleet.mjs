@@ -1,4 +1,4 @@
-import {SHIP_CATALOG} from "./catalog.mjs";
+import {SHIP_INDEX as SHIP_CATALOG} from "./catalog-index.mjs";
 export const FLEETS = [
   {
     "id": "EX1At.",

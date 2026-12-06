@@ -1,5 +1,5 @@
 import {DEPARTMENTS} from "./careers.mjs";
-import {normalize} from "./model.mjs";
+import {normalize} from "./model-core.mjs";
 // Public editorial data only. No account, storage, fetch, cookie or private API access.
 const entry=(id,title,text,href,source,keywords)=>({id,title,text,href,source,keywords});
 const pages=[
