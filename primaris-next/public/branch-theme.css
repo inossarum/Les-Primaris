@@ -150,7 +150,7 @@ body[data-branch="exercitus"][data-division="infanterie"] .military-subnav a[ari
 /* Continuous material gradient: brown → olive → sand → snow; steel is the trim. */
 body[data-branch="exercitus"][data-division="infanterie"],
 .division-card[data-division-style="infanterie"] {
-  --inf-marron:#b39273;
+  --inf-marron:#ab8b6a;
   --inf-kaki:#aeb591;
   --inf-gradient:linear-gradient(151deg,var(--inf-marron) 0%,var(--inf-kaki) 27%,var(--inf-sand) 54%,var(--inf-snow) 90%);
 }
