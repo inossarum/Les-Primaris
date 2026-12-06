@@ -84,3 +84,16 @@ export function scopeLegacyLinks(root,branch,division=""){
   if(current!==next)link.setAttribute("href",next);
  }
 }
+
+const mainAreas={accueil:"home",exercitus:"home",carrieres:"careers","menu-militaire":"careers",flottes:"fleet",missions:"operations",briefing:"operations",recrutement:"recruit"};
+export function primaryNavigation(route,hash,{zone="public"}={}){
+ const branch=legacyBranch(route,hash),division=militaryDivision(route,hash),military=branch==="exercitus";
+ const params=military?"branche=exercitus"+(division?"&division="+division:""):"";
+ const entry=(id,path,label,query="")=>({id,label,href:"#/"+path+(query||params?"?"+[query,params].filter(Boolean).join("&"):"")});
+ const home={id:"home",href:military?"#/exercitus"+(division?"?division="+division:""):"#/accueil",label:"Accueil"};
+ const entries=[home,entry("careers","carrieres","Carrières","secteur="+(military?"Militaire":"Civil")),entry("fleet","flottes","Flotte"),entry("operations","missions","Opérations"),entry("recruit","recrutement","Rejoindre")];
+ const landings=[military?"exercitus":"accueil","carrieres","flottes","missions","recrutement"];
+ const links=entries.map((item,i)=>({...item,current:zone==="public"&&Object.hasOwn(mainAreas,route)&&mainAreas[route]===item.id?(route===landings[i]?"page":"location"):undefined}));
+ const account={...entry("account","equipage","Espace équipage"),current:zone==="crew"?(route==="equipage"?"page":"location"):undefined};
+ return {branch,division,links,account};
+}

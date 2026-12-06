@@ -143,3 +143,22 @@ body .nav-console{display:none}
  body .portal-tabs.legacy-context a{grid-column:span 2;font-size:.73rem}
  body .portal-tabs.legacy-context a:nth-child(n+4){grid-column:span 3}
 }
+
+/* Un seul menu principal. Les archives et rubriques secondaires se rangent dans Plus. */
+body .topright .menu,body .topright .crew-entry{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;border:1px solid var(--line);background:var(--panel);color:var(--text);white-space:nowrap;font-size:.8rem}
+body .topright .crew-entry:is([aria-current],:hover),body .portal-tabs a[aria-current="location"]{border-color:var(--accent);color:var(--accent)}
+body .portal-tabs a{font-family:var(--heading);font-size:clamp(.85rem,1.3vw,1.02rem)}
+body .shell{display:block;position:relative}
+body .shell>.sidebar{position:absolute;inset:0 var(--deck-gutter) auto auto;z-index:5;height:auto;width:min(22rem,calc(100% - 2 * var(--deck-gutter)));max-height:70vh;display:none;background:var(--branch-nav);border:1px solid var(--line)}
+body .shell>.sidebar.open{display:flex}
+body .sidebar-foot{display:none}
+body[data-zone="crew"] main{max-width:76rem;width:100%;margin-inline:auto}
+body[data-zone="crew"] .page-title[data-scene]{min-height:0;padding:clamp(1.05rem,3vw,2.4rem)}
+body[data-zone="crew"] .page-title h1{font-size:clamp(1.72rem,4vw,3.8rem);line-height:1.04}
+body .member-hub .card a{text-decoration:underline;text-underline-offset:.18em}
+body .member-hub .card a:focus-visible,body .topright a:focus-visible,body .topright button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){
+ body .topright .crew-entry,body .topright .menu{padding-inline:.4rem;font-size:.71rem}
+ body .brand small{display:none}
+ body .portal-tabs a{font-size:.77rem}
+}

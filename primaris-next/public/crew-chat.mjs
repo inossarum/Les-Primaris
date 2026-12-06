@@ -1,4 +1,4 @@
-import {communicationRequest,describeCommunicationError,mountCommunication} from "./communication-client.mjs";
+import {communicationRequest,describeCommunicationError,messagingError,mountCommunication} from "./communication-client.mjs";
 
 const idOk=x=>typeof x==="string"&&/^[a-f0-9-]{36}$/.test(x);
 const common=p=>p&&idOk(p.id)&&typeof p.body==="string"&&p.body.length<=2000&&typeof p.mine==="boolean"&&Number.isSafeInteger(p.createdAt);
@@ -9,7 +9,7 @@ const label=p=>p?.callsign||p?.rpName||"Sans indicatif";
 
 async function loungeRequest(path="",body){
  const r=await fetch("/api/lounge"+path,{method:body?"PUT":"GET",credentials:"same-origin",redirect:"error",cache:"no-store",headers:body?{"Content-Type":"application/json","Accept":"application/json"}:{"Accept":"application/json"},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});
- if(!r.ok||r.headers.get("content-type")?.split(";")[0]!=="application/json")throw Error(String(r.status));
+ if(!r.ok||r.headers.get("content-type")?.split(";")[0]!=="application/json")throw await messagingError(r);
  return await r.json();
 }
 
@@ -37,8 +37,8 @@ export function chatSyncPlan(mode,peer,current,version,force=false){
 
 export function mountCrewChat(root){
  if(!root)return;
- root.innerHTML=`<header class="crew-chat-head"><div class="eyebrow">COMM-LINK / PRIMARIS</div><h2>Fréquence d’équipage</h2><p>Un salon pour les membres actifs et des conversations visibles seulement par leurs interlocuteurs. Pas de chiffrement de bout en bout.</p></header>
- <div class="crew-chat-tabs" role="group" aria-label="Canal"><button type="button" class="outline" data-mode="lounge" aria-pressed="true">Salon Général</button><button type="button" class="outline" data-mode="dm" aria-pressed="false">Messages privés <span data-unread hidden></span></button></div>
+ root.innerHTML=`<header class="crew-chat-head"><h2>Choisir un canal</h2><p>Le salon est visible par les membres actifs. Les messages privés sont réservés aux interlocuteurs, sans chiffrement de bout en bout.</p></header>
+ <div class="crew-chat-tabs" role="group" aria-label="Canal de discussion"><button type="button" class="outline" data-mode="lounge" aria-pressed="true">Salon Général</button><button type="button" class="outline" data-mode="dm" aria-pressed="false">Messages privés <span data-unread hidden></span></button></div>
  <div class="crew-chat-workspace">
   <div class="crew-chat-tools"><div><h3 data-title>Salon Général</h3><span data-meta>Réservé aux membres actifs</span></div><div class="actions"><button type="button" class="outline" data-load>Ouvrir le salon</button><a class="outline" href="/api/me" target="_blank" rel="noopener noreferrer">Connexion sécurisée ↗</a></div></div>
   <div data-peer-field hidden><label for="crew-chat-peer">Conversation avec</label><select id="crew-chat-peer" data-peer><option value="">Choisir un membre</option></select></div>
@@ -50,6 +50,7 @@ export function mountCrewChat(root){
  </div>`;
  const q=(s)=>root.querySelector(s),field=q("[data-peer]"), status=q("[data-chat-status]"), thread=q("[data-thread]"),form=q("[data-chat-form]"),input=q("textarea");
  let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
+ let lastReadFailed=false;
  let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
  let recent=[],older=[],nextOlder=null,threadReady=false,removalRevision=null,readThrough=null;
  let currentVersions={};
@@ -83,9 +84,9 @@ export function mountCrewChat(root){
   if(!root.isConnected)return;
   const dm=mode==="dm", data=activeData(), online=open&&!blocked&&!!data;
   for(const button of root.querySelectorAll("[data-mode]"))button.setAttribute("aria-pressed",String(mode===button.dataset.mode));
-  q("[data-title]").textContent=dm?"Messagerie privée":"Salon Général";
+  q("[data-title]").textContent=dm?"À un membre":"À tout l’équipage";
   q("[data-meta]").textContent=online?"Actualisation toutes les 20 secondes si l’onglet est visible":"Réservé aux membres actifs";
-  const load=q("[data-load]");load.textContent=open&&!blocked?"Actualiser":dm?"Ouvrir ma boîte":"Ouvrir le salon";load.disabled=pending;
+  const load=q("[data-load]");load.textContent=pending?"Chargement…":lastReadFailed?"Réessayer":online?"Actualiser":dm?"Ouvrir mes messages privés":"Ouvrir le salon";load.disabled=pending;
   q("[data-peer-field]").hidden=!(dm&&online);
   const unread=q("[data-unread]");unread.textContent=inbox?.unread?String(inbox.unread)+" non lus":"";unread.hidden=!inbox?.unread;
   const people=dm&&data?conversationList(data.items,contacts,data.unreadByPeer):[];
@@ -161,7 +162,7 @@ export function mountCrewChat(root){
     }
    }
    if(mine!==requestNumber||!root.isConnected)return;
-   blocked=false;
+   blocked=false;lastReadFailed=false;
    if(!quiet||status.textContent.startsWith("Actualisation"))notice(outcomes[mode]||"Canal chargé.");
    if(!quiet&&failedDraft===draftKey()){
     failedDraft="";notice("Vérifiez la conversation avant de renvoyer le brouillon.");
@@ -169,6 +170,7 @@ export function mountCrewChat(root){
   }catch(err){
    if(mine!==requestNumber||!root.isConnected)return;
    if(["401","403","503"].includes(err?.message)){clearLive();blocked=true;drafts.clear();syncInput();}
+   lastReadFailed=true;
    notice((quiet?"Actualisation interrompue. ":"")+describeCommunicationError(err,"Ce canal est temporairement indisponible."));
   }finally{if(mine===requestNumber){pending=false;render();}}
  }
@@ -224,7 +226,7 @@ export function mountCrewChat(root){
  }
  root.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
-  if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
+  if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;lastReadFailed=blocked;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
   if(b.hasAttribute("data-read-thread")){const through=readThrough;if(mode==="dm"&&through&&idOk(peer))void mutate("thread/read",{peer,through});return;}
   if(b.hasAttribute("data-older")){void loadPrevious();return;}
   if(b.hasAttribute("data-load")){open=true;void refresh({force:true});return;}

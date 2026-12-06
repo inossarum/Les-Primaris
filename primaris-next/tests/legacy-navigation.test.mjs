@@ -48,3 +48,16 @@ test("seuls les liens internes de la zone ciblée sont réécrits",()=>{
  assert.deepEqual(hrefs,["#/contact?branche=exercitus","#/accueil","#/missions?voie=transport&branche=exercitus"]);
 });
 
+
+test("la barre principale garde cinq destinations, et l'équipage reste distinct",async()=>{
+ const {primaryNavigation}=await import("../public/legacy-navigation.mjs");
+ const a=primaryNavigation("accueil","#/accueil");
+ assert.deepEqual(a.links.map(x=>x.label),["Accueil","Carrières","Flotte","Opérations","Rejoindre"]);
+ assert.equal(a.links[0].current,"page");
+ assert.equal(a.account.href,"#/equipage");
+ const b=primaryNavigation("briefing","#/briefing?branche=exercitus&division=infanterie");
+ assert.equal(b.links.find(x=>x.id==="operations").current,"location");
+ assert.match(b.account.href,/division=infanterie$/);
+ const c=primaryNavigation("canaux-membres","#/canaux-membres",{zone:"crew"});
+ assert.equal(c.account.current,"location");assert.ok(c.links.every(x=>!x.current));
+});
