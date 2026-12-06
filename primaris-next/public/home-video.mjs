@@ -21,6 +21,18 @@ function refresh() {
  let alive = true;
  let inView = !("IntersectionObserver" in window);
  let revision = 0;
+ const startAt = video.dataset.homeVideo==="military" ? 10.83 : 0;
+ // Seek only on opening the branch; native loop still plays the complete film.
+ let opening = startAt>0;
+ function onMetadata() {
+  if (opening && Number.isFinite(video.duration) && startAt < video.duration) video.currentTime=startAt;
+  else opening=false;
+ }
+ function onSeeked() {
+  if (!opening) return;
+  opening=false;
+  if (alive && playWanted && inView && !document.hidden && !video.paused) display(true);
+ }
  const display = (on) => {
   hero.toggleAttribute("data-video-visible",on);
   photoCredit.hidden = on;
@@ -41,7 +53,7 @@ function refresh() {
   }
   video.muted = true;
   video.play().then(()=>{
-   if (alive && turn === revision && playWanted && inView && !document.hidden) display(true);
+   if (!opening && alive && turn === revision && playWanted && inView && !document.hidden) display(true);
   }).catch(()=>{
    if (alive && turn === revision && !errored) {playWanted=false;display(false);}
   });
@@ -54,6 +66,8 @@ function refresh() {
  toggle.hidden=false;
  toggle.addEventListener("click",click);
  video.addEventListener("error",onError);
+ video.addEventListener("loadedmetadata",onMetadata,{once:true});
+ video.addEventListener("seeked",onSeeked);
  motion.addEventListener("change",changed);
  document.addEventListener("visibilitychange",sync);
  visibility?.observe(hero);
@@ -64,6 +78,8 @@ function refresh() {
   document.removeEventListener("visibilitychange",sync);
   toggle.removeEventListener("click",click);
   video.removeEventListener("error",onError);
+  video.removeEventListener("loadedmetadata",onMetadata);
+  video.removeEventListener("seeked",onSeeked);
   video.pause();
   video.removeAttribute("src");video.load();
  };

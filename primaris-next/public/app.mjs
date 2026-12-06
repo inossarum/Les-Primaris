@@ -113,16 +113,16 @@ const departmentLink=(id,d)=>"carrieres?secteur=Militaire&departement="+d.dept;
 const divisionMark=d=>'<div class="division-emblem"><img src="./brand/'+d.dept+'.webp" width="72" height="72" alt=""></div>';
 function militaryLanding(id){
  if(!id)return `<section class="public-hero home-landing exercitus-landing" aria-labelledby="exercitus-welcome">
-    <img class="hero-scene" src="./brand/film-exercitus.webp" width="960" height="540" alt="" fetchpriority="high">
+    <img class="hero-scene" src="./brand/exercitus-en-vol.webp" width="960" height="432" alt="" fetchpriority="high">
     <video class="home-video" id="exercitus-film-video" data-home-video="military" muted playsinline loop preload="none" aria-hidden="true"></video>
     <div class="hero-shade"></div>
-    <div class="hero-content"><p class="public-kicker">Star Citizen · Branche militaire</p>
+    <div class="public-wrap hero-content"><div class="exercitus-hero-copy"><p class="public-kicker">Star Citizen · Branche militaire</p>
       <h1 id="exercitus-welcome">L’Exercitus Primaris</h1>
       <p class="hero-description">Du pont d’envol au sol, à chacun son poste.</p>
-    </div>
+    </div></div>
     <div class="hero-caption">
       <button class="home-video-toggle outline" type="button" data-home-video-toggle aria-controls="exercitus-film-video" hidden>Lire la vidéo</button>
-      <a class="home-capture-credit" href="https://api.star-citizen.wiki/comm-links/18934" target="_blank" rel="noopener noreferrer">Extrait RSI · © CIG</a>
+      <a class="home-capture-credit" href="https://star-citizen.wiki/Datei:Comm-Link_18631_Scorpius_Trailer.mp4" target="_blank" rel="noopener noreferrer">Scorpius en vol · © CIG</a>
       <a class="home-video-credit" href="https://github.com/inossarum/Les-Primaris/blob/391c90a10aaad869ebb2d1a1dd1e4cd44b26627d/primaris-next/FILMS-PROVENANCE.md" target="_blank" rel="noopener noreferrer" hidden>Film Exercitus · sources · © CIG</a>
     </div>
   </section>`+
