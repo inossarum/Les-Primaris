@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {applicationDraft,routeChoice} from "./public/recruitment-guide.mjs";
+import {applicationDraft,linkedRecruitmentChoice,recruitmentPathForBrief,recruitmentRouteLinks,routeChoice} from "./public/recruitment-guide.mjs";
 import {route} from "./public/model-core.mjs";
 test("la candidature possède sa propre route et accepte seulement les voies prévues",()=>{
  assert.equal(route("#/recrutement?voie=transport"),"recrutement");
@@ -20,3 +20,26 @@ test("les ajouts sont bornés et les retours saisis ne créent pas de nouvelles 
  assert.match(plain,/pas encore choisi/);
  assert.equal(plain.match(/ț/g).length,280);
 });
+
+test("les quatre destinations existent, et chaque parcours ouvre le bon métier, vaisseau et brief",()=>{
+ const examples=[["exploration","explorationDepartment","carrack"],["transport","tradingDepartment","cutlass"],["industrie","industryDepartment","prospector"]];
+ for(const [path,department,ship] of examples){
+  const links=recruitmentRouteLinks(path);
+  assert.equal(links.career,"#/carrieres?secteur=Civil&departement="+department+"&voie="+path);
+  assert.equal(links.fleet,"#/flottes?vaisseau="+ship+"&voie="+path);
+  assert.equal(links.brief,"#/accueil?sortie="+ship);
+  assert.equal(recruitmentPathForBrief(ship),path);
+  for(const [key,dest] of [["career","carrieres"],["fleet","flottes"],["operations","missions"],["community","communaute"]]){
+   assert.equal(route(links[key]),dest);
+   assert.equal(linkedRecruitmentChoice(links[key]),path);
+  }
+ }
+ assert.equal(recruitmentRouteLinks("decouvrir").brief,null);
+ assert.equal(recruitmentRouteLinks("decouvrir").fleet,"#/flottes?voie=decouvrir");
+});
+test("le retour de rubrique n’embarque qu’un identifiant de voie autorisé",()=>{
+ for(const bad of ["#/accueil?voie=transport","#/flottes?voie=__proto__","#/missions?voie=transport&voie=industrie","#/communaute?voie=transport#ancre","https://example.invalid/#/missions?voie=transport"])assert.equal(linkedRecruitmentChoice(bad),null);
+ assert.deepEqual(recruitmentRouteLinks({pseudo:"Ne doit pas quitter le brouillon"}),recruitmentRouteLinks("decouvrir"));
+ assert.equal(recruitmentPathForBrief("unknown"),"decouvrir");
+});
+

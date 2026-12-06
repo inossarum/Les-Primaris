@@ -1,15 +1,34 @@
 const paths=Object.freeze({
- exploration:Object.freeze({name:"Exploration",image:"Cartographier la frontière",brief:"carrack",department:"explorationDepartment",intro:"J’aimerais explorer en équipage, participer à la navigation et ramener des relevés utiles aux prochaines sorties."}),
- transport:Object.freeze({name:"Transport & commerce",image:"Relier deux stations",brief:"cutlass",department:"tradingDepartment",intro:"J’aimerais organiser des convois, prendre ma part du chargement et livrer avec l’équipage."}),
- industrie:Object.freeze({name:"Industrie",image:"Du gisement à la raffinerie",brief:"prospector",department:"industryDepartment",intro:"J’aimerais apprendre la prospection et coordonner le trajet du gisement à la raffinerie."}),
- decouvrir:Object.freeze({name:"Découvrir les métiers",image:"Choisir avec l’équipage",brief:null,department:null,intro:"Je n’ai pas encore choisi mon rôle. J’aimerais découvrir vos activités en équipage avant de me spécialiser."})
+ exploration:Object.freeze({name:"Exploration",ship:"Carrack",duty:"Au poste de navigation, tu prépares la route avec le pilote et notes les points d’intérêt à partager au retour.",image:"Cartographier la frontière",brief:"carrack",department:"explorationDepartment",intro:"J’aimerais explorer en équipage, participer à la navigation et ramener des relevés utiles aux prochaines sorties."}),
+ transport:Object.freeze({name:"Transport & commerce",ship:"Cutlass Black",duty:"Avant le départ, tu répartis le chargement avec l’équipage ; en route, tu suis la cargaison jusqu’à la livraison.",image:"Relier deux stations",brief:"cutlass",department:"tradingDepartment",intro:"J’aimerais organiser des convois, prendre ma part du chargement et livrer avec l’équipage."}),
+ industrie:Object.freeze({name:"Industrie",ship:"Prospector",duty:"Tu repères un gisement et prépares avec l’équipage le retour vers la raffinerie et la remise de la cargaison.",image:"Du gisement à la raffinerie",brief:"prospector",department:"industryDepartment",intro:"J’aimerais apprendre la prospection et coordonner le trajet du gisement à la raffinerie."}),
+ decouvrir:Object.freeze({name:"Découvrir les métiers",ship:null,duty:"Compare les métiers à bord et les vaisseaux. Tu peux te présenter sur RSI sans avoir arrêté ton choix.",image:"Choisir avec l’équipage",brief:null,department:null,intro:"Je n’ai pas encore choisi mon rôle. J’aimerais découvrir vos activités en équipage avant de me spécialiser."})
 });
 const own=id=>typeof id==="string"&&Object.hasOwn(paths,id);
 const tidy=(x,size)=>typeof x==="string"?Array.from(x.trim().replace(/[\u0000-\u001f\u007f]+/g," ")).slice(0,size).join(""):"";
+// Only a public route choice is carried by links, never a draft field.
+export function linkedRecruitmentChoice(hash){
+ const r=/^#\/(?:recrutement|carrieres|flottes|missions|communaute)(?:\?([^#]*))?$/.exec(String(hash));
+ if(!r)return null;
+ const a=new URLSearchParams(r[1]||"").getAll("voie");
+ return a.length===1&&own(a[0])?a[0]:null;
+}
 export function routeChoice(hash){
- const r=/^#\/recrutement(?:\?([^#]*))?$/.exec(String(hash));
- const a=new URLSearchParams(r?.[1]||"").getAll("voie");
- return a.length===1&&own(a[0])?a[0]:"decouvrir";
+ return /^#\/recrutement(?:\?|$)/.test(String(hash))?(linkedRecruitmentChoice(hash)||"decouvrir"):"decouvrir";
+}
+export function recruitmentPathForBrief(ship){
+ return Object.keys(paths).find(id=>paths[id].brief===ship&&ship!==null)||"decouvrir";
+}
+export function recruitmentRouteLinks(path){
+ const id=own(path)?path:"decouvrir", selected=paths[id];
+ const fragment="voie="+encodeURIComponent(id);
+ return {
+  career:"#/carrieres?"+(selected.department?"secteur=Civil&departement="+selected.department+"&":"")+fragment,
+  fleet:"#/flottes?"+(selected.brief?"vaisseau="+selected.brief+"&":"")+fragment,
+  brief:selected.brief?"#/accueil?sortie="+selected.brief:null,
+  operations:"#/missions?"+fragment,
+  community:"#/communaute?"+fragment
+ };
 }
 export function applicationDraft({path,pseudo,reason}={}){
  const choice=own(path)?paths[path]:paths.decouvrir,n=tidy(pseudo,40),why=tidy(reason,280);
@@ -22,7 +41,12 @@ export function mountRecruitmentGuide(root,route=location.hash){
   <p class="public-kicker">01 / À BORD</p><h2>Où veux-tu commencer ?</h2>
   <p>Choisis un rôle pour découvrir une vraie fiche du site et essayer un scénario. Rien ne t’oblige à choisir dès maintenant.</p>
   <fieldset class="recruit-guide-choices"><legend>Choisir une voie</legend>${Object.entries(paths).map(([id,p])=>`<label><input type="radio" name="recruit-branch" value="${id}"><span><strong>${p.name}</strong><small>${p.image}</small></span></label>`).join("")}</fieldset>
-  <div class="actions"><a class="outline" data-recruit-career href="#/carrieres">Voir les métiers</a><a class="outline" data-recruit-brief href="#/accueil" hidden>Essayer le brief de sortie</a></div>
+  <div class="crew-path recruit-guide-role">
+   <div><p class="public-kicker">AU POSTE</p><strong data-recruit-role></strong><p data-recruit-duty aria-live="polite"></p></div>
+   <div class="actions"><a class="outline" data-recruit-career href="#/carrieres">Voir les métiers</a><a class="outline" data-recruit-fleet href="#/flottes">Voir la flotte</a><a class="primary recruit-primary" data-recruit-brief href="#/accueil" hidden>Essayer le brief de sortie</a></div>
+  </div>
+  <p>Les briefs sont des exemples à essayer, pas des inscriptions. Les espaces de discussion réels sont réservés aux membres.</p>
+  <div class="actions"><a class="outline" data-recruit-operations href="#/missions">Voir les opérations</a><a class="outline" data-recruit-community href="#/communaute">Découvrir la communauté</a></div>
  </div>
  <div class="recruit-guide-panel">
   <p class="public-kicker">02 / PREMIER CONTACT</p><h2>Prépare ton message</h2>
@@ -46,10 +70,17 @@ export function mountRecruitmentGuide(root,route=location.hash){
  const output=q("#recruit-draft"),pseudo=q("#recruit-rsi-handle"),reason=q("#recruit-reason"),career=q("[data-recruit-career]"),brief=q("[data-recruit-brief]");
  let path=routeChoice(route),revision=0;
  const paint=()=>{
-  const selected=paths[path];revision++;copy.disabled=false;
+  const selected=paths[path], links=recruitmentRouteLinks(path);revision++;copy.disabled=false;
   output.value=applicationDraft({path,pseudo:pseudo.value,reason:reason.value});
-  career.href=selected.department?"#/carrieres?secteur=Civil&departement="+selected.department:"#/carrieres";
-  brief.hidden=!selected.brief;brief.href=selected.brief?"#/accueil?sortie="+selected.brief:"#/accueil";
+  career.href=links.career;
+  const fleet=q("[data-recruit-fleet]");
+  fleet.href=links.fleet;
+  fleet.textContent=selected.ship?"Voir la fiche du "+selected.ship:"Voir la flotte";
+  q("[data-recruit-role]").textContent=selected.ship?"À bord du "+selected.ship:"À toi de trouver ta voie";
+  q("[data-recruit-duty]").textContent=selected.duty;
+  q("[data-recruit-operations]").href=links.operations;
+  q("[data-recruit-community]").href=links.community;
+  brief.hidden=!links.brief;brief.href=links.brief||"#/accueil";
  };
  q(`input[value="${path}"]`).checked=true;paint();
  root.addEventListener("change",e=>{if(e.target.name==="recruit-branch"&&own(e.target.value)){path=e.target.value;status.textContent="";paint();}});
@@ -67,3 +98,4 @@ export function mountRecruitmentGuide(root,route=location.hash){
   }finally{if(root.isConnected&&seq===revision)copy.disabled=false;}
  });
 }
+

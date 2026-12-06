@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {CREW_PLAN_KEY,crewPlanDraft,crewPlanBrief,readCrewPlans} from "./public/crew-plan.mjs";
+test("pas de rôle arbitraire et aucun faux renseignement ajouté au brouillon",()=>{
+ assert.equal(crewPlanDraft("__proto__",{}),null);
+ assert.deepEqual(crewPlanDraft("carrack"),{place:"",time:"",gear:"",assigned:["","",""]});
+});
+test("champs bornés, pas de contrôles, aucune fuite de champ non autorisé dans le texte",()=>{
+ const data={place:" Hall\nNord ",time:3,gear:"Balise\r\nTrousse",assigned:["A".repeat(90),"B\x01",null,"ignoré"],secret:"non-exporté"};
+ const d=crewPlanDraft("cutlass",data);
+ assert.deepEqual(d,{place:"Hall Nord",time:"",gear:"Balise\nTrousse",assigned:["A".repeat(48),"B",""]});
+ const brief=crewPlanBrief("cutlass",data);assert.doesNotMatch(brief,/non-exporté/);assert.match(brief,/ni opération publiée, ni inscription/);
+});
+test("les brouillons enregistrés restent séparés entre scénarios et les données inutilisables sont ignorées",()=>{
+ const result=readCrewPlans({getItem:key=>{assert.equal(key,CREW_PLAN_KEY);return JSON.stringify({carrack:{place:"A"},cutlass:{place:"B"},autre:{place:"C"}});}});
+ assert.deepEqual(Object.keys(result),["carrack","cutlass"]);assert.equal(result.carrack.place,"A");assert.equal(result.cutlass.place,"B");
+ assert.deepEqual(readCrewPlans({getItem(){throw Error("bloqué");}}),{});
+});

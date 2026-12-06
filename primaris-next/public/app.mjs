@@ -1,4 +1,5 @@
 import {crewDraft} from "./preflight.mjs";
+import {linkedRecruitmentChoice,recruitmentPathForBrief,recruitmentRouteLinks} from "./recruitment-guide.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
 import {MEMBER_KEY,emptyProfile,cleanProfile,buildBackup,parseBackup,renderMember} from "./member.mjs";
@@ -85,9 +86,11 @@ const crewPrompts=Object.freeze({
 function appendCrewPath(){
  if(!Object.hasOwn(crewPrompts,current)||view.querySelector("[data-crew-path]"))return;
  const [heading,description]=crewPrompts[current],d=crewDraft();
- const copy=d.checked?"Reprendre · "+d.title+" ("+d.checked+"/3)":"Ouvrir mon brief · "+d.title;
+ const selected=linkedRecruitmentChoice(location.hash),path=selected||recruitmentPathForBrief(d.id);
+ const briefHref=selected?recruitmentRouteLinks(path).brief||"#/accueil":"#/accueil?sortie="+d.id;
+ const copy=selected?"Ouvrir mon brief":d.checked?"Reprendre · "+d.title+" ("+d.checked+"/3)":"Ouvrir mon brief · "+d.title;
  const header=view.querySelector(".page-title");if(!header)return;
- header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="#/accueil?sortie=${e(d.id)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="#/recrutement?voie=${({carrack:"exploration",cutlass:"transport",prospector:"industrie"})[d.id]||"decouvrir"}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
+ header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="#/recrutement?voie=${e(path)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
 }
 function finishRouteChrome(){appendCrewPath();document.title=current==="accueil"?"Les Primaris | Trouvez votre équipage dans Star Citizen":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
 let openedShipRoute="";

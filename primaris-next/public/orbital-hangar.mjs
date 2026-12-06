@@ -28,10 +28,3 @@ document.addEventListener('error',ev=>{
  im.dataset.failed='true';if(!im.hidden)im.closest('[data-orbital]').querySelector('.orbital-fallback').hidden=false;
 },true);
 document.querySelectorAll('[data-orbital-ship][src]').forEach(im=>{if(im.complete&&!im.naturalWidth)im.dispatchEvent(new Event('error'));});
-const guide=document.getElementById('primaris-guide'),host=document.querySelector('[data-mobile-guide]');
-if(guide&&host){
- const anchor=document.createComment('Primaris guide desktop');guide.before(anchor);
- const compact=matchMedia('(max-width:720px)');
- const place=()=>{const focused=guide.contains(document.activeElement)?document.activeElement:null;if(compact.matches)host.append(guide);else anchor.after(guide);focused?.focus({preventScroll:true});};
- if(compact.addEventListener)compact.addEventListener('change',place);else compact.addListener?.(place);place();
-}

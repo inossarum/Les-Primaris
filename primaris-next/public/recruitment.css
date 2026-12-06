@@ -92,3 +92,11 @@
 .recruit-guide-rsi{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:1rem;background:linear-gradient(116deg,#263539,#21202b 65%,#322821);border-color:#8f7955}
 .recruit-guide-rsi .primary{max-width:100%;flex-shrink:0}
 @media(max-width:800px){.recruit-guide-grid{grid-template-columns:1fr}.recruit-guide-rsi{align-items:flex-start;flex-direction:column}}
+
+/* Dock the guide in document flow at every width, including while expanded. */
+.primaris-guide-dock{display:flex;justify-content:flex-end;align-items:flex-start;margin:.45rem 0 .65rem;min-width:0}
+body[data-route="accueil"] .primaris-guide-dock{width:100%;max-width:var(--public-width);margin-inline:auto;padding-inline:var(--public-gutter)}
+.primaris-guide-dock .primaris-guide{position:static;z-index:auto;max-width:100%;margin:0}
+.primaris-guide-dock .primaris-guide [data-guide-panel]{position:static;max-height:none;overflow:visible}
+.primaris-guide-dock .primaris-guide summary{justify-content:space-between}
+@media(max-width:720px){.primaris-guide-dock .primaris-guide,.primaris-guide-dock .primaris-guide:not([open]){width:100%}}
