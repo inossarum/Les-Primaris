@@ -54,3 +54,27 @@ check("Les conversations privées utilisent des identifiants opaques, sans accè
  assert.ok(!("subject" in recipient.body.items[0]));
  assert.equal((await call("c","/api/communication")).body.items.length,0);
 });
+check("L’historique d’un équipage reste accessible au-delà de la boîte récente",async(call,db)=>{
+ const peer=(await call("a","/api/communication/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
+ const mk=i=>"91000000-0000-4000-8000-"+String(i).padStart(12,"0");
+ const add=db.prepare("INSERT INTO communication_messages(id,sender,recipient,body,created_at) VALUES (?,?,?,?,?)");
+ for(let i=1;i<=35;i++)add.run(mk(i),i%2?"a":"b",i%2?"b":"a","équipage "+i,100);
+ for(let i=36;i<=90;i++)add.run(mk(i),"c","a","autre "+i,200);
+ const inbox=await call("a","/api/communication");assert.ok(inbox.body.items.every(x=>x.peerId!==peer));
+ const first=await call("a","/api/communication/thread",{peer,before:null});assert.equal(first.status,200);
+ assert.equal(first.body.items.length,30);
+ assert.deepEqual(first.body.items.map(x=>x.id),Array.from({length:30},(_,i)=>mk(35-i)));
+ const previous=await call("a","/api/communication/thread",{peer,before:first.body.next});assert.equal(previous.status,200);
+ assert.deepEqual(previous.body.items.map(x=>x.id),[5,4,3,2,1].map(mk));
+ assert.equal(previous.body.next,null);
+ assert.equal((await call("a","/api/communication/thread",{peer,before:mk(90)})).status,404);
+});
+check("Un identifiant de message ou de contact ne donne pas accès à un MP tiers",async(call,db)=>{
+ const peer=(await call("a","/api/communication/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
+ const {body:{id}}=await call("a","/api/communication/send",{to:peer,body:"privé"});
+ assert.deepEqual((await call("c","/api/communication/thread",{peer,before:null})).body,{items:[],next:null});
+ assert.equal((await call("c","/api/communication/thread",{peer,before:id})).status,404);
+ assert.equal((await call("a","/api/communication/thread",{peer,before:null},"https://outside.invalid")).status,403);
+ db.prepare("UPDATE members SET status='suspended' WHERE subject=?").run("a");
+ assert.equal((await call("a","/api/communication/thread",{peer,before:null})).status,403);
+});

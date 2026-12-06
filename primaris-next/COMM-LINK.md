@@ -3,12 +3,12 @@
 ## Inclus dans le candidat
 
 - **Salon Général** : fil distinct des publications de la communauté ; réponses visibles par les membres actifs, lecture des 50 dernières entrées, actualisation à 20 secondes en onglet visible, retrait par l’auteur ou l’équipe de modération. Limite de 12 envois par minute et par membre, même après retrait.
-- **Messages privés** : boîte existante présentée par conversation, identifiants RP opaques, indication et marquage des non-lus ; accès applicatif aux deux interlocuteurs seulement, sans chiffrement de bout en bout. L’affichage regroupe les 50 dernières entrées de la boîte. Aucun push, email, stockage du brouillon de discussion dans le navigateur ou envoi automatique.
+- **Messages privés** : boîte existante présentée par conversation, identifiants RP opaques, indication et marquage des non-lus ; accès applicatif aux deux interlocuteurs seulement, sans chiffrement de bout en bout. La boîte liste les 50 dernières entrées ; chaque conversation active peut afficher ses propres pages de 30 messages, même quand d’autres conversations occupent la boîte. Aucun push, email, stockage du brouillon de discussion dans le navigateur ou envoi automatique.
 - **Parcours visiteur** : trois briefs interactifs à l’accueil, reprise locale dans sept rubriques et candidature sur la fiche officielle RSI EMGP. Les espaces membre et administration conservent leurs accès et formulaires ; la candidature sur invitation reste distincte.
 
 ## Qualification
 
-`node --test communication.test.mjs lounge.test.mjs` : 15 contrôles. Chromium avec les modules de la branche et le vrai gestionnaire HTTP, JWT de test signés et SQLite compatible avec le contrat D1 : salon A/B, retrait par administrateur, aller-retour privé A/B, non-lus, refus visiteur/candidat/suspendu, administrateur tiers exclu des MP, mauvaise audience et écriture hors origine refusées. Tests de parcours à 320, 390 et 1440 px. Aucun compte de membre ni contenu réel utilisé.
+`node --test communication.test.mjs lounge.test.mjs` : 17 contrôles, dont la pagination d’une conversation masquée par les messages d’un tiers et le rejet d’un curseur qui ne lui appartient pas. Chromium avec les modules de la branche et le vrai gestionnaire HTTP, JWT de test signés et SQLite compatible avec le contrat D1 : salon A/B, retrait par administrateur, aller-retour privé A/B, non-lus, refus visiteur/candidat/suspendu, administrateur tiers exclu des MP, mauvaise audience et écriture hors origine refusées. Tests de parcours à 320, 390 et 1440 px. Aucun compte de membre ni contenu réel utilisé.
 
 ## Activation séparée du rendu
 
@@ -17,3 +17,7 @@ La préversion privée Cloudflare ne possède pas de base D1 configurée. Elle p
 ## Vocal
 
 Aucun micro demandé, aucun audio capturé ou stocké. Le site interdit actuellement le microphone via sa politique navigateur. Pour un vocal intégré : rejoindre explicitement, micro coupé par défaut avec indication visible des participants et bouton quitter, accès membre vérifié à la signalisation, relais TURN pour les réseaux incompatibles avec les connexions directes, tests sur iOS et PC et règles de rétention avant ouverture. Pas de service ajouté.
+
+La [recette détaillée du vocal](RECETTE-VOCAL.md) est préparée mais ne crée ni route ni service ; priorité à la validation du texte. HPSYN Freshness c3169dbb-d47a-4eff-8fe8-ec14985a66e7 : technique PASS, état global UNKNOWN. Skills failure-first, e2e-testing et semantic-web-implementation appliquées.
+
+Historique des MP : Chromium à 390 et 1440 px, vrai gestionnaire HTTP/jetons de recette, conversation de 35 messages occultée dans la boîte par un autre fil, passage au fil suivant et marquage de l’ancien message. Aucune base ni session de production utilisée.

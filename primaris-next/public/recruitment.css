@@ -62,3 +62,4 @@
 .crew-path .actions{margin:0;gap:.45rem;flex-wrap:wrap}
 .crew-path .actions>a{min-height:44px}
 @media(min-width:950px) and (max-width:1180px){.topnav{gap:.65rem}.topnav a{font-size:.77rem}}
+.crew-chat-workspace [data-older]{display:block;margin:.65rem auto .5rem;min-height:44px}

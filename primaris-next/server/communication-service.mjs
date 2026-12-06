@@ -5,7 +5,7 @@ const idOk=v=>typeof v==="string"&&/^[a-f0-9-]{36}$/.test(v);
 const active="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('member','moderator','administrator'))";
 const mod="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('moderator','administrator'))";
 const name=m=>"CASE WHEN "+m+".status='active' THEN COALESCE(NULLIF("+m+".callsign,''),NULLIF("+m+".rp_name,''),'Membre sans indicatif') ELSE 'Ancien membre' END";
-export const COMMUNICATION_PATHS=["/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/report","/api/communication/reports","/api/communication/resolve"];
+export const COMMUNICATION_PATHS=["/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/thread","/api/communication/report","/api/communication/reports","/api/communication/resolve"];
 export async function communication(db,actor,path,method,b){
  if(!actor||actor.status!=="active"||!["member","moderator","administrator"].includes(actor.role))return reply(403,{error:"forbidden"});
  const subject=actor.subject,now=Math.floor(Date.now()/1000),canModerate=actor.role!=="member";
@@ -25,6 +25,21 @@ export async function communication(db,actor,path,method,b){
   return reply(200,{items:r.results.slice(0,50).map(x=>({...x,mine:Boolean(x.mine)})),unread:n.unread,truncated:r.results.length>50,canModerate});
  }
  if(method!=="PUT")return reply(405,{error:"method_not_allowed"});
+ if(path.endsWith("/thread")){
+  if(!exact(b,["peer","before"])||!idOk(b.peer)||!(b.before===null||idOk(b.before)))return reply(400,{error:"invalid_thread"});
+  const peer=(await db.prepare("SELECT subject FROM communication_contacts WHERE id=? AND subject<>? AND "+active).bind(b.peer,subject,subject).first())?.subject;
+  if(!peer)return reply(404,{error:"thread_not_found"});
+  const pair="((x.sender=? AND x.recipient=?) OR (x.sender=? AND x.recipient=?))";
+  let before=null;
+  if(b.before!==null){
+   before=await db.prepare("SELECT x.created_at AS createdAt,x.id FROM communication_messages x WHERE x.id=? AND "+pair+" AND "+active).bind(b.before,subject,peer,peer,subject,subject).first();
+   if(!before)return reply(404,{error:"thread_not_found"});
+  }
+  const cursor=before?" AND (x.created_at<? OR (x.created_at=? AND x.id<?))":"";
+  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE "+pair+" AND "+active+cursor+" ORDER BY x.created_at DESC,x.id DESC LIMIT 31").bind(subject,subject,peer,peer,subject,subject,...(before?[before.createdAt,before.createdAt,before.id]:[])).all();
+  const items=r.results.slice(0,30).map(x=>({...x,mine:Boolean(x.mine),peerId:b.peer}));
+  return reply(200,{items,next:r.results.length>30?items.at(-1).id:null});
+ }
  if(path.endsWith("/send")){
   if(!exact(b,["to","body"])||!idOk(b.to)||typeof b.body!=="string"||!b.body.trim()||b.body.length>2000)return reply(400,{error:"invalid_message"});
   const id=crypto.randomUUID();

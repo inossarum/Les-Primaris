@@ -33,6 +33,7 @@ export function mountCrewChat(root){
   <div class="crew-chat-tools"><div><h3 data-title>Salon Général</h3><span data-meta>Réservé aux membres actifs</span></div><div class="actions"><button type="button" class="outline" data-load>Ouvrir le salon</button><a class="outline" href="/api/me" target="_blank" rel="noopener noreferrer">Connexion sécurisée ↗</a></div></div>
   <div data-peer-field hidden><label for="crew-chat-peer">Conversation avec</label><select id="crew-chat-peer" data-peer><option value="">Choisir un membre</option></select></div>
   <p data-chat-status role="status" aria-live="polite"></p>
+  <button type="button" class="outline" data-older hidden>Charger les messages précédents</button>
   <section class="crew-chat-thread" aria-label="Messages de la conversation" tabindex="0" data-thread hidden></section>
   <form data-chat-form hidden><label for="crew-chat-draft" data-draft-label>Message au salon Général</label><textarea id="crew-chat-draft" name="body" maxlength="1000" rows="3" required></textarea><button type="submit" class="primary">Envoyer</button></form>
   <details data-chat-staff hidden><summary>Signalements du fil communautaire</summary><section data-staff></section></details>
@@ -40,13 +41,29 @@ export function mountCrewChat(root){
  const q=(s)=>root.querySelector(s),field=q("[data-peer]"), status=q("[data-chat-status]"), thread=q("[data-thread]"),form=q("[data-chat-form]"),input=q("textarea");
  let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
  let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
+ let recent=[],older=[],nextOlder=null,threadReady=false;
+ const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;};
+ const privateRows=()=>[...new Map([...older,...recent].map(x=>[x.id,x])).values()].sort((a,b)=>a.createdAt-b.createdAt||(a.id<b.id?-1:a.id>b.id?1:0));
+ const currentRows=()=>mode==="dm"?privateRows():lobby?.items||[];
+ async function readThread(who,before=null){
+  const r=await communicationRequest("/thread",{peer:who,before});
+  if(!Array.isArray(r.items)||r.items.length>30||!r.items.every(p=>message(p)&&p.peerId===who)||!(r.next===null||(idOk(r.next)&&r.items.at(-1)?.id===r.next)))throw Error("response");
+  return r;
+ }
+ function applyLatest(r){
+  if(threadReady&&recent.length&&r.items.length&&!r.items.some(p=>recent.some(x=>x.id===p.id)))older=[];
+  if(older.length)older=[...new Map([...older,...recent].map(x=>[x.id,x])).values()].slice(-300);
+  if(!older.length)nextOlder=r.next;
+  recent=r.items;threadReady=true;
+ }
+
  const drafts=new Map();
  const draftKey=()=>mode==="dm"?"dm:"+peer:"lounge";
  const activeData=()=>mode==="lounge"?lobby:inbox;
  const allowedPeer=()=>contacts.some(p=>p.id===peer);
  const node=(name,value)=>{const a=document.createElement(name);a.textContent=value;return a;};
  const notice=(v)=>{if(status.textContent!==v)status.textContent=v;};
- const clearLive=()=>{lobby=null;inbox=null;contacts=[];q("[data-staff]").replaceChildren();staffMounted=false;stamp="";};
+ const clearLive=()=>{lobby=null;inbox=null;contacts=[];clearThread();q("[data-staff]").replaceChildren();staffMounted=false;stamp="";};
  function syncInput(){input.value=drafts.get(draftKey())||"";}
  input.addEventListener("input",()=>drafts.set(draftKey(),input.value));
  function render(force=false){
@@ -64,7 +81,7 @@ export function mountCrewChat(root){
    field.replaceChildren(new Option("Choisir un membre",""),...people.map(p=>new Option(p.label+(p.unread?" ("+p.unread+" non lu"+(p.unread>1?"s":"")+")":""),p.id)));
    field.dataset.options=options;
   }
-  field.value=peer;
+  field.value=peer;field.disabled=pending;
   const currentPerson=people.find(p=>p.id===peer);
   q("[data-draft-label]").textContent=dm?"Message privé à "+(currentPerson?.label||"un membre"):"Message au salon Général";
   input.maxLength=dm?2000:1000;
@@ -72,16 +89,20 @@ export function mountCrewChat(root){
   form.querySelector("button").disabled=pending||!!failedDraft&&failedDraft===draftKey();
   const staff=q("[data-chat-staff]");staff.hidden=!data?.canModerate||!online;
   if(staff.hidden)staff.open=false;
-  const rows=online?(dm?data.items.filter(x=>x.peerId===peer).slice().reverse():data.items):[];
-  const shouldShow=online&&(!dm||!!currentPerson);
-  const next=JSON.stringify([shouldShow,mode,peer,rows,data?.truncated,data?.canModerate]);
+  const rows=online?currentRows():[];
+  const shouldShow=online&&(!dm||!!currentPerson&&threadReady);
+  const loadOlder=q("[data-older]");
+  loadOlder.hidden=!(dm&&shouldShow&&nextOlder&&older.length<300);
+  loadOlder.disabled=pending;
+  const next=JSON.stringify([shouldShow,mode,peer,rows,dm?older.length:data?.truncated,data?.canModerate]);
   thread.hidden=!shouldShow;
   if(stamp===next&&!force)return;
   stamp=next;
   const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<38;
   const priorTop=thread.scrollTop, focusId=document.activeElement?.dataset?.entry;
   const content=document.createDocumentFragment();
-  if(shouldShow&&data.truncated)content.append(node("p",dm?"Les conversations sont limitées aux 50 derniers messages de la boîte.":"50 derniers messages du salon."));
+  if(shouldShow&&!dm&&data.truncated)content.append(node("p","50 derniers messages du salon."));
+  if(dm&&older.length>=300)content.append(node("p","Limite d’affichage de la session atteinte."));
   if(shouldShow&&!rows.length)content.append(node("p","Aucun message pour le moment."));
   for(const p of rows){
    const item=node("article","");item.className=p.mine?"crew-message is-mine":"crew-message";
@@ -100,7 +121,7 @@ export function mountCrewChat(root){
  }
  async function refresh({quiet=false}={}){
   if(!root.isConnected||pending)return;
-  const mine=++requestNumber, requested=mode;pending=true;render();
+  const mine=++requestNumber, requested=mode, who=peer;pending=true;render();
   if(!quiet)notice("Lecture du canal…");
   try{
    if(requested==="lounge"){
@@ -110,6 +131,10 @@ export function mountCrewChat(root){
     const c=await Promise.all([communicationRequest(),communicationRequest("/contacts")]),[r,people]=c;
     if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!Number.isSafeInteger(r.unread)||r.unread<0||!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact))throw Error("response");
     if(mine===requestNumber){inbox=r;contacts=people.items;}
+    if(who&&mine===requestNumber&&root.isConnected){
+     const latest=await readThread(who);
+     if(mine===requestNumber&&root.isConnected&&peer===who)applyLatest(latest);
+    }
    }
    if(mine!==requestNumber||!root.isConnected)return;
    blocked=false;
@@ -123,6 +148,23 @@ export function mountCrewChat(root){
    notice((quiet?"Actualisation interrompue. ":"")+describeCommunicationError(err,"Ce canal est temporairement indisponible."));
   }finally{if(mine===requestNumber){pending=false;render();}}
  }
+ async function loadPrevious(){
+  if(!nextOlder||pending||blocked||mode!=="dm"||!peer||older.length>=300)return;
+  const who=peer,oldBottom=thread.scrollHeight-thread.scrollTop,mine=++requestNumber;
+  const control=q("[data-older]");
+  pending=true;render();notice("Chargement de l’historique…");
+  try{
+   const r=await readThread(who,nextOlder);
+   if(mine!==requestNumber||!root.isConnected||peer!==who)return;
+   older=[...new Map([...older,...r.items].map(x=>[x.id,x])).values()];nextOlder=r.next;
+   notice(r.items.length?"Messages précédents chargés.":"Plus de messages précédents.");
+  }catch(err){
+   if(mine===requestNumber&&root.isConnected){
+    if(["401","403","503"].includes(err?.message)){clearLive();blocked=true;drafts.clear();syncInput();}
+    notice(describeCommunicationError(err,"Historique indisponible."));
+   }
+  }finally{if(mine===requestNumber){pending=false;render();if(root.isConnected){thread.scrollTop=Math.max(0,thread.scrollHeight-oldBottom);(control.hidden?thread:control).focus({preventScroll:true});}}}
+ }
  async function mutate(action,payload){
   if(!root.isConnected||pending||blocked||!activeData())return;
   const requested=mode,mine=++requestNumber,key=draftKey();
@@ -133,6 +175,7 @@ export function mountCrewChat(root){
    if(action==="send"?!idOk(r.id):r.ok!==true)throw Error("response");
    accepted=true;
    if(action==="send"){drafts.delete(key);if(key===draftKey())syncInput();}
+   if(action==="read"){for(const list of [recent,older])for(const entry of list)if(entry.id===payload.id&&entry.readAt===null)entry.readAt=Math.floor(Date.now()/1000);}
    outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?"Message retiré.":"Message marqué comme lu.";
    if(root.isConnected&&mine===requestNumber)notice(outcomes[requested]);
   }catch(err){
@@ -148,13 +191,18 @@ export function mountCrewChat(root){
  root.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
+  if(b.hasAttribute("data-older")){void loadPrevious();return;}
   if(b.hasAttribute("data-load")){open=true;void refresh();return;}
   if(b.dataset.entry&&idOk(b.dataset.entry)){
-   const a=b.dataset.action,entry=activeData()?.items.find(x=>x.id===b.dataset.entry);
+   const a=b.dataset.action,entry=currentRows().find(x=>x.id===b.dataset.entry);
    if(entry&&((mode==="dm"&&a==="read"&&!entry.mine&&entry.peerId===peer)||(mode==="lounge"&&a==="remove"&&(entry.mine||lobby.canModerate)&&window.confirm("Retirer ce message du salon ?"))))void mutate(a,{id:entry.id});
   }
  });
- field.addEventListener("change",()=>{peer=idOk(field.value)?field.value:"";syncInput();render(true);});
+ field.addEventListener("change",()=>{
+  if(pending)return;
+  peer=idOk(field.value)?field.value:"";clearThread();syncInput();render(true);
+  if(peer)void refresh().then(()=>{if(root.isConnected&&document.activeElement===document.body)field.focus({preventScroll:true});});
+ });
  form.addEventListener("submit",ev=>{
   ev.preventDefault();const body=input.value.trim();
   if(!body||body.length>input.maxLength||form.hidden||failedDraft===draftKey())return;
