@@ -63,3 +63,7 @@
 .crew-path .actions>a{min-height:44px}
 @media(min-width:950px) and (max-width:1180px){.topnav{gap:.65rem}.topnav a{font-size:.77rem}}
 .crew-chat-workspace [data-older]{display:block;margin:.65rem auto .5rem;min-height:44px}
+.crew-chat-history-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem;align-items:center}
+.crew-chat-history-actions:has(> :not([hidden])) [data-older]{margin:0}
+.crew-chat-history-actions button{min-height:44px}
+.crew-chat-history-actions:not(:has(> :not([hidden]))){display:none}

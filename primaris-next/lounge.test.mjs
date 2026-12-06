@@ -72,7 +72,7 @@ check("L’historique d’un équipage reste accessible au-delà de la boîte r�
 check("Un identifiant de message ou de contact ne donne pas accès à un MP tiers",async(call,db)=>{
  const peer=(await call("a","/api/communication/contacts")).body.items.find(x=>x.callsign==="Boreal").id;
  const {body:{id}}=await call("a","/api/communication/send",{to:peer,body:"privé"});
- assert.deepEqual((await call("c","/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:0});
+ assert.deepEqual((await call("c","/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:0,readThrough:null});
  assert.equal((await call("c","/api/communication/thread",{peer,before:id})).status,404);
  assert.equal((await call("a","/api/communication/thread",{peer,before:null},"https://outside.invalid")).status,403);
  db.prepare("UPDATE members SET status='suspended' WHERE subject=?").run("a");
@@ -92,8 +92,31 @@ check("Seul l’expéditeur peut effacer un MP ; son texte et le non-lu disparai
  for(const [who,peer] of [["a",b],["b",a]]){
   const r=await call(who,"/api/communication");
   assert.equal(r.body.items.length,0);assert.equal(r.body.unread,0);
-  assert.deepEqual((await call(who,"/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:1});
+  assert.deepEqual((await call(who,"/api/communication/thread",{peer,before:null})).body,{items:[],next:null,removed:1,readThrough:null});
  }
  const row=db.prepare("SELECT body,is_removed FROM communication_messages WHERE id=?").get(id);
  assert.equal(row.body.trim(),"");assert.equal(row.is_removed,1);
+});
+check("Les non-lus par fil survivent à la limite du flux récent, et la lecture groupée ne touche pas les nouveaux messages",async(call,db)=>{
+ const peers=await call("a","/api/communication/contacts");
+ const b=peers.body.items.find(x=>x.callsign==="Boreal").id,c=peers.body.items.find(x=>x.callsign==="Commandement").id;
+ const mk=i=>"94000000-0000-4000-8000-"+String(i).padStart(12,"0");
+ const add=db.prepare("INSERT INTO communication_messages(id,sender,recipient,body,created_at) VALUES (?,?,?,?,?)");
+ for(let i=10;i<45;i++)add.run(mk(i),"b","a","fil B "+i,80);
+ for(let i=45;i<98;i++)add.run(mk(i),"c","a","fil C "+i,100);
+ const before=(await call("a","/api/communication")).body;
+ assert.equal(before.unread,88);
+ assert.equal(before.unreadByPeer.find(x=>x.peerId===b).count,35);
+ assert.ok(!before.items.some(x=>x.peerId===b));
+ const current=(await call("a","/api/communication/thread",{peer:b,before:null})).body;
+ add.run(mk(1),"b","a","arrivé après, même seconde, UUID plus petit",80);
+ assert.equal((await call("a","/api/communication/thread/read",{peer:b,through:mk(97)})).status,404);
+ assert.equal((await call("c","/api/communication/thread/read",{peer:b,through:current.readThrough})).status,404);
+ assert.equal((await call("a","/api/communication/thread/read",{peer:b,through:current.readThrough},"https://other.invalid")).status,403);
+ assert.deepEqual((await call("a","/api/communication/thread/read",{peer:b,through:current.readThrough})).body,{ok:true,marked:35});
+ const after=(await call("a","/api/communication")).body;
+ assert.equal(after.unread,54);
+ assert.equal(after.unreadByPeer.find(x=>x.peerId===b).count,1);
+ assert.equal(after.unreadByPeer.find(x=>x.peerId===c).count,53);
+ assert.equal(db.prepare("SELECT read_at FROM communication_messages WHERE id=?").get(mk(1)).read_at,null);
 });

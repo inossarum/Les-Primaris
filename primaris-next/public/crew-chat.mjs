@@ -13,13 +13,14 @@ async function loungeRequest(path="",body){
  return await r.json();
 }
 
-export function conversationList(items,contacts){
+export function conversationList(items,contacts,totals=[]){
  const people=new Map(),unread=new Map();
  for(const p of items){
   if(!people.has(p.peerId))people.set(p.peerId,{id:p.peerId,name:p.mine?p.recipientName:p.senderName,active:false});
   if(!p.mine&&p.readAt===null)unread.set(p.peerId,(unread.get(p.peerId)||0)+1);
  }
  for(const p of contacts) people.set(p.id,{id:p.id,name:label(p),active:true});
+ for(const row of totals)unread.set(row.peerId,row.count);
  const rows=[...people.values()], duplicates=new Map();
  for(const p of rows)duplicates.set(p.name,(duplicates.get(p.name)||0)+1);
  return rows.map(p=>({...p,unread:unread.get(p.id)||0,label:p.name+(duplicates.get(p.name)>1?" · "+p.id.slice(0,8):"")}));
@@ -33,7 +34,7 @@ export function mountCrewChat(root){
   <div class="crew-chat-tools"><div><h3 data-title>Salon Général</h3><span data-meta>Réservé aux membres actifs</span></div><div class="actions"><button type="button" class="outline" data-load>Ouvrir le salon</button><a class="outline" href="/api/me" target="_blank" rel="noopener noreferrer">Connexion sécurisée ↗</a></div></div>
   <div data-peer-field hidden><label for="crew-chat-peer">Conversation avec</label><select id="crew-chat-peer" data-peer><option value="">Choisir un membre</option></select></div>
   <p data-chat-status role="status" aria-live="polite"></p>
-  <button type="button" class="outline" data-older hidden>Charger les messages précédents</button>
+  <div class="crew-chat-history-actions"><button type="button" class="outline" data-older hidden>Charger les messages précédents</button><button type="button" class="outline" data-read-thread hidden>Marquer la conversation comme lue</button></div>
   <section class="crew-chat-thread" aria-label="Messages de la conversation" tabindex="0" data-thread hidden></section>
   <form data-chat-form hidden><label for="crew-chat-draft" data-draft-label>Message au salon Général</label><textarea id="crew-chat-draft" name="body" maxlength="1000" rows="3" required></textarea><button type="submit" class="primary">Envoyer</button></form>
   <details data-chat-staff hidden><summary>Signalements du fil communautaire</summary><section data-staff></section></details>
@@ -41,13 +42,13 @@ export function mountCrewChat(root){
  const q=(s)=>root.querySelector(s),field=q("[data-peer]"), status=q("[data-chat-status]"), thread=q("[data-thread]"),form=q("[data-chat-form]"),input=q("textarea");
  let mode="lounge",peer="",open=false,pending=false,blocked=false,requestNumber=0,stamp="",staffMounted=false,failedDraft="",timer;
  let lobby=null,inbox=null,contacts=[],outcomes={lounge:"",dm:""};
- let recent=[],older=[],nextOlder=null,threadReady=false,removalRevision=null;
- const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;removalRevision=null;};
+ let recent=[],older=[],nextOlder=null,threadReady=false,removalRevision=null,readThrough=null;
+ const clearThread=()=>{recent=[];older=[];nextOlder=null;threadReady=false;removalRevision=null;readThrough=null;};
  const privateRows=()=>[...new Map([...older,...recent].map(x=>[x.id,x])).values()].sort((a,b)=>a.createdAt-b.createdAt||(a.id<b.id?-1:a.id>b.id?1:0));
  const currentRows=()=>mode==="dm"?privateRows():lobby?.items||[];
  async function readThread(who,before=null){
   const r=await communicationRequest("/thread",{peer:who,before});
-  if(!Number.isSafeInteger(r.removed)||r.removed<0||!Array.isArray(r.items)||r.items.length>30||!r.items.every(p=>message(p)&&p.peerId===who)||!(r.next===null||(idOk(r.next)&&r.items.at(-1)?.id===r.next)))throw Error("response");
+  if(!(r.readThrough===null||idOk(r.readThrough))||!Number.isSafeInteger(r.removed)||r.removed<0||!Array.isArray(r.items)||r.items.length>30||!r.items.every(p=>message(p)&&p.peerId===who)||!(r.next===null||(idOk(r.next)&&r.items.at(-1)?.id===r.next)))throw Error("response");
   return r;
  }
  function applyLatest(r){
@@ -56,7 +57,7 @@ export function mountCrewChat(root){
   if(threadReady&&recent.length&&r.items.length&&!r.items.some(p=>recent.some(x=>x.id===p.id)))older=[];
   if(older.length)older=[...new Map([...older,...recent].map(x=>[x.id,x])).values()].slice(-300);
   if(!older.length)nextOlder=r.next;
-  recent=r.items;threadReady=true;
+  recent=r.items;readThrough=r.readThrough;threadReady=true;
  }
 
  const drafts=new Map();
@@ -77,7 +78,7 @@ export function mountCrewChat(root){
   const load=q("[data-load]");load.textContent=open&&!blocked?"Actualiser":dm?"Ouvrir ma boîte":"Ouvrir le salon";load.disabled=pending;
   q("[data-peer-field]").hidden=!(dm&&online);
   const unread=q("[data-unread]");unread.textContent=inbox?.unread?String(inbox.unread)+" non lus":"";unread.hidden=!inbox?.unread;
-  const people=dm&&data?conversationList(data.items,contacts):[];
+  const people=dm&&data?conversationList(data.items,contacts,data.unreadByPeer):[];
   const options=JSON.stringify(people.map(({id,label,unread})=>[id,label,unread]));
   if(dm&&field.dataset.options!==options){
    field.replaceChildren(new Option("Choisir un membre",""),...people.map(p=>new Option(p.label+(p.unread?" ("+p.unread+" non lu"+(p.unread>1?"s":"")+")":""),p.id)));
@@ -96,6 +97,9 @@ export function mountCrewChat(root){
   const loadOlder=q("[data-older]");
   loadOlder.hidden=!(dm&&shouldShow&&nextOlder&&older.length<300);
   loadOlder.disabled=pending;
+  const readThreadButton=q("[data-read-thread]");
+  readThreadButton.hidden=!(dm&&shouldShow&&currentPerson?.unread>0&&readThrough);
+  readThreadButton.disabled=pending;
   const next=JSON.stringify([shouldShow,mode,peer,rows,dm?older.length:data?.truncated,data?.canModerate]);
   thread.hidden=!shouldShow;
   if(stamp===next&&!force)return;
@@ -131,7 +135,7 @@ export function mountCrewChat(root){
     if(mine===requestNumber)lobby=r;
    }else{
     const c=await Promise.all([communicationRequest(),communicationRequest("/contacts")]),[r,people]=c;
-    if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!Number.isSafeInteger(r.unread)||r.unread<0||!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact))throw Error("response");
+    if(!Array.isArray(r.items)||r.items.length>50||!r.items.every(message)||!Number.isSafeInteger(r.unread)||r.unread<0||!Array.isArray(r.unreadByPeer)||r.unreadByPeer.length>100||!r.unreadByPeer.every(x=>x&&idOk(x.peerId)&&Number.isSafeInteger(x.count)&&x.count>0&&x.count<=r.unread)||!Array.isArray(people.items)||people.items.length>100||!people.items.every(contact))throw Error("response");
     if(mine===requestNumber){inbox=r;contacts=people.items;}
     if(who&&mine===requestNumber&&root.isConnected){
      const latest=await readThread(who);
@@ -188,7 +192,7 @@ export function mountCrewChat(root){
     if(requested==="dm"){recent=recent.filter(p=>p.id!==payload.id);older=older.filter(p=>p.id!==payload.id);}
     else lobby={...lobby,items:lobby.items.filter(p=>p.id!==payload.id)};
    }
-   outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?(requested==="dm"?"Message effacé pour les deux interlocuteurs.":"Message retiré."):"Message marqué comme lu.";
+   outcomes[requested]=action==="send"?"Message envoyé.":action==="remove"?(requested==="dm"?"Message effacé pour les deux interlocuteurs.":"Message retiré."):action==="thread/read"?"Conversation marquée comme lue. Les nouveaux messages restent non lus.":"Message marqué comme lu.";
    if(root.isConnected&&mine===requestNumber)notice(outcomes[requested]);
   }catch(err){
    if(root.isConnected&&mine===requestNumber){
@@ -203,6 +207,7 @@ export function mountCrewChat(root){
  root.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.mode&&b.dataset.mode!==mode&&!pending){mode=b.dataset.mode;stamp="";syncInput();notice("");render(true);if(open&&!blocked)void refresh();return;}
+  if(b.hasAttribute("data-read-thread")){const through=readThrough;if(mode==="dm"&&through&&idOk(peer))void mutate("thread/read",{peer,through});return;}
   if(b.hasAttribute("data-older")){void loadPrevious();return;}
   if(b.hasAttribute("data-load")){open=true;void refresh();return;}
   if(b.dataset.entry&&idOk(b.dataset.entry)){

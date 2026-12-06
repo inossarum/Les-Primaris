@@ -5,7 +5,7 @@ const idOk=v=>typeof v==="string"&&/^[a-f0-9-]{36}$/.test(v);
 const active="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('member','moderator','administrator'))";
 const mod="EXISTS (SELECT 1 FROM members a WHERE a.subject=? AND a.status='active' AND a.role IN ('moderator','administrator'))";
 const name=m=>"CASE WHEN "+m+".status='active' THEN COALESCE(NULLIF("+m+".callsign,''),NULLIF("+m+".rp_name,''),'Membre sans indicatif') ELSE 'Ancien membre' END";
-export const COMMUNICATION_PATHS=["/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/thread","/api/communication/remove","/api/communication/report","/api/communication/reports","/api/communication/resolve"];
+export const COMMUNICATION_PATHS=["/api/communication","/api/communication/contacts","/api/communication/send","/api/communication/read","/api/communication/thread","/api/communication/thread/read","/api/communication/remove","/api/communication/report","/api/communication/reports","/api/communication/resolve"];
 export async function communication(db,actor,path,method,b){
  if(!actor||actor.status!=="active"||!["member","moderator","administrator"].includes(actor.role))return reply(403,{error:"forbidden"});
  const subject=actor.subject,now=Math.floor(Date.now()/1000),canModerate=actor.role!=="member";
@@ -21,8 +21,8 @@ export async function communication(db,actor,path,method,b){
    return reply(200,{items:r.results.slice(0,100).map(x=>({...x})),truncated:r.results.length>100});
   }
   const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName,CASE WHEN x.sender=? THEN tc.id ELSE sc.id END AS peerId FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient JOIN communication_contacts sc ON sc.subject=x.sender JOIN communication_contacts tc ON tc.subject=x.recipient WHERE (x.sender=? OR x.recipient=?) AND x.is_removed=0 AND "+active+" ORDER BY x.created_at DESC,x.id DESC LIMIT 51").bind(subject,subject,subject,subject,subject).all();
-  const n=await db.prepare("SELECT count(*) AS unread FROM communication_messages WHERE recipient=? AND read_at IS NULL AND is_removed=0 AND "+active).bind(subject,subject).first();
-  return reply(200,{items:r.results.slice(0,50).map(x=>({...x,mine:Boolean(x.mine)})),unread:n.unread,truncated:r.results.length>50,canModerate});
+  const n=await db.prepare("SELECT c.id AS peerId,count(*) AS count,SUM(count(*)) OVER () AS total FROM communication_messages x JOIN communication_contacts c ON c.subject=x.sender WHERE x.recipient=? AND x.read_at IS NULL AND x.is_removed=0 AND "+active+" GROUP BY c.id ORDER BY count DESC,c.id LIMIT 100").bind(subject,subject).all();
+  return reply(200,{items:r.results.slice(0,50).map(x=>({...x,mine:Boolean(x.mine)})),unread:n.results[0]?.total??0,unreadByPeer:n.results.map(({peerId,count})=>({peerId,count})),truncated:r.results.length>50,canModerate});
  }
  if(method!=="PUT")return reply(405,{error:"method_not_allowed"});
  if(path.endsWith("/thread")){
@@ -36,10 +36,11 @@ export async function communication(db,actor,path,method,b){
    before=await db.prepare("SELECT x.created_at AS createdAt,x.id FROM communication_messages x WHERE x.id=? AND "+pair+" AND "+active).bind(b.before,subject,peer,peer,subject,subject).first();
    if(!before)return reply(404,{error:"thread_not_found"});
   }
-  const cursor=before?" AND (x.created_at<? OR (x.created_at=? AND x.id<?))":"";
-  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE "+pair+" AND x.is_removed=0 AND "+active+cursor+" ORDER BY x.created_at DESC,x.id DESC LIMIT 31").bind(subject,subject,peer,peer,subject,subject,...(before?[before.createdAt,before.createdAt,before.id]:[])).all();
+  const last=b.before===null?await db.prepare("SELECT x.id,x.rowid AS sequence FROM communication_messages x WHERE "+pair+" AND x.is_removed=0 AND "+active+" ORDER BY x.rowid DESC LIMIT 1").bind(subject,peer,peer,subject,subject).first():null;
+  const cursor=before?" AND (x.created_at<? OR (x.created_at=? AND x.id<?))":" AND x.rowid<=?";
+  const r=await db.prepare("SELECT x.id,x.body,x.created_at AS createdAt,x.read_at AS readAt,x.sender=? AS mine,"+name("s")+" AS senderName,"+name("t")+" AS recipientName FROM communication_messages x JOIN members s ON s.subject=x.sender JOIN members t ON t.subject=x.recipient WHERE "+pair+" AND x.is_removed=0 AND "+active+cursor+" ORDER BY x.created_at DESC,x.id DESC LIMIT 31").bind(subject,subject,peer,peer,subject,subject,...(before?[before.createdAt,before.createdAt,before.id]:[last?.sequence??0])).all();
   const items=r.results.slice(0,30).map(x=>({...x,mine:Boolean(x.mine),peerId:b.peer}));
-  return reply(200,{items,next:r.results.length>30?items.at(-1).id:null,removed:revision.removed});
+  return reply(200,{items,next:r.results.length>30?items.at(-1).id:null,removed:revision.removed,readThrough:last?.id??null});
  }
  if(path.endsWith("/send")){
   if(!exact(b,["to","body"])||!idOk(b.to)||typeof b.body!=="string"||!b.body.trim()||b.body.length>2000)return reply(400,{error:"invalid_message"});
@@ -54,6 +55,15 @@ export async function communication(db,actor,path,method,b){
   // Idempotent for the author; do not reveal existence to anyone else.
   const prior=await db.prepare("SELECT 1 AS removed FROM communication_messages WHERE id=? AND sender=? AND is_removed=1 AND "+active).bind(b.id,subject,subject).first();
   return prior?reply(200,{ok:true}):reply(403,{error:"remove_denied"});
+ }
+ if(path.endsWith("/thread/read")){
+  if(!exact(b,["peer","through"])||!idOk(b.peer)||!idOk(b.through))return reply(400,{error:"invalid_thread"});
+  const peer=(await db.prepare("SELECT subject FROM communication_contacts WHERE id=? AND subject<>? AND "+active).bind(b.peer,subject,subject).first())?.subject;
+  if(!peer)return reply(404,{error:"thread_not_found"});
+  const through=await db.prepare("SELECT x.rowid AS sequence FROM communication_messages x WHERE x.id=? AND ((x.sender=? AND x.recipient=?) OR (x.sender=? AND x.recipient=?)) AND "+active).bind(b.through,subject,peer,peer,subject,subject).first();
+  if(!through)return reply(404,{error:"thread_not_found"});
+  const r=await db.prepare("UPDATE communication_messages SET read_at=? WHERE recipient=? AND sender=? AND read_at IS NULL AND is_removed=0 AND rowid<=? AND "+active).bind(now,subject,peer,through.sequence,subject).run();
+  return reply(200,{ok:true,marked:r.meta?.changes??0});
  }
  if(path.endsWith("/read")){
   if(!exact(b,["id"])||!idOk(b.id))return reply(400,{error:"invalid_id"});
