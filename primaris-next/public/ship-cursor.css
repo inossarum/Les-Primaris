@@ -1,0 +1,9 @@
+.ship-pointer-layer { position:fixed;inset:0;pointer-events:none;z-index:75;overflow:hidden }
+.ship-pointer-layer[hidden],.ship-pointer-hull[hidden] {display:none}
+.ship-pointer-hull { position:absolute;top:0;left:0;width:44px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 3px #01060e);pointer-events:none;user-select:none;will-change:transform }
+.ship-pointer-salvo { position:absolute;pointer-events:none;width:24px;height:16px; }
+.ship-pointer-salvo::before,.ship-pointer-salvo::after { content:"";position:absolute;right:0;width:15px;height:1.5px;border-radius:4px;background:#d3fbff;box-shadow:0 0 7px 1px #58caff;transform:rotate(-25deg); }
+.ship-pointer-salvo::before {top:2px}.ship-pointer-salvo::after {top:8px;right:5px}
+@media (prefers-reduced-motion:reduce),(any-pointer:coarse) and (not (any-pointer:fine)) {
+ .ship-pointer-layer {display:none!important}
+}

@@ -271,5 +271,6 @@ document.addEventListener("error",ev=>{const img=ev.target;if(!img.matches?.("im
 new MutationObserver(()=>scopeLegacyLinks(view,legacyBranch(current,location.hash),militaryDivision(current,location.hash))).observe(view,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
 window.addEventListener("hashchange",()=>{openedShipRoute="";if(dialog.open)dialog.close();render();window.scrollTo(0,0);if(!dialog.open)document.querySelector("#main").focus({preventScroll:true});});render();mountGuide(document.getElementById("primaris-guide"));
 mountSpaceTraffic();
+import("./ship-cursor.mjs").then(({mountShipPointer})=>mountShipPointer()).catch(()=>{});
 })();
 
