@@ -10,7 +10,7 @@ test("branches civile et militaire",()=>assert.ok((h=>h.includes("Exercitus Prim
 test("accès membres distinct",()=>assert.ok((h=>h.includes('href="#/profil"')&&h.includes('href="#/carrieres"'))(html)));
 test("aucun chiffre de membre fictif",()=>assert.ok((h=>! /membres actifs|recrutement ouvert/i.test(h))(html)));
 test("contenu autonome",()=>assert.ok((h=>h.includes('class="public-hero"')&&h.includes('class="public-join"'))(html)));
-test("image locale préchargée",()=>assert.ok((h=>h.includes('rel="preload" as="image" href="./frontier.svg"'))(html)));
+test("image locale préchargée",()=>assert.ok((h=>h.includes('rel="preload" as="image" href="./brand/primaris-orbital-hero.webp"'))(html)));
 test("preview non indexée",()=>assert.ok((h=>h.includes('name="robots" content="noindex,nofollow"'))(html)));
 const routePath=route;
 test("routes publiques connues",()=>{for(const [,route] of html.matchAll(/href="#\/([^"]+)"/g))assert.ok(NAV.some(r=>r[0]===routePath(route)));});
