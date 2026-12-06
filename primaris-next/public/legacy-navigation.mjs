@@ -30,34 +30,57 @@ export function legacyBranch(route,hash){
  if(route==="carrieres"&&q.get("secteur")==="Civil")return "civil";
  return q.get("branche")==="exercitus"||(route==="carrieres"&&q.get("secteur")==="Militaire")?"exercitus":"civil";
 }
-export function legacyLinks(branch){
+const divisionIds=new Set(["infanterie","aerospatiale"]);
+const departmentDivisions=Object.freeze({infantryDepartment:"infanterie",aerospatialDepartment:"aerospatiale"});
+const divisionRoutes=new Set([
+ "exercitus","menu-militaire","tableau-militaire","carrieres","organisation","briefing",
+ "encyclopedie","flottes","contact","recrutement","missions","communaute",
+ "equipage","operations-membres","canaux-membres","hangar","profil","marche"
+]);
+export function militaryDivision(route,hash){
+ if(legacyBranch(route,hash)!=="exercitus"||!divisionRoutes.has(route))return "";
+ const q=new URLSearchParams(String(hash||"").split("?")[1]||"");
+ const department=q.get("departement");
+ if(route==="carrieres"&&department)return Object.hasOwn(departmentDivisions,department)?departmentDivisions[department]:"";
+ const values=q.getAll("division");
+ return values.length===1&&divisionIds.has(values[0])?values[0]:"";
+}
+export function legacyLinks(branch,division=""){
  const military=branch==="exercitus", query=military?"?branche=exercitus":"";
+ const scoped=military&&divisionIds.has(division)?"&division="+division:"";
+ const landing=scoped?"?division="+division:"";
  return [
-  military?["menu","#/menu-militaire","Menu militaire"]:["menu","#/carrieres?secteur=Civil","Départements civils"],
-  ["home",military?"#/exercitus":"#/accueil","Accueil"],
-  ["atlas","#/encyclopedie"+query,"Encyclopédie"],
-  ["contact","#/contact"+query,"Contact"],
-  ["account","#/equipage"+query,"Compte"]
+  military?["menu","#/menu-militaire"+landing,"Menu militaire"]:["menu","#/carrieres?secteur=Civil","Départements civils"],
+  ["home",military?"#/exercitus"+landing:"#/accueil","Accueil"],
+  ["atlas","#/encyclopedie"+query+scoped,"Encyclopédie"],
+  ["contact","#/contact"+query+scoped,"Contact"],
+  ["account","#/equipage"+query+scoped,"Compte"]
  ];
 }
 
-/** Preserve navigation chrome only. These query parameters never grant a permission. */
+/** Visual routing only; neither branch nor division confers privileges. */
 const contextualRoutes=new Set([
  "encyclopedie","flottes","contact","recrutement","missions","communaute",
  "equipage","operations-membres","canaux-membres","hangar","profil","marche"
 ]);
-export function legacyContextHref(href,branch){
+export function legacyContextHref(href,branch,division=""){
  if(branch!=="exercitus"||typeof href!=="string")return href;
  const match=/^#\/([a-z-]+)(?:\?([^#]*))?$/.exec(href);
- if(!match||!contextualRoutes.has(match[1]))return href;
- if(new URLSearchParams(match[2]||"").has("branche"))return href;
- return "#/"+match[1]+"?"+(match[2]?match[2]+"&":"")+"branche=exercitus";
+ if(!match)return href;
+ const [,route,search]=match,q=new URLSearchParams(search||"");
+ const scope=divisionIds.has(division);
+ if(q.has("branche")&&q.get("branche")!=="exercitus")return href;
+ if(route==="carrieres"&&q.get("secteur")==="Civil")return href;
+ if(!contextualRoutes.has(route)&&!(scope&&divisionRoutes.has(route)&&route!=="exercitus"))return href;
+ const more=[];
+ if(!q.has("branche"))more.push("branche=exercitus");
+ if(scope&&!q.has("division")&&!(route==="carrieres"&&q.has("departement")))more.push("division="+division);
+ return more.length?"#/"+route+"?"+[search,...more].filter(Boolean).join("&"):href;
 }
-export function scopeLegacyLinks(root,branch){
+export function scopeLegacyLinks(root,branch,division=""){
  if(branch!=="exercitus"||!root?.querySelectorAll)return;
  for(const link of root.querySelectorAll('a[href^="#/"]')){
-  const current=link.getAttribute("href"), next=legacyContextHref(current,branch);
+  const current=link.getAttribute("href"), next=legacyContextHref(current,branch,division);
   if(current!==next)link.setAttribute("href",next);
  }
 }
-
