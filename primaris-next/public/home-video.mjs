@@ -29,7 +29,7 @@ function refresh() {
  function onError() {errored=true;playWanted=false;toggle.disabled=true;display(false);}
  function sync() {
   const turn = ++revision;
-  if (!playWanted || document.hidden || errored) {
+  if (!playWanted || document.hidden || document.getElementById("branch-film-dialog")?.open || errored) {
    video.pause();
    if (!playWanted || !hero.hasAttribute("data-video-visible")) display(false);
    return;
@@ -53,10 +53,12 @@ function refresh() {
  video.addEventListener("error",onError);
  motion.addEventListener("change",changed);
  document.addEventListener("visibilitychange",sync);
+ document.addEventListener("branch-film-change",sync);
  detach=()=>{
   alive=false;playWanted=false;revision++;
   motion.removeEventListener("change",changed);
   document.removeEventListener("visibilitychange",sync);
+  document.removeEventListener("branch-film-change",sync);
   toggle.removeEventListener("click",click);
   video.removeEventListener("error",onError);
   video.pause();

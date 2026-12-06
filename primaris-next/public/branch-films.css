@@ -1,0 +1,29 @@
+/* Branch films are opt-in. Colour tokens remain owned by branch-theme.css. */
+button.branch-film-home {
+  display:inline-flex;align-items:center;gap:.55rem;width:max-content;max-width:100%;
+  margin-top:.75rem;min-height:44px;background:#090e18de;color:#f2f5f4;border-color:#94a1ad;
+  padding:.55rem .85rem;font-weight:650;
+}
+.branch-film-home small{color:#d2d7df;font:600 .75rem var(--mono)}
+button.branch-film-feature {
+  display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:stretch;
+  width:100%;margin:0 0 1.4rem;padding:0;text-align:left;overflow:hidden;
+  color:var(--text);background:var(--panel);border-color:#6a829a;
+}
+.branch-film-feature img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.branch-film-feature-copy{padding:clamp(1rem,3vw,2.4rem);display:grid;align-content:center;gap:.65rem;min-width:0}
+.branch-film-feature-copy small{color:var(--accent);font:700 .75rem var(--mono);letter-spacing:.11em}
+.branch-film-feature-copy strong{font-size:clamp(1.7rem,3.8vw,3.35rem);line-height:1.04}
+.branch-film-feature-copy b{width:fit-content;border-bottom:1px solid currentColor;padding-block:.3rem}
+button.branch-film-feature:focus-visible,button.branch-film-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
+dialog.branch-film-dialog{width:min(96vw,62rem);max-width:96vw;max-height:92dvh;background:#0a1019;color:#edf1f8;padding:clamp(.65rem,2vw,1.15rem);overflow:auto;border:1px solid #7891ac}
+dialog.branch-film-dialog::backdrop{background:#02060aeb}
+.branch-film-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.branch-film-header h2{font-size:clamp(1.1rem,3.6vw,1.6rem);margin:0;line-height:1.2}
+.branch-film-header button{min-height:44px}
+.branch-film-dialog video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:#030406}
+.branch-film-dialog video[hidden]{display:none}
+.branch-film-dialog p,.branch-film-dialog details{margin:.65rem 0 0;color:#dbe4ee;font-size:.88rem}
+.branch-film-dialog summary{cursor:pointer;min-height:32px}
+.branch-film-dialog a{color:#b6dcff;text-decoration:underline}
+@media(max-width:600px){button.branch-film-feature{grid-template-columns:1fr}}

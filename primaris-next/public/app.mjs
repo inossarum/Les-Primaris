@@ -109,6 +109,10 @@ const departmentLink=(id,d)=>"carrieres?secteur=Militaire&departement="+d.dept;
 const divisionMark=d=>'<div class="division-emblem"><img src="./brand/'+d.dept+'.webp" width="72" height="72" alt=""></div>';
 function militaryLanding(id){
  if(!id)return title("EXERCITUS","L’Exercitus Primaris","Deux subdivisions. Choisissez où vous voulez embarquer.")+
+  `<button class="branch-film-feature outline" type="button" data-branch-film="military" aria-haspopup="dialog">
+    <img src="./brand/film-exercitus.webp" width="960" height="540" alt="" decoding="async">
+    <span class="branch-film-feature-copy"><small>FILM EXERCITUS · 25 S</small><strong>De l’orbite au sol</strong><span>En formation, en combat spatial, puis avec l’Infanterie.</span><b><span aria-hidden="true">▶︎</span> Voir le film</b></span>
+  </button>`+
   '<div class="division-grid">'+Object.entries(divisions).map(([key,d])=>'<article class="card division-card" data-division-style="'+key+'">'+divisionMark(d)+'<div class="card-body"><div class="eyebrow">EXERCITUS / SUBDIVISION</div><h2>'+e(d.label)+'</h2><p>'+e(d.desc)+'</p>'+link(divisionHome(key),"Entrer dans l’"+(key==="infanterie"?"Infanterie":"Aérospatiale"),"primary")+'</div></article>').join("")+'</div>'+
   '<div class="actions military-shared">'+link("menu-militaire","Menu militaire commun")+link("tableau-militaire","Tableau de l’Exercitus")+link("accueil","Revenir à l’accueil civil")+'</div>';
  const d=divisions[id];
