@@ -1,3 +1,4 @@
+import {verseConsole,verseMode,mountVerseConsole} from "./verse-console.mjs";
 import {deckPlanState,deckPlanHref,deckPlanShipLink,renderDeckPlans} from "./deck-plans.mjs";
 import {texturedShipUrl,TEXTURED_CATALOG_COUNT} from "./ship-texture-viewer.mjs";
 import {fleetSurface} from "./fleet-surface.mjs";
@@ -90,7 +91,6 @@ const crewPrompts=Object.freeze({
  flottes:["À quels postes monterez-vous ?","Revenez à la préparation de votre équipage."],
  missions:["Préparez le prochain départ","Essayez le brief hors inscription, avant une opération."],
  encyclopedie:["Des archives à la passerelle","Transformez vos découvertes en idée de sortie."],
- marche:["Du fret à l’équipage","Explorez le jeu en groupe à partir d’un exemple."],
  communaute:["Trouvez votre équipage","Les transmissions réelles sont réservées aux membres actifs."]
 });
 function appendCrewPath(){
@@ -184,7 +184,14 @@ function openLinkedShip(){
  const ship=SHIPS.find(item=>item.id===id);
  if(ship){if(!dialog.open)openShip(ship);}else notify("Fiche introuvable. Le catalogue reste accessible.");
 }
-function render(){atlasContent=null;current=route(location.hash);document.body.dataset.route=current;q="";limit=24;category=routeCategory(location.hash);document.body.dataset.zone=routeZone(current)||"public";const zone=routeZone(current)||"public";const extras=zone==="crew"?["marche","tableau-civil","tableau-militaire","administration"]:zone==="admin"?["equipage"]:["organisation","exercitus","menu-militaire","communaute","encyclopedie","contact"];nav.innerHTML=extras.map(id=>NAV.find(x=>x[0]===id)).filter(Boolean).map(([id,name])=>`<a href="#/${id}" ${id===current?'aria-current="page"':""}>${e(name)}</a>`).join("");const headings={carrieres:["RECRUTEMENT","Carrières","Trouvez votre voie au sein des départements civils et de l'Exercitus."],flottes:fleetSurface(location.hash).showRegister?["REGISTRE","Flottes & équipages","Catalogue Star Citizen et préparation locale des flottes et équipages."]:["CATALOGUE","Flotte","Explorez les vaisseaux et véhicules de Star Citizen."],missions:["COMMANDement","Opérations","Missions collaboratives et exemples de préparation locale."],encyclopedie:["ARCHIVES","Encyclopédie","Systèmes, stations, vaisseaux et histoire de la faction."],marche:["ÉCONOMIE","Marché interne","Catégories et exemples d'annonces fictives. Aucun achat, paiement ou échange réel."]};
+let verseCleanup=()=>{};
+function render(){verseCleanup();verseCleanup=()=>{};atlasContent=null;current=route(location.hash);document.body.dataset.route=current;q="";limit=24;category=routeCategory(location.hash);document.body.dataset.zone=routeZone(current)||"public";const zone=routeZone(current)||"public";const extras=zone==="crew"?["marche","tableau-civil","tableau-militaire","administration"]:zone==="admin"?["equipage"]:["organisation","exercitus","menu-militaire","communaute","encyclopedie","marche","contact"];nav.innerHTML=extras.map(id=>NAV.find(x=>x[0]===id)).filter(Boolean).map(([id,name])=>`<a href="#/${id}" ${id===current?'aria-current="page"':""}>${e(id==="marche"?"Minage et magasins":name)}</a>`).join("");const headings={carrieres:["RECRUTEMENT","Carrières","Trouvez votre voie au sein des départements civils et de l'Exercitus."],flottes:fleetSurface(location.hash).showRegister?["REGISTRE","Flottes & équipages","Catalogue Star Citizen et préparation locale des flottes et équipages."]:["CATALOGUE","Flotte","Explorez les vaisseaux et véhicules de Star Citizen."],missions:["COMMANDement","Opérations","Missions collaboratives et exemples de préparation locale."],encyclopedie:["ARCHIVES","Encyclopédie","Systèmes, stations, vaisseaux et histoire de la faction."],marche:["ÉCONOMIE","Marché interne","Catégories et exemples d'annonces fictives. Aucun achat, paiement ou échange réel."]};
+if(current==="marche"){
+ const mode=verseMode(location.hash);
+ view.innerHTML=verseConsole(mode);
+ finishRouteChrome();verseCleanup=mountVerseConsole(view.querySelector("[data-verse-mounted]"),mode);
+ return;
+}
 const deckPlan=current==="flottes"?deckPlanState(location.hash):null;
 if(deckPlan){view.innerHTML=title("FLOTTES / PLANS DE BORD","Plans de bord","Choisissez une variante et un pont, puis ouvrez le plan interactif sourcé.")+renderDeckPlans(deckPlan);finishRouteChrome();return;}
 const needShips=(current==="flottes"||(current==="hangar"&&state.hangar.length>0))&&!shipModule;
