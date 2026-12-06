@@ -35,13 +35,27 @@ export function chatSyncPlan(mode,peer,current,version,force=false){
   thread:Boolean(peer&&(force||current.threadPeer!==peer||current.thread!==version.thread||current.threadContacts!==version.contacts))};
 }
 
+// Presentation only; transport, isolation and mutation rules remain authoritative.
+export function chatViewState({mode,open,pending,blocked,lastReadFailed,hasData,hasPeer,threadReady,rowCount,peopleCount}){
+ if(blocked)return "unavailable";
+ if(lastReadFailed&&!pending)return hasData?"stale":"unavailable";
+ if(!open)return "idle";
+ if(!hasData)return pending?"loading":"idle";
+ if(mode==="dm"){
+  if(!hasPeer)return peopleCount?"choose-peer":"no-contacts";
+  if(!threadReady)return "thread-pending";
+ }
+ return rowCount?"ready":"empty";
+}
 export function mountCrewChat(root){
  if(!root)return;
- root.innerHTML=`<header class="crew-chat-head"><h2>Choisir un canal</h2><p>Le salon est visible par les membres actifs. Les messages privés sont réservés aux interlocuteurs, sans chiffrement de bout en bout.</p></header>
+ root.setAttribute("aria-label","Discussions de l’équipage");
+ root.innerHTML=`<header class="crew-chat-head"><h2>Discussions de l’équipage</h2><p>Le salon est visible par les membres actifs. Les messages privés sont réservés aux interlocuteurs, sans chiffrement de bout en bout.</p></header>
  <div class="crew-chat-tabs" role="group" aria-label="Canal de discussion"><button type="button" class="outline" data-mode="lounge" aria-pressed="true">Salon Général</button><button type="button" class="outline" data-mode="dm" aria-pressed="false">Messages privés <span data-unread hidden></span></button></div>
  <div class="crew-chat-workspace">
   <div class="crew-chat-tools"><div><h3 data-title>Salon Général</h3><span data-meta>Réservé aux membres actifs</span></div><div class="actions"><button type="button" class="outline" data-load>Ouvrir le salon</button><a class="outline" href="/api/me" target="_blank" rel="noopener noreferrer">Connexion sécurisée ↗</a></div></div>
   <div data-peer-field hidden><label for="crew-chat-peer">Conversation avec</label><select id="crew-chat-peer" data-peer><option value="">Choisir un membre</option></select></div>
+  <p data-chat-state></p>
   <p data-chat-status role="status" aria-live="polite"></p>
   <div class="crew-chat-history-actions"><button type="button" class="outline" data-older hidden>Charger les messages précédents</button><button type="button" class="outline" data-read-thread hidden>Marquer la conversation comme lue</button></div>
   <section class="crew-chat-thread" aria-label="Messages de la conversation" tabindex="0" data-thread hidden></section>
@@ -83,9 +97,9 @@ export function mountCrewChat(root){
  function render(force=false){
   if(!root.isConnected)return;
   const dm=mode==="dm", data=activeData(), online=open&&!blocked&&!!data;
-  for(const button of root.querySelectorAll("[data-mode]"))button.setAttribute("aria-pressed",String(mode===button.dataset.mode));
-  q("[data-title]").textContent=dm?"À un membre":"À tout l’équipage";
-  q("[data-meta]").textContent=online?"Actualisation toutes les 20 secondes si l’onglet est visible":"Réservé aux membres actifs";
+  for(const button of root.querySelectorAll("[data-mode]")){button.setAttribute("aria-pressed",String(mode===button.dataset.mode));button.setAttribute("aria-disabled",String(pending));}
+  q("[data-title]").textContent=dm?"Messages privés":"Salon Général";
+  q("[data-meta]").textContent=dm?"Entre interlocuteurs · sans chiffrement de bout en bout":"Visible par tous les membres actifs";
   const load=q("[data-load]");load.textContent=pending?"Chargement…":lastReadFailed?"Réessayer":online?"Actualiser":dm?"Ouvrir mes messages privés":"Ouvrir le salon";load.disabled=pending;
   q("[data-peer-field]").hidden=!(dm&&online);
   const unread=q("[data-unread]");unread.textContent=inbox?.unread?String(inbox.unread)+" non lus":"";unread.hidden=!inbox?.unread;
@@ -105,6 +119,11 @@ export function mountCrewChat(root){
   if(staff.hidden)staff.open=false;
   const rows=online?currentRows():[];
   const shouldShow=online&&(!dm||!!currentPerson&&threadReady);
+  const state=chatViewState({mode,open,pending,blocked,lastReadFailed,hasData:!!data,hasPeer:!!currentPerson,threadReady,rowCount:rows.length,peopleCount:people.length});
+  const stateCopy={idle:dm?"Ouvrez vos messages privés pour choisir un interlocuteur.":"Ouvrez le salon pour lire les discussions.",loading:"Chargement initial…",unavailable:"Canal indisponible. Consultez le message ci-dessous avant de réessayer.",stale:"Actualisation interrompue. Le contenu éventuellement affiché n’est pas à jour.", "choose-peer":"Sélectionnez un interlocuteur pour ouvrir sa conversation.","no-contacts":"Aucun interlocuteur disponible pour le moment.","thread-pending":"Conversation en cours de chargement…",empty:dm?"Conversation vide.":"Le salon est vide.",ready:"Actualisation légère toutes les 20 secondes lorsque l’onglet est visible."};
+  const stateNode=q("[data-chat-state]");stateNode.dataset.state=state;
+  if(stateNode.textContent!==stateCopy[state])stateNode.textContent=stateCopy[state];
+  thread.setAttribute("aria-busy",String(pending));
   const loadOlder=q("[data-older]");
   loadOlder.hidden=!(dm&&shouldShow&&nextOlder&&older.length<300);
   loadOlder.disabled=pending;
@@ -120,7 +139,7 @@ export function mountCrewChat(root){
   const content=document.createDocumentFragment();
   if(shouldShow&&!dm&&data.truncated)content.append(node("p","50 derniers messages du salon."));
   if(dm&&older.length>=300)content.append(node("p","Limite d’affichage de la session atteinte."));
-  if(shouldShow&&!rows.length)content.append(node("p","Aucun message pour le moment."));
+  if(shouldShow&&!rows.length)content.append(node("p",dm?"Aucun message dans cette conversation.":"Aucun message dans le salon Général."));
   for(const p of rows){
    const item=node("article","");item.className=p.mine?"crew-message is-mine":"crew-message";
    const meta=node("div","");meta.className="crew-message-meta";

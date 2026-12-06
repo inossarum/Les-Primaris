@@ -1,4 +1,5 @@
 import {sharedScenario,scenarioLink,formatCrewBrief} from './brief-share.mjs';
+import {recruitmentPathForBrief,recruitmentRouteLinks,recruitmentChoiceHash} from './recruitment-guide.mjs';
 const scenarios = Object.freeze({
  carrack:{name:'Carrack',number:'01',kind:'Exploration',title:'Cartographier la frontière',description:'Mettre en commun les observations d’un équipage et revenir avec un journal que les suivants pourront utiliser.',department:'explorationDepartment',career:'Métiers de l’exploration',steps:['Se mettre d’accord sur la zone à observer.','Répartir la navigation et la tenue du journal de bord.','Prévoir le rendez-vous de retour et le partage des relevés.']},
  cutlass:{name:'Cutlass Black',number:'02',kind:'Transport',title:'Relier deux stations',description:'Préparer un transport de groupe, du chargement à la remise de la cargaison.',department:'tradingDepartment',career:'Métiers du commerce et du transport',steps:['Lister la cargaison et sa destination.','Répartir le pilotage et la manutention.','Convenir du lieu de rendez-vous à l’arrivée.']},
@@ -29,7 +30,7 @@ export function crewDraft(){
 let lastSharedHash='';
 let clipboardSequence=0;
 function jumpToBrief(root){
- root.querySelector('h2').focus({preventScroll:true});
+ root.querySelector('#preflight-heading')?.focus({preventScroll:true});
  root.scrollIntoView({block:'start',behavior:'instant'});
 }
 function updateShareText(root,kind){
@@ -74,10 +75,13 @@ function paint(root){
  root.querySelector('[data-preflight-count]').textContent=count+' / 3 étapes prêtes';
  root.querySelector('[data-preflight-progress]').value=count;
  root.querySelector('[data-preflight-reset]').disabled=count===0;
+ const path=recruitmentPathForBrief(state.ship),links=recruitmentRouteLinks(path);
  const dossier=root.querySelector('[data-preflight-ship-link]');
- dossier.href='#/flottes?vaisseau='+state.ship;dossier.textContent='Fiche : '+d.name+' ↗';
+ dossier.href=links.fleet;dossier.textContent='Fiche : '+d.name+' ↗';
  const career=root.querySelector('[data-preflight-career]');
- career.href='#/carrieres?secteur=Civil&departement='+d.department;career.textContent=d.career+' ↗';
+ career.href=links.career;career.textContent=d.career+' ↗';
+ const recruit=root.querySelector('[data-preflight-recruit]');
+ if(recruit)recruit.href=recruitmentChoiceHash('civil',path);
  clipboardSequence++;
  root.querySelector('[data-brief-status]').textContent='';
  updateShareText(root,'brief');

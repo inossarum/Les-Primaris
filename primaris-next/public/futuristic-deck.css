@@ -1,0 +1,165 @@
+/* Passerelle Mk II — a shared navigation, three established palettes.
+   Ornament is static CSS and never drawn over the film or controls. */
+body {
+  --hud-body: color-mix(in srgb, var(--bg) 42%, #08090d);
+  --hud-base: color-mix(in srgb, var(--panel) 59%, #0c0e14);
+  --hud-raised: color-mix(in srgb, var(--panel2) 60%, #141920);
+  --hud-edge: color-mix(in srgb, var(--branch-edge) 66%, #4f5a65);
+  --hud-metal: color-mix(in srgb, var(--branch-metal) 80%, #b8c5d0);
+  --hud-etch: color-mix(in srgb, var(--hud-edge) 23%, transparent);
+  background: linear-gradient(90deg, var(--hud-etch) 1px, transparent 1px) center top / min(25vw, 22rem) 100%, var(--hud-body);
+}
+body .topbar,
+body[data-route="accueil"] .topbar {
+  background: linear-gradient(112deg, var(--hud-raised) 0%, var(--hud-body) 39%, var(--hud-body) 77%, var(--hud-base));
+  box-shadow: inset 0 1px var(--hud-edge);
+  border-bottom-color: var(--hud-edge);
+  padding-block: .62rem;
+}
+body .topbar .brand {
+  gap: clamp(.45rem, 1.15vw, 1rem);
+}
+body .topbar .brand strong {
+  font-size: clamp(.85rem, 1.8vw, 1.22rem);
+  letter-spacing: .13em;
+}
+body .topbar .brand small {
+  color: var(--muted);
+  font-size: .59rem;
+  letter-spacing: .15em;
+}
+body .topright :is(.crew-entry, .menu) {
+  border-radius: 0;
+  background: linear-gradient(135deg, var(--hud-raised), var(--hud-base));
+  border-color: var(--hud-edge);
+  font-weight: 720;
+}
+body .legacy-nav {
+  background: var(--hud-body);
+  box-shadow: 0 .6rem 1.35rem #0005;
+  border-bottom-color: var(--hud-edge);
+}
+body .legacy-nav :is(.legacy-switch, .portal-tabs, .military-subnav) {
+  background: transparent;
+}
+body .legacy-nav :is(.legacy-switch, .portal-tabs, .military-subnav) a {
+  position: relative;
+  color: var(--text);
+  border-radius: 0;
+}
+body .legacy-nav :is(.legacy-switch, .portal-tabs, .military-subnav) a:is([aria-current="true"], [aria-current="location"], [aria-current="page"]) {
+  color: var(--branch-metal);
+  background: linear-gradient(0deg, var(--hud-raised), transparent);
+  border-color: var(--accent);
+}
+body .legacy-switch a[data-legacy-branch]::before {
+  content: "";
+  margin-inline-end: .48rem;
+  inline-size: .42rem;
+  block-size: .42rem;
+  flex: none;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+body .legacy-switch a[data-legacy-branch][aria-current="true"]::before {
+  background: currentColor;
+}
+body :is(.topbar, .legacy-nav, #view, .deck-tools) :is(a, button, summary, input, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--hud-body);
+}
+body .public-hero .hero-caption :is(a, button) {
+  background: #080b10;
+  border-color: #9daac0;
+  color: #f2f5f8;
+  border-radius: 0;
+}
+/* Localise the contrast scrim to the copy side; the rest of the film retains original colours. */
+body[data-route="accueil"] .home-landing .hero-shade,
+body[data-route="exercitus"] .exercitus-landing .hero-shade {
+  background: linear-gradient(90deg, #040608e8 0%, #040608a8 28%, #04060832 46%, transparent 58%);
+}
+body :is(.hero-brief, .exercitus-hero-copy) {
+  border-inline-start: 1px solid var(--hud-metal);
+  padding-inline-start: clamp(.85rem, 2.4vw, 2.15rem);
+  position: relative;
+}
+body :is(.hero-brief, .exercitus-hero-copy)::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  inline-size: 4.1rem;
+  block-size: .38rem;
+  background: var(--hud-metal);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .38rem) 100%, 0 100%);
+  pointer-events: none;
+}
+body[data-route="accueil"] .home-landing .hero-brief .home-signature,
+body .exercitus-landing .exercitus-hero-copy .public-kicker {
+  color: var(--branch-metal);
+  letter-spacing: .15em;
+  padding-block-start: .72rem;
+}
+body[data-route="accueil"] .home-landing .hero-brief h1,
+body .exercitus-landing.public-hero .exercitus-hero-copy h1 {
+  font-weight: 860;
+  letter-spacing: -.072em;
+  text-shadow: 0 .07em .28em #000d;
+}
+body .public-hero .actions a {
+  border-radius: 0;
+  border-block-end-width: 3px;
+  font-weight: 760;
+}
+body .public-hero .actions a.outline {background: #090c12d9}
+body :is(.page-title[data-scene], .verse-hero, .orbital, .preflight-deck, .crew-work, .trade-panel, .verse-filters, .verse-result, .verse-methods, .fleet-row, .atlas-card, .career-department, .recruit-role) {
+  border-radius: 0;
+  border-color: var(--hud-edge);
+}
+body :is(.verse-hero, .preflight-deck, .crew-work, .trade-panel, .verse-filters, .verse-result, .verse-methods, .fleet-row, .atlas-card, .career-department, .recruit-role),
+body .card:not(.division-card) {
+  background: linear-gradient(140deg, var(--hud-raised), var(--hud-base) 58%);
+  border-radius: 0;
+  border-color: var(--hud-edge);
+}
+body :is(.page-title[data-scene], .verse-hero, .orbital, .preflight-deck, .crew-work) {
+  box-shadow: inset 0 1px var(--hud-etch), 0 .85rem 2rem #0003;
+}
+body .page-title[data-scene]:not(.division-intro .page-title),
+body .verse-hero {
+  border-inline-start: 3px solid var(--accent);
+}
+body .verse-hero {
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+}
+body :is(.page-title-copy, .verse-hero) > p:not(.eyebrow) {max-inline-size: 69ch;}
+body :is(.page-title-index, .verse-hero .eyebrow, .orbital-head, .preflight-kicker) {
+  font: 730 .73rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+body :is(.verse-tabs, .preflight-tabs) :is(a, button) {border-radius: 0;}
+body :is(.verse-filters, .trade-form) :is(input, select) {background: var(--hud-body); border-radius: 0;}
+body :is(.verse-result, .fleet-row) h3 {line-height: 1.24;}
+body .deck-tools .primaris-guide summary {background: var(--hud-base); border-color: var(--hud-edge);}
+body .exercitus-sections .division-grid .division-card::before {
+  width: 4.25rem;
+  height: .32rem;
+  background: var(--accent);
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .32rem) 100%, 0 100%);
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  body .topbar, body[data-route="accueil"] .topbar {padding-block: .48rem;}
+  body .topbar .brand small {font-size: .53rem; letter-spacing: .08em;}
+  body[data-route="accueil"] .home-landing .hero-shade,
+  body[data-route="exercitus"] .exercitus-landing .hero-shade {
+    background: linear-gradient(0deg, #040608ee 0%, #040608bb 23%, #04060869 46%, transparent 73%);
+  }
+  body[data-route="accueil"] .public-hero.home-landing .hero-content {padding-bottom: 5.2rem;}
+}
+@media (forced-colors: active) {
+  body :is(.topbar, .legacy-nav, #view, .deck-tools) :focus-visible {outline-color: Highlight; box-shadow: none;}
+}

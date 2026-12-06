@@ -35,7 +35,7 @@ const departmentDivisions=Object.freeze({infantryDepartment:"infanterie",aerospa
 const divisionRoutes=new Set([
  "exercitus","menu-militaire","tableau-militaire","carrieres","organisation","briefing",
  "encyclopedie","flottes","contact","recrutement","missions","communaute",
- "equipage","operations-membres","canaux-membres","hangar","profil","marche"
+ "equipage","operations-membres","canaux-membres","hangar","profil","marche","connexion"
 ]);
 export function militaryDivision(route,hash){
  if(legacyBranch(route,hash)!=="exercitus"||!divisionRoutes.has(route))return "";
@@ -61,7 +61,7 @@ export function legacyLinks(branch,division=""){
 /** Visual routing only; neither branch nor division confers privileges. */
 const contextualRoutes=new Set([
  "encyclopedie","flottes","contact","recrutement","missions","communaute",
- "equipage","operations-membres","canaux-membres","hangar","profil","marche"
+ "equipage","operations-membres","canaux-membres","hangar","profil","marche","connexion"
 ]);
 export function legacyContextHref(href,branch,division=""){
  if(branch!=="exercitus"||typeof href!=="string")return href;

@@ -65,7 +65,8 @@ export const NAV = [
   ["menu-militaire","Menu militaire","18"],
   ["contact","Contact","19"],
   ["tableau-civil","Tableau civil","20"],
-  ["tableau-militaire","Tableau militaire","21"]
+  ["tableau-militaire","Tableau militaire","21"],
+  ["connexion","Connexion","22"]
 ];
 
 export const SECTORS = [

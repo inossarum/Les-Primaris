@@ -1,0 +1,65 @@
+/* Scoped to the native member portal; do not restyle the Access perimeter. */
+.prim-login {
+  color: #f3f5fa;
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  box-sizing: border-box;
+  width: min(100%, 70rem);
+  margin: clamp(1rem, 5vw, 4rem) auto;
+  padding: clamp(1rem, 5vw, 4.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  background: linear-gradient(135deg, #121c2c 0%, #0c111a 42%, #111923 100%);
+  border: 1px solid #485b71;
+  border-block-start: 2px solid #aebfda;
+  border-radius: .65rem;
+}
+.prim-login :is(h1, h2, p) { margin: 0; overflow-wrap: anywhere; }
+.prim-login p { line-height: 1.65; color: #d3dae7; }
+.prim-login__intro, .prim-login__panel { display: grid; min-width: 0; gap: .85rem; }
+.prim-login__intro h1 { font-size: clamp(2.1rem, 7vw, 4rem); line-height: 1.05; }
+.prim-login__eyebrow { font-size: .79rem; letter-spacing: .12em; font-weight: 700; }
+.prim-login__panel {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid #526478;
+  background: #101927;
+}
+.prim-login__panel h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.25; }
+.prim-login .prim-login__badge {
+  justify-self: start;
+  padding: .15rem .6rem;
+  color: #e9f1ff;
+  background: #263c55;
+  border-radius: .2rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.prim-login__actions a {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: #f2f7ff;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+.prim-login :is(a, h1):focus-visible {
+  outline: 2px solid #cee1ff;
+  outline-offset: 3px;
+}
+@media (max-width: 660px) {
+  .prim-login { grid-template-columns: minmax(0, 1fr); }
+}
+.prim-site-login[aria-current="page"]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:560px){
+  .topright .prim-site-login{min-height:44px}
+  .topbar .topright>.crew-entry{min-height:44px;padding-inline:.46rem}
+  .topbar .brand{min-width:44px}
+}
+
+@media(max-width:440px){
+  .topbar .brand>span{display:none}
+  .topbar .topright{gap:.3rem}
+  .topbar .brand-logo{width:38px;height:38px}
+}

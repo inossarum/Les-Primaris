@@ -64,6 +64,17 @@ export function recruitmentRouteLinks(path){
   community:"#/communaute?"+fragment
  };
 }
+// A contextual fleet action belongs to the career content, not the shared navigation.
+export function recruitmentFleetAction(hash){
+ if(!/^#\/carrieres(?:\?|$)/.test(String(hash)))return null;
+ const id=linkedRecruitmentChoice(hash);
+ if(!id||!paths[id].ship)return null;
+ const q=new URLSearchParams(String(hash).split("?")[1]||"");
+ const departments=q.getAll("departement"),sectors=q.getAll("secteur");
+ if(departments.length>1||(departments.length===1&&departments[0]!==paths[id].department))return null;
+ if(sectors.length>1||(sectors.length===1&&sectors[0]!=="Civil")||q.getAll("branche").some(v=>v!=="civil"))return null;
+ return {href:recruitmentRouteLinks(id).fleet,label:"Voir la fiche du "+paths[id].ship};
+}
 export function applicationDraft({path,pseudo,reason}={}){
  const choice=own(path)?paths[path]:paths.decouvrir,n=tidy(pseudo,40),why=tidy(reason,280);
  return ["Bonjour les Primaris,", "",n?"Mon indicatif RSI : "+n+".":"J’aimerais vous rejoindre dans Star Citizen.",choice.intro, ...(why?["","Ce qui me motive : "+why]:[]),"","Au plaisir de vous rencontrer !"].join("\n");
