@@ -60,7 +60,12 @@ export const NAV = [
   ["briefing","Briefing","16"],
   ["equipage","Espace équipage","13"],
   ["operations-membres","Opérations membres","14"],
-  ["canaux-membres","Communications membres","15"]
+  ["canaux-membres","Communications membres","15"],
+  ["exercitus","Accueil de l’Exercitus","17"],
+  ["menu-militaire","Menu militaire","18"],
+  ["contact","Contact","19"],
+  ["tableau-civil","Tableau civil","20"],
+  ["tableau-militaire","Tableau militaire","21"]
 ];
 
 export const SECTORS = [

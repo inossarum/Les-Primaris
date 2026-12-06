@@ -119,3 +119,12 @@ body[data-route="accueil"] .public-hero .hero-description{max-width:49ch}
 .fleet-orbital .orbital{width:min(100%,42rem)}
 body[data-route="briefing"] .recruit-roles .public-wrap{padding-inline:clamp(.75rem,4vw,2rem)}
 body[data-route="briefing"] section.preflight{padding-inline:0}
+
+.legacy-nav{border-bottom:1px solid #53687a;background:#0d1926}
+.legacy-switch{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;background:#0d1620;padding:.4rem .6rem}
+.legacy-switch a{display:flex;align-items:center;min-height:44px;padding:.3rem .6rem;font-weight:720;color:#cbd9e4;text-decoration:none;border:1px solid #4f6777}
+.legacy-switch a[aria-current="true"]{color:#fff3dc;border-color:#e8c48a;background:#293643}
+.portal-tabs.legacy-context{grid-template-columns:repeat(5,minmax(0,1fr));border:0}
+.legacy-context a:nth-child(2){font-weight:850}
+.legacy-switch a:focus-visible{outline:2px solid #fff4d1;outline-offset:2px}
+@media(max-width:440px){.portal-tabs.legacy-context{grid-template-columns:repeat(3,minmax(0,1fr))}}

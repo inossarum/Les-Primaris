@@ -1,6 +1,7 @@
 import {crewDraft} from "./preflight.mjs";
 import {navigationFor,routeZone} from "./site-zones.mjs";
 import {memberSurface} from "./member-surfaces.mjs";
+import {legacyBranch,legacyLinks,legacyTarget} from "./legacy-navigation.mjs";
 import {linkedRecruitmentChoice,recruitmentPathForBrief,recruitmentRouteLinks} from "./recruitment-guide.mjs";
 import {mountGuide} from "./guide-client.mjs";
 import {mountSpaceTraffic,routeScene,routeShortcuts,stationScene} from "./space-traffic.mjs";
@@ -10,13 +11,14 @@ import {SHIP_INDEX,DEPARTMENT_INDEX,RANK_INDEX as RANK_GROUPS} from "./catalog-i
 import {FLEETS,sanitizePlan,assignFleet} from "./fleet.mjs";
 import {DEPARTMENT_LOGOS,NAV,SECTORS,CIVIL,MILITARY,MISSIONS,WIKI,MARKET,route,routeCategory,filterItems,toggleId,parseState,esc} from "./model-core.mjs";
 (function appMain(){
+const canonical=location.hash?null:legacyTarget(location.pathname);if(canonical)history.replaceState(null,"","/"+location.search+canonical);
 const view=document.querySelector("#view"),nav=document.querySelector("#navigation"),dialog=document.querySelector("#detail"),detail=document.querySelector("#detailContent"),toast=document.querySelector("#toast"),menu=document.querySelector("#menuToggle"),sidebar=document.querySelector("#sidebar");
 let state=parseState(null);try{state=parseState(localStorage.getItem("primaris-preview-v1"));}catch{}
 let fleetPlan={};try{fleetPlan=sanitizePlan(JSON.parse(localStorage.getItem("primaris-fleet-plan-v1")||"{}"),state.hangar);}catch{}
 let profile=emptyProfile(),memberWarning="";try{const raw=localStorage.getItem(MEMBER_KEY);if(raw!==null){const backup=parseBackup(raw);if(backup){profile=backup.profile;state=backup.state;fleetPlan=backup.fleetPlan;}else memberWarning="Sauvegarde locale illisible : anciennes sélections conservées, exportez avant de remplacer.";}}catch{memberWarning="Stockage local inaccessible.";}
 const homeMarkup=view.innerHTML;
 const tabMarkup=id=>document.getElementById("tab-"+id)?.innerHTML||"";
-const mainTabRoutes=new Set(["accueil","organisation","carrieres","flottes","briefing","missions","communaute","recrutement"]);
+
 let current="accueil",q="",category="Tous",timer,limit=24,atlasContent=null;
 let shipModule=null,careerModule=null,SHIPS=[],CATALOG_META=null;
 function loadShips(){return import("./catalog.mjs").then(m=>{shipModule=m;SHIPS=m.SHIP_CATALOG;CATALOG_META=m.CATALOG_META;return m;});}
@@ -96,7 +98,16 @@ function appendCrewPath(){
  const header=view.querySelector(".page-title");if(!header)return;
  header.insertAdjacentHTML("afterend",`<aside class="crew-path" data-crew-path aria-label="Parcours d’embarquement"><div><div class="eyebrow">JOUER ENSEMBLE / PRIMARIS</div><strong>${e(heading)}</strong><p>${e(description)}</p></div><div class="actions"><a class="outline" href="${e(briefHref)}">${e(copy)} <span aria-hidden="true">↗</span></a><a class="primary recruit-primary" href="#/recrutement?voie=${e(path)}">Préparer ma candidature <span aria-hidden="true">→</span></a></div></aside>`);
 }
-function finishRouteChrome(){appendCrewPath();const selected=mainTabRoutes.has(current)?current:routeZone(current)==="crew"||routeZone(current)==="admin"?"equipage":null;for(const a of document.querySelectorAll(".portal-tabs a")){if(a.hash==="#/"+selected)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}document.title=current==="accueil"?"Les Primaris | Trouvez votre équipage dans Star Citizen":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");}
+function finishRouteChrome(){
+ appendCrewPath();
+ const branch=legacyBranch(current,location.hash);document.body.dataset.branch=branch;
+ for(const a of document.querySelectorAll("[data-legacy-branch]"))a.dataset.legacyBranch===branch?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");
+ const selected=current==="exercitus"||current==="accueil"?"home":current==="menu-militaire"||current==="carrieres"?"menu":current==="encyclopedie"?"atlas":current==="contact"?"contact":routeZone(current)!=="public"?"account":null;
+ const bar=document.querySelector(".legacy-context");
+ if(bar)bar.innerHTML=legacyLinks(branch).map(([id,path,label])=>`<a href="${path}" ${id===selected?'aria-current="page"':""}>${label}</a>`).join("");
+ document.title=current==="accueil"?"Les Primaris | Trouvez votre équipage dans Star Citizen":"Les Primaris — "+(NAV.find(x=>x[0]===current)?.[1]||"Portail");
+ sidebar.classList.remove("open");menu.setAttribute("aria-expanded","false");
+}
 let openedShipRoute="";
 function openLinkedShip(){
  if(current!=="flottes"||!shipModule)return;
@@ -115,12 +126,43 @@ if(needShips||needCareers){const hash=location.hash;view.innerHTML=(current==="h
 const surface=memberSurface(current);
 if(current==="accueil"){view.innerHTML=dashboard();}
 else if(current==="briefing"){view.innerHTML=tabMarkup("briefing");}
+else if(current==="exercitus"){view.innerHTML=title("EXERCITUS","L’Exercitus Primaris","L’autre branche des Primaris. Découvrez son organisation, les fonctions d’équipage et ses parcours de formation.")+cards([
+ {name:"Menu militaire",category:"EXERCITUS",description:"Départements, grades et accès aux rubriques de l’Exercitus.",actions:link("menu-militaire","Ouvrir le menu militaire","primary")},
+ {name:"Flotte de l’Exercitus",category:"FLOTTE",description:"Retrouvez le catalogue et les fiches de vaisseaux.",actions:link("flottes?branche=exercitus","Voir la flotte")},
+ {name:"La branche civile",category:"LES PRIMARIS",description:"Retrouvez l’accueil civil et ses départements.",actions:link("accueil","Revenir à l’accueil civil")}
+ ].map(card).join(""));}
+else if(current==="menu-militaire"){
+ const showRanks=new URLSearchParams((location.hash.split("?")[1]||"")).get("section")==="grades";
+ view.innerHTML=title("EXERCITUS","Menu militaire","La navigation de l’Exercitus reprend l’organisation du site d’origine.")+cards([
+ {name:"Les départements",category:"DISPONIBLE",description:"Consulter les carrières militaires.",actions:link("carrieres?secteur=Militaire","Voir les départements")},
+ {name:"Les grades",category:"RÉFÉRENCE",description:"Consulter la liste des grades, sans rouvrir le chantier des insignes.",actions:link("menu-militaire?section=grades","Voir la liste")},
+ {name:"Les brevets",category:"À RACCORDER",description:"La rubrique d’origine n’est pas reproduite à l’identique dans cette préversion."},
+ {name:"Les tenues",category:"À RACCORDER",description:"Le vestiaire du site d’origine n’est pas réactivé."},
+ {name:"Suivi des personnels",category:"ESPACE MEMBRE",description:"Opérations, affectations et académie de la préversion ; distinct du suivi historique.",actions:link("operations-membres?branche=exercitus","Ouvrir les opérations membres")},
+ {name:"Tableau d’affichage militaire",category:"ÉQUIPAGE",description:"Retrouvez l’entrée militaire, séparée du tableau civil.",actions:link("tableau-militaire","Ouvrir le tableau")}
+ ].map(card).join(""))+(showRanks?heading("RÉFÉRENCE","Les grades")+rankTable():"");
+}
+else if(current==="contact"){const context=legacyBranch(current,location.hash)==="exercitus"?"?branche=exercitus":"";
+ view.innerHTML=title("CONTACT","Contacter les Primaris","Choisissez votre démarche sans envoyer de message depuis cette page.")+cards([
+ {name:"Candidater sur RSI",category:"RECRUTEMENT",description:"Retrouvez le parcours et la fiche officielle EMGP.",actions:link("recrutement","Voir la candidature","primary")},
+ {name:"Communications membres",category:"COMPTE",description:"Les conversations internes restent dans l’espace membre.",actions:link("canaux-membres"+context,"Ouvrir l’espace membre")}
+ ].map(card).join(""));
+}
+else if(current==="tableau-civil"||current==="tableau-militaire"){
+ const military=current==="tableau-militaire";
+ view.innerHTML=title("TABLEAU D’AFFICHAGE","Tableau d’affichage "+(military?"militaire":"civil"),"Entrée héritée du site d’origine. Les vraies opérations et annonces restent dans les rubriques membres.")+cards([
+ {name:"Opérations membres",category:"INSCRIPTIONS ET ÉQUIPAGES",description:"Accès soumis à la vérification du compte et des rôles.",actions:link("operations-membres"+(military?"?branche=exercitus":""),"Ouvrir les opérations membres","primary")},
+ {name:"Annonces de la corporation",category:"COMMUNICATIONS",description:"Le fil réel est distinct de la vitrine.",actions:link("canaux-membres"+(military?"?branche=exercitus":""),"Ouvrir le fil membre")}
+ ].map(card).join(""));
+}
 else if(surface){view.innerHTML=title("ESPACE ÉQUIPAGE",surface.title,surface.description)+surface.html;surface.launch(mountDeferred);}
 else if(current==="equipage"){view.innerHTML=title("ESPACE ÉQUIPAGE","Votre espace équipage","Retrouvez vos opérations, vos communications et votre dossier RP.")+cards([
  {name:"Communications membres",category:"SALON ET MP",description:"Discussions réservées aux membres actifs.",actions:link("canaux-membres","Ouvrir les communications","primary")},
  {name:"Opérations membres",category:"SORTIES ET RÔLES",description:"Inscriptions, affectations et suivi des équipages.",actions:link("operations-membres","Ouvrir les opérations","primary")},
  {name:"Mon dossier",category:"COMPTE ET INVITATION",description:"Connexion, candidature sur invitation et brouillons locaux.",actions:link("profil","Ouvrir mon dossier")},
- {name:"Mon hangar",category:"REGISTRE",description:"Retrouvez votre sélection et le registre de votre compte.",actions:link("hangar","Ouvrir le hangar")}
+ {name:"Mon hangar",category:"REGISTRE",description:"Retrouvez votre sélection et le registre de votre compte.",actions:link("hangar","Ouvrir le hangar")},
+ {name:"Tableau civil",category:"BRANCHE CIVILE",description:"Accédez aux opérations et aux annonces depuis votre branche.",actions:link("tableau-civil","Ouvrir le tableau civil")},
+ {name:"Tableau militaire",category:"EXERCITUS",description:"Accédez à l’entrée militaire des opérations et annonces.",actions:link("tableau-militaire","Ouvrir le tableau militaire")}
  ].map(card).join(""));}
 else if(current==="recrutement"){view.innerHTML=title("RECRUTEMENT / EMGP","Prêt à embarquer ?","Explore les rôles, prépare un premier message et candidate sur la fiche officielle des Primaris.")+'<div id="recruitment-public"></div>'+tabMarkup("recruitment");}
 else if(current==="organisation"){view.innerHTML=title("01 / CORPORATION","Organisation","Deux branches complémentaires, avec leurs propres métiers et leur chaîne de responsabilités.")+tabMarkup("organisation")+heading("CIVIL","Départements civils et métiers transversaux")+cards(DEPARTMENT_INDEX.filter(d=>d.category==="Civil").map(departmentCard).join(""))+heading("EXERCITUS","Divisions militaires")+cards(DEPARTMENT_INDEX.filter(d=>d.category==="Militaire").map(departmentCard).join(""))+heading("HIÉRARCHIE","Grades de l'Exercitus")+rankTable();}
