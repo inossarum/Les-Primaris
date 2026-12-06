@@ -1,8 +1,8 @@
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const accept = [
- ["./brand/origin-400i-en-vol.webm",'video/webm; codecs="vp9"'],
- ["./brand/origin-400i-en-vol.mp4","video/mp4"]
-];
+const sources = Object.freeze({
+  civil:"./brand/prima-civil.mp4",
+  military:"./brand/film-exercitus.mp4"
+});
 let current, detach = () => {};
 
 function refresh() {
@@ -11,7 +11,7 @@ function refresh() {
  detach();
  current = video;
  detach = () => {};
- if (!video) return;
+ if (!video || !Object.hasOwn(sources,video.dataset.homeVideo)) return;
  const hero = video.closest(".home-landing");
  const toggle = hero.querySelector("[data-home-video-toggle]");
  const photoCredit = hero.querySelector(".home-capture-credit");
@@ -19,6 +19,7 @@ function refresh() {
  let playWanted = !motion.matches && !navigator.connection?.saveData;
  let errored = false;
  let alive = true;
+ let inView = !("IntersectionObserver" in window);
  let revision = 0;
  const display = (on) => {
   hero.toggleAttribute("data-video-visible",on);
@@ -29,36 +30,38 @@ function refresh() {
  function onError() {errored=true;playWanted=false;toggle.disabled=true;display(false);}
  function sync() {
   const turn = ++revision;
-  if (!playWanted || document.hidden || document.getElementById("branch-film-dialog")?.open || errored) {
+  if (!playWanted || document.hidden || !inView || errored) {
    video.pause();
    if (!playWanted || !hero.hasAttribute("data-video-visible")) display(false);
    return;
   }
   if (!video.getAttribute("src")) {
-   const source = accept.find(([,type])=>video.canPlayType(type))?.[0];
-   if (!source) return onError();
-   video.src = source;
+   if (!video.canPlayType("video/mp4")) return onError();
+   video.src = sources[video.dataset.homeVideo];
   }
   video.muted = true;
   video.play().then(()=>{
-   if (alive && turn === revision && playWanted && !document.hidden) display(true);
+   if (alive && turn === revision && playWanted && inView && !document.hidden) display(true);
   }).catch(()=>{
    if (alive && turn === revision && !errored) {playWanted=false;display(false);}
   });
  }
- function click() {playWanted=!playWanted;sync();}
+ function click() {playWanted=!playWanted;inView=true;sync();}
  function changed() {if (motion.matches) playWanted=false;sync();}
+ const visibility = "IntersectionObserver" in window ? new IntersectionObserver(([entry])=>{
+   inView=entry.isIntersecting;sync();
+ },{threshold:0}) : null;
  toggle.hidden=false;
  toggle.addEventListener("click",click);
  video.addEventListener("error",onError);
  motion.addEventListener("change",changed);
  document.addEventListener("visibilitychange",sync);
- document.addEventListener("branch-film-change",sync);
+ visibility?.observe(hero);
  detach=()=>{
   alive=false;playWanted=false;revision++;
+  visibility?.disconnect();
   motion.removeEventListener("change",changed);
   document.removeEventListener("visibilitychange",sync);
-  document.removeEventListener("branch-film-change",sync);
   toggle.removeEventListener("click",click);
   video.removeEventListener("error",onError);
   video.pause();

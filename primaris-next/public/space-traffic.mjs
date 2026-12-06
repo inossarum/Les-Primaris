@@ -169,7 +169,7 @@ export function mountSpaceTraffic(doc=document,win=window){
   entry.el.dataset.image=p.state;
  }
  function sync(){
-  const route=doc.body.dataset.route,hero=route==="accueil"?view.querySelector(".public-hero"):null;
+  const route=doc.body.dataset.route,hero=route==="accueil"?view.querySelector(".public-hero"):route==="exercitus"?view.querySelector(".exercitus-landing"):null;
   const header=!hero&&!compact.matches&&stationScene(route)?view.querySelector(".page-title[data-scene]"):null;
   const target=hero||header||main;
   if(layer.parentNode!==target){
